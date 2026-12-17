@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# files copied from the rented GPU must stay byte-exact (sha256 is checked against heartbeat.jsonl)
+hw/results/** -text
+evidence/** -text
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.gz binary
