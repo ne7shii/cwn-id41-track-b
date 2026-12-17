@@ -53,3 +53,33 @@ start phase a
 เขียน hw/docs/BUGS-SECRET.md: BUG_MODE=1 ผิด 3 กติกาที่ค่าขอบ (R1 เส้น D 1 · R2 เส้น 1,000,000 · G6 เส้น 200)
 ตรวจด้วยสคริปต์ว่า BUG_MODE=0 ผ่านตารางค่าขอบ และ BUG_MODE=1 ผิดเฉพาะจุดที่ตั้งใจ
 ```
+
+## ระยะ B · Planning และ Build
+
+### B1 · blocks.json
+
+```text
+แตกงานสร้างระบบตาม hw/docs/DESIGN.md เป็น 12 บล็อกใน hw/plan/blocks.json ตามรูปแบบของสกิล dag-planner
+- ใช้ ≥ 4 สกิล (cyolo · image · yolo · review) · มีบล็อก review ≥ 1 (งานเสี่ยง: rules · dispatcher · train script ให้ค่ายหนึ่งทำ อีกค่ายตรวจ)
+- depends_on เฉพาะที่ต้องรอไฟล์จริง · บล็อกสุดท้าย exclusive รวมระบบและทดสอบ V1–V17
+- done ของทุกบล็อกต้องตรวจได้ (อ้างหัวข้อใน DESIGN / TEST-DATA / BUGS-SECRET)
+- ระบุไฟล์ทั้งหมดที่แต่ละบล็อกเป็นเจ้าของ ไม่ทับกัน ครอบคลุมโครงโค้ดใน DESIGN §8
+```
+
+### B2 · PLAN · DAG · Gantt · What-if
+
+```text
+รัน dagplan.py dag invoiceflow แล้ว plan invoiceflow --accounts ด้วยบัญชีที่พร้อมจริงจาก team.py check
+บอกบล็อกที่เสี่ยงที่สุดพร้อมเหตุผลอ้างสายวิกฤตและผลต่อคะแนน
+What-if: รัน plan ซ้ำโดยตั้งโควตาของบัญชีหนึ่งเป็น 0 / 15% แล้วเทียบจำนวนบล็อกที่แจกได้และเวลา · เขียนแผนรับมือ
+```
+
+### B3 · รันทีมจริง และรายงาน
+
+```text
+dagplan.py export invoiceflow → patchgraph.py invoiceflow (แก้บรรทัด "เขียนเฉพาะ <output>" ให้ชี้รายการไฟล์ของบล็อก) → dagplan.py run invoiceflow --detach
+เฝ้า team.py status · บล็อกที่ล้มเพราะโควตาให้ team.py run graph.json --resume <run_id> หลังโควตารีเซ็ต
+จบแล้ว dagplan.py report invoiceflow · คัดลอก app/ · โฟลเดอร์ run ของ agent-team · REPORT.md · gantt-actual.png
+ตรวจซ้ำบนเครื่อง host: cp .env.example .env && docker compose up -d --build แล้ว scripts/smoke.py
+เขียนใน REPORT.md: บล็อกที่เบี่ยงจากแผนมากที่สุดและสาเหตุ · ประวัติทุก run ที่รันจริง
+```

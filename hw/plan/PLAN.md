@@ -96,4 +96,4 @@
 **แผนรับมือ**
 - ก่อนรัน: `team.py check` และ `team.py quota` · ระหว่างรันเฝ้า session % ของ `yolo1` · ถ้าเกิน 70% ให้หยุดรับบล็อกใหม่แล้วรอรีเซ็ต 5 ชม. หรือทำบล็อกที่เหลือด้วย Claude Code บน host
 - `yolo1` หมด (What-if 1–2): บล็อกที่ถูก block ทำต่อด้วย Claude Code บน host จาก `blocks.json` เดียวกัน และบันทึกใน `REPORT.md` ว่าบล็อกใดไม่ได้มาจากทีม
-- `cyolo1` หมด (What-if 3): ล็อกอิน `cyolo2` ด้วยบัญชี Codex อื่น หรือแก้ B01 B06 B09 B11 เป็น `yolo` · B02 ใช้โลโก้ทำมือ · ผู้ตรวจ `review` เป็น `gyolo` แล้ว `plan` ใหม่
+- `cyolo1` หมด (What-if 3): ล็อกอิน `cyolo2` ด้วยบัญชี Codex อื่น หรือแก้ B01 B06 B09 B11 เป็น `yolo` · B02 ใช้โลโก้ทำมือ · agent-team รองรับเฉพาะ Claude (`yoloN`) และ Codex (`cyoloN`) จึงไม่มีผู้ตรวจค่ายที่ 3: บล็อก `review` ต้องรอโควตา Codex รีเซ็ต แล้ว `plan` ใหม่
