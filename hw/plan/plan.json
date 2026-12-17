@@ -1,27 +1,27 @@
 {
  "name": "invoiceflow",
  "goal": "สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse",
- "created": "2026-12-18T01:03:25+07:00",
+ "created": "2026-12-18T01:44:54+07:00",
  "max_agents": 6,
  "accounts": [
   {
    "account": "cyolo1",
    "kind": "cyolo",
    "logged_in": true,
-   "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-18T06:03:24+07:00",
-   "week_used": 0,
-   "week_reset": "2026-12-25T01:03:24+07:00",
+   "plan": "plus",
+   "session_used": 28.0,
+   "session_reset": "2026-12-18T03:12:00+07:00",
+   "week_used": 42.0,
+   "week_reset": "2026-12-24T01:14:00+07:00",
+   "at": "2026-12-18T01:43:03+07:00",
    "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T01:03:24+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
+   "headroom_session": 72.0,
+   "headroom_week": 58.0,
+   "headroom": 58.0,
+   "expires": "2026-12-24T01:14:00+07:00",
+   "hours_left": 143.5,
+   "use_first": 0.143,
+   "score": 31.8,
    "slots": 3
   },
   {
@@ -29,45 +29,24 @@
    "kind": "yolo",
    "logged_in": true,
    "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-18T06:03:24+07:00",
-   "week_used": 0,
-   "week_reset": "2026-12-25T01:03:24+07:00",
+   "session_used": 0,
+   "session_reset": null,
+   "week_used": 36.0,
+   "week_reset": "2026-12-24T01:00:00+07:00",
+   "at": "2026-12-18T01:44:47+07:00",
+   "week_model_used": 11.0,
    "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T01:03:24+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
-   "slots": 3
-  },
-  {
-   "account": "yolo2",
-   "kind": "yolo",
-   "logged_in": true,
-   "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-18T06:03:24+07:00",
-   "week_used": 0,
-   "week_reset": "2026-12-25T01:03:24+07:00",
-   "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T01:03:24+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
+   "headroom_session": 100,
+   "headroom_week": 64.0,
+   "headroom": 64.0,
+   "expires": "2026-12-24T01:00:00+07:00",
+   "hours_left": 143.3,
+   "use_first": 0.143,
+   "score": 34.2,
    "slots": 3
   }
  ],
- "notes": [
-  "ทุกบัญชีเป็นค่าสมมติ (--accounts มี % ครบ) → ไม่ได้เรียก team.py check/quota"
- ],
+ "notes": [],
  "calib_k": {},
  "critical_path": [
   "B01",
@@ -102,10 +81,10 @@
   {
    "t_min": 7.5,
    "start": [
-    "B09",
-    "B06",
     "B03",
-    "B04"
+    "B04",
+    "B09",
+    "B06"
    ]
   },
   {
@@ -119,8 +98,8 @@
   {
    "t_min": 61.9,
    "start": [
-    "B11",
-    "B07"
+    "B07",
+    "B11"
    ]
   },
   {
@@ -138,9 +117,9 @@
     {
      "role": "worker",
      "account": "cyolo1",
-     "score": 27.3,
+     "score": 26.8,
      "need": 0.6,
-     "why": "cyolo1 27.3 (U=0.125 F=0.002 S=0.784 S=0.7 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "why": "cyolo1 26.8 (U=0.143 F=0.003 S=0.704 S=0.7 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
      "alts": []
     }
    ],
@@ -150,7 +129,7 @@
    "dur_base_h": 0.125,
    "k": 1.0,
    "status": "planned",
-   "score": 27.3
+   "score": 26.8
   },
   "B02": {
    "id": "B02",
@@ -159,9 +138,9 @@
     {
      "role": "worker",
      "account": "cyolo1",
-     "score": 18.8,
+     "score": 18.4,
      "need": 0.6,
-     "why": "cyolo1 18.8 (U=0.125 F=0.002 S=0.769 S=0.372 L=0.333) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "why": "cyolo1 18.4 (U=0.143 F=0.003 S=0.689 S=0.372 L=0.333) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
      "alts": []
     }
    ],
@@ -171,7 +150,57 @@
    "dur_base_h": 0.125,
    "k": 1.0,
    "status": "planned",
-   "score": 18.8
+   "score": 18.4
+  },
+  "B03": {
+   "id": "B03",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 34.4,
+     "need": 1.5,
+     "why": "yolo1 34.4 (U=0.143 F=0.008 S=0.961 S=0.938 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.125,
+   "end": 0.3333333333333333,
+   "dur_base_h": 0.2083,
+   "k": 1.0,
+   "status": "planned",
+   "score": 34.4
+  },
+  "B04": {
+   "id": "B04",
+   "skill": "review",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 30.4,
+     "need": 1.5,
+     "why": "yolo1 30.4 (U=0.143 F=0.008 S=0.922 S=0.938 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
+    },
+    {
+     "role": "reviewer",
+     "account": "cyolo1",
+     "score": 25.8,
+     "need": 0.45,
+     "why": "cyolo1 25.8 (U=0.143 F=0.003 S=0.677 S=0.657 L=0.0) · 0.45M ≈ 5ชม. 1.17% / สัปดาห์ 0.15%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 0.125,
+   "end": 0.4270833333333333,
+   "dur_base_h": 0.3021,
+   "k": 1.0,
+   "status": "planned",
+   "score": 30.4
   },
   "B09": {
    "id": "B09",
@@ -180,9 +209,9 @@
     {
      "role": "worker",
      "account": "cyolo1",
-     "score": 20.3,
+     "score": 16.3,
      "need": 0.6,
-     "why": "cyolo1 20.3 (U=0.125 F=0.002 S=0.753 S=0.262 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "why": "cyolo1 16.3 (U=0.143 F=0.003 S=0.661 S=0.262 L=0.333) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
      "alts": []
     }
    ],
@@ -192,7 +221,7 @@
    "dur_base_h": 0.125,
    "k": 1.0,
    "status": "planned",
-   "score": 20.3
+   "score": 16.3
   },
   "B06": {
    "id": "B06",
@@ -201,9 +230,9 @@
     {
      "role": "worker",
      "account": "cyolo1",
-     "score": 15.7,
+     "score": 11.8,
      "need": 1.5,
-     "why": "cyolo1 15.7 (U=0.125 F=0.005 S=0.714 S=0.218 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "why": "cyolo1 11.8 (U=0.143 F=0.009 S=0.622 S=0.218 L=0.667) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
      "alts": []
     }
    ],
@@ -213,61 +242,7 @@
    "dur_base_h": 0.3125,
    "k": 1.0,
    "status": "planned",
-   "score": 15.7
-  },
-  "B03": {
-   "id": "B03",
-   "skill": "yolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "yolo1",
-     "score": 30.6,
-     "need": 1.5,
-     "why": "yolo1 30.6 (U=0.125 F=0.005 S=0.761 S=0.938 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 30.6",
-     "alts": [
-      "yolo2 30.6"
-     ]
-    }
-   ],
-   "account": "yolo1",
-   "start": 0.125,
-   "end": 0.3333333333333333,
-   "dur_base_h": 0.2083,
-   "k": 1.0,
-   "status": "planned",
-   "score": 30.6
-  },
-  "B04": {
-   "id": "B04",
-   "skill": "review",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "yolo2",
-     "score": 30.6,
-     "need": 1.5,
-     "why": "yolo2 30.6 (U=0.125 F=0.005 S=0.761 S=0.938 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo1 26.7",
-     "alts": [
-      "yolo1 26.7"
-     ]
-    },
-    {
-     "role": "reviewer",
-     "account": "cyolo1",
-     "score": 18.7,
-     "need": 0.45,
-     "why": "cyolo1 18.7 (U=0.125 F=0.001 S=0.702 S=0.657 L=0.667) · 0.45M ≈ 5ชม. 1.17% / สัปดาห์ 0.15%",
-     "alts": []
-    }
-   ],
-   "account": "yolo2",
-   "start": 0.125,
-   "end": 0.4270833333333333,
-   "dur_base_h": 0.3021,
-   "k": 1.0,
-   "status": "planned",
-   "score": 30.6
+   "score": 11.8
   },
   "B05": {
    "id": "B05",
@@ -276,19 +251,17 @@
     {
      "role": "worker",
      "account": "yolo1",
-     "score": 27.2,
+     "score": 30.4,
      "need": 3.0,
-     "why": "yolo1 27.2 (U=0.125 F=0.01 S=0.683 S=0.781 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 27.2",
-     "alts": [
-      "yolo2 27.2"
-     ]
+     "why": "yolo1 30.4 (U=0.143 F=0.015 S=0.844 S=0.781 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98%",
+     "alts": []
     },
     {
      "role": "reviewer",
      "account": "cyolo1",
-     "score": 20.1,
+     "score": 19.7,
      "need": 0.9,
-     "why": "cyolo1 20.1 (U=0.125 F=0.003 S=0.679 S=0.547 L=0.333) · 0.90M ≈ 5ชม. 2.34% / สัปดาห์ 0.29%",
+     "why": "cyolo1 19.7 (U=0.143 F=0.005 S=0.599 S=0.547 L=0.333) · 0.90M ≈ 5ชม. 2.34% / สัปดาห์ 0.29%",
      "alts": []
     }
    ],
@@ -298,7 +271,7 @@
    "dur_base_h": 0.6042,
    "k": 1.0,
    "status": "planned",
-   "score": 27.2
+   "score": 30.4
   },
   "B08": {
    "id": "B08",
@@ -306,30 +279,28 @@
    "accounts": [
     {
      "role": "worker",
-     "account": "yolo2",
-     "score": 23.4,
+     "account": "yolo1",
+     "score": 22.2,
      "need": 3.0,
-     "why": "yolo2 23.4 (U=0.125 F=0.01 S=0.683 S=0.531 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo1 18.9",
-     "alts": [
-      "yolo1 18.9"
-     ]
+     "why": "yolo1 22.2 (U=0.143 F=0.016 S=0.766 S=0.531 L=0.333) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98%",
+     "alts": []
     },
     {
      "role": "reviewer",
      "account": "cyolo1",
-     "score": 13.8,
+     "score": 13.4,
      "need": 0.9,
-     "why": "cyolo1 13.8 (U=0.125 F=0.003 S=0.656 S=0.372 L=0.667) · 0.90M ≈ 5ชม. 2.34% / สัปดาห์ 0.29%",
+     "why": "cyolo1 13.4 (U=0.143 F=0.005 S=0.576 S=0.372 L=0.667) · 0.90M ≈ 5ชม. 2.34% / สัปดาห์ 0.29%",
      "alts": []
     }
    ],
-   "account": "yolo2",
+   "account": "yolo1",
    "start": 0.4270833333333333,
    "end": 1.03125,
    "dur_base_h": 0.6042,
    "k": 1.0,
    "status": "planned",
-   "score": 23.4
+   "score": 22.2
   },
   "B10": {
    "id": "B10",
@@ -338,12 +309,10 @@
     {
      "role": "worker",
      "account": "yolo1",
-     "score": 16.1,
+     "score": 14.8,
      "need": 1.5,
-     "why": "yolo1 16.1 (U=0.125 F=0.005 S=0.644 S=0.312 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 16.1",
-     "alts": [
-      "yolo2 16.1"
-     ]
+     "why": "yolo1 14.8 (U=0.143 F=0.008 S=0.727 S=0.312 L=0.667) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
     }
    ],
    "account": "yolo1",
@@ -352,7 +321,28 @@
    "dur_base_h": 0.2083,
    "k": 1.0,
    "status": "planned",
-   "score": 16.1
+   "score": 14.8
+  },
+  "B07": {
+   "id": "B07",
+   "skill": "yolo",
+   "accounts": [
+    {
+     "role": "worker",
+     "account": "yolo1",
+     "score": 22.8,
+     "need": 3.0,
+     "why": "yolo1 22.8 (U=0.143 F=0.016 S=0.649 S=0.469 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98%",
+     "alts": []
+    }
+   ],
+   "account": "yolo1",
+   "start": 1.03125,
+   "end": 1.4479166666666665,
+   "dur_base_h": 0.4167,
+   "k": 1.0,
+   "status": "planned",
+   "score": 22.8
   },
   "B11": {
    "id": "B11",
@@ -361,9 +351,9 @@
     {
      "role": "worker",
      "account": "cyolo1",
-     "score": 16.9,
+     "score": 16.5,
      "need": 0.6,
-     "why": "cyolo1 16.9 (U=0.125 F=0.002 S=0.64 S=0.153 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "why": "cyolo1 16.5 (U=0.143 F=0.003 S=0.56 S=0.153 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
      "alts": []
     }
    ],
@@ -373,30 +363,7 @@
    "dur_base_h": 0.125,
    "k": 1.0,
    "status": "planned",
-   "score": 16.9
-  },
-  "B07": {
-   "id": "B07",
-   "skill": "yolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "yolo2",
-     "score": 21.3,
-     "need": 3.0,
-     "why": "yolo2 21.3 (U=0.125 F=0.01 S=0.605 S=0.469 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo1 20.7",
-     "alts": [
-      "yolo1 20.7"
-     ]
-    }
-   ],
-   "account": "yolo2",
-   "start": 1.03125,
-   "end": 1.4479166666666665,
-   "dur_base_h": 0.4167,
-   "k": 1.0,
-   "status": "planned",
-   "score": 21.3
+   "score": 16.5
   },
   "B12": {
    "id": "B12",
@@ -405,12 +372,10 @@
     {
      "role": "worker",
      "account": "yolo1",
-     "score": 16.5,
+     "score": 17.4,
      "need": 1.5,
-     "why": "yolo1 16.5 (U=0.125 F=0.005 S=0.605 S=0.156 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 15.9",
-     "alts": [
-      "yolo2 15.9"
-     ]
+     "why": "yolo1 17.4 (U=0.143 F=0.008 S=0.61 S=0.156 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": []
     }
    ],
    "account": "yolo1",
@@ -419,7 +384,7 @@
    "dur_base_h": 0.2083,
    "k": 1.0,
    "status": "planned",
-   "score": 16.5
+   "score": 17.4
   }
  }
 }
