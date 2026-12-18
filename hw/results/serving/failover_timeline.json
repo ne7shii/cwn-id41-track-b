@@ -1,0 +1,83 @@
+{
+  "tag": "hw-41b-ra2vua",
+  "t0_utc": "2026-12-18T05:51:55.268Z",
+  "stop_utc": "2026-12-18T05:52:25.269Z",
+  "restart_utc": "2026-12-18T05:53:30.474Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 256,
+  "run": 1,
+  "config": "failover",
+  "duration_s": 90,
+  "stop_at_s": 30,
+  "stop_method": "killpg 14161 SIGKILL",
+  "stop_rc": 0,
+  "group_gone_utc": "2026-12-18T05:52:26.353Z",
+  "gpu1_mem_before_mb": 22772,
+  "gpu1_mem_mb": [
+    {
+      "t_s": 30.1,
+      "mb": 22772
+    },
+    {
+      "t_s": 31.2,
+      "mb": 1
+    },
+    {
+      "t_s": 32.3,
+      "mb": 1
+    },
+    {
+      "t_s": 33.4,
+      "mb": 1
+    },
+    {
+      "t_s": 34.5,
+      "mb": 1
+    },
+    {
+      "t_s": 35.5,
+      "mb": 1
+    },
+    {
+      "t_s": 36.6,
+      "mb": 1
+    },
+    {
+      "t_s": 37.7,
+      "mb": 1
+    },
+    {
+      "t_s": 38.8,
+      "mb": 1
+    },
+    {
+      "t_s": 39.9,
+      "mb": 1
+    },
+    {
+      "t_s": 41.0,
+      "mb": 1
+    },
+    {
+      "t_s": 42.1,
+      "mb": 1
+    },
+    {
+      "t_s": 43.2,
+      "mb": 1
+    },
+    {
+      "t_s": 44.3,
+      "mb": 1
+    }
+  ],
+  "end_utc": "2026-12-18T05:53:30.473Z",
+  "requests": 3792,
+  "nginx_error_first": {
+    "utc": "2026-12-18T05:52:25.000Z",
+    "after_stop_s": -0.3,
+    "line": "2026/12/18 05:52:25 [error] 22125#22125: *66581 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\""
+  }
+}

@@ -18,6 +18,7 @@ services:
       AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
       AI_API_KEY: ${AI_API_KEY:-mock-key-not-secret}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      GIT_SHA: ${GIT_SHA:-}  # host fix: commit for build-stamp (no .git inside the image)
       DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
       PROMPT_PATH: /app/ai/common/prompt.json
     depends_on:

@@ -1,0 +1,99 @@
+{
+  "tag": "hw-41b-ra2vua",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 1254.5,
+  "best_epoch": 5.0,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "cf284e2753826844c22ba68e61e8b295ce8bfc17215b352f18b4a45c884594a9",
+      "bytes": 64311848
+    }
+  ],
+  "method": "lora",
+  "lora_rank": 16,
+  "seed": 3739948387,
+  "selected_checkpoint": "epoch-5",
+  "selection_basis": "validation",
+  "validation": {
+    "n": 50,
+    "acc_all": 100.0,
+    "acc_invoice_no": 100.0,
+    "acc_invoice_date": 100.0,
+    "acc_gross": 100.0,
+    "bad_json": 0,
+    "not_generated": 0,
+    "complete": true,
+    "val_loss": 0.018722
+  },
+  "epochs": [
+    {
+      "name": "epoch-1",
+      "epoch": 1.0,
+      "step": 53,
+      "acc_all": 96.0,
+      "not_generated": 0,
+      "complete": true,
+      "val_loss": 0.02835
+    },
+    {
+      "name": "epoch-2",
+      "epoch": 2.0,
+      "step": 106,
+      "acc_all": 100.0,
+      "not_generated": 0,
+      "complete": true,
+      "val_loss": 0.022116
+    },
+    {
+      "name": "epoch-3",
+      "epoch": 3.0,
+      "step": 159,
+      "acc_all": 100.0,
+      "not_generated": 0,
+      "complete": true,
+      "val_loss": 0.020519
+    },
+    {
+      "name": "epoch-4",
+      "epoch": 4.0,
+      "step": 212,
+      "acc_all": 100.0,
+      "not_generated": 0,
+      "complete": true,
+      "val_loss": 0.018764
+    },
+    {
+      "name": "epoch-5",
+      "epoch": 5.0,
+      "step": 265,
+      "acc_all": 100.0,
+      "not_generated": 0,
+      "complete": true,
+      "val_loss": 0.018722
+    }
+  ],
+  "wall_seconds": 1278.6,
+  "stop_reason": "completed",
+  "adapter_contents": [
+    {
+      "name": "adapter/README.md",
+      "sha256": "fd83d619c537311b43d7f574bff261ec74ad95dba59fa39232e89422ffeade27",
+      "bytes": 524
+    },
+    {
+      "name": "adapter/adapter_config.json",
+      "sha256": "0f201f986348bf2ad36545147c841cd3477e3cd676c36f5319bca1e81eb1276a",
+      "bytes": 1206
+    },
+    {
+      "name": "adapter/adapter_model.safetensors",
+      "sha256": "ed1ac366e51b335a1186b0109e8cec28e1ad135635ec64ff24682a81966eb081",
+      "bytes": 69788264
+    }
+  ],
+  "serving": {
+    "adapter_dir": "/root/hw/adapter",
+    "vllm": "--enable-lora --lora-modules trained=<adapter_dir> --max-lora-rank 16"
+  }
+}
