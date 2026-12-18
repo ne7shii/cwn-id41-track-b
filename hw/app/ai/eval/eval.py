@@ -31,7 +31,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hwclient as hc  # noqa: E402  (also puts ai/common on sys.path)
-from answer import BadJson, parse_completion, score, truth_from_gt  # noqa: E402
+from answer import BadJson, parse_completion, score  # noqa: E402
+
+# Host fix (not agent · 2026-12-18): `answer.truth_from_gt` only reads the nested {header, summary} shape,
+# so validation rows whose gt_parse is flat or wrapped in a "None" key (val_001 · val_029) got an all-null
+# truth and both models were scored wrong on them. Use the training code's normalizer (handles every
+# shape of this dataset) so M3 scores against the same truth that train.py validates with.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "train"))
+import invoice_data  # noqa: E402
+
+
+def truth_from_gt(gt):
+    header, summary, _notes = invoice_data.normalize_gt(gt)
+    return invoice_data.truth_of(header, summary)
 
 EMPTY_RAW = {"text": "", "logprobs": [], "completion_tokens": None}
 HIDDEN_OUT = {"baseline": "baseline_predictions.jsonl", "trained": "predictions.jsonl"}
