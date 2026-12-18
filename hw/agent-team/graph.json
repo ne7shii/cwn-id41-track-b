@@ -1,0 +1,183 @@
+{
+ "goal": "สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse",
+ "defaults": {
+  "difficulty": 1,
+  "timeout": 600
+ },
+ "nodes": [
+  {
+   "id": "B01",
+   "depends_on": [],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1200,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B01 (1 ใน 12 บล็อก): โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold · prompt.json\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §1 §5.2 §7.1 §8 · Dispatcher อยู่ใน web · STUDENT_TAG=hw-41b-ra2vua · ห้ามใส่ secret จริง · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): docker-compose.yml, .env.example, .gitignore, README.md, logs/.gitkeep, web/package.json, web/package-lock.json, web/tsconfig.json, web/next.config.mjs, web/next-env.d.ts, web/Dockerfile, web/.dockerignore, nginx/Dockerfile, mock-ai/Dockerfile, mock-ai/requirements.txt, ai/common/prompt.json · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B01/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้) · web/package.json ต้องมีแพ็กเกจที่ทุกบล็อกใช้: next@15 react react-dom typescript @types/node @types/react pg @types/pg bcryptjs @types/bcryptjs sharp tsx · สร้าง package-lock.json ด้วย npm install --package-lock-only\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker-compose.yml มี 5 service ชื่อ web(3430)/db/nginx/mock-ai-0/mock-ai-1 · .env.example ตาม DESIGN §7.1 · web/package.json (Next.js 15 + TypeScript + pg + bcryptjs + sharp) · web/Dockerfile · nginx/ และ mock-ai/ มี Dockerfile · logs/ mount ออกมา · ai/common/prompt.json (system/user prompt ตาม DESIGN §5.2 · image_size 1024 · max_tokens 256 · temperature 0)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: docker-compose.yml, .env.example, .gitignore, README.md, logs/.gitkeep, web/package.json, web/package-lock.json, web/tsconfig.json, web/next.config.mjs, web/next-env.d.ts, web/Dockerfile, web/.dockerignore, nginx/Dockerfile, mock-ai/Dockerfile, mock-ai/requirements.txt, ai/common/prompt.json (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = docker-compose.yml)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B02",
+   "depends_on": [],
+   "difficulty": 1,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 600,
+   "type": "image",
+   "account": "cyolo",
+   "path": "/root/ai-accounts/plans/invoiceflow/app/web/public/logo.png",
+   "prompt": "โลโก้ InvoiceFlow (PNG). · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/public/logo.png · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B02/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้) (ภาพสำหรับโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse) เงื่อนไขที่ต้องครบ: PNG สี่เหลี่ยมจัตุรัส โลโก้ InvoiceFlow: ใบแจ้งหนี้กับเครื่องหมายถูกและลูกศรไหล โทนน้ำเงินเข้มกับเขียวมิ้นต์ flat icon พื้นหลังโปร่งหรือขาว",
+   "board": true
+  },
+  {
+   "id": "B03",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B03 (1 ใน 12 บล็อก): ฐานข้อมูล: schema · migration · seed 4 บัญชี · auth/session · ตรวจสิทธิ์ G12\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §2 §7.2 §7.4 และ ref/docs/REQUIREMENTS.md BR-G12 · dispatcher_state มีแถว id=1 เสมอ · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/db/migrations/**, web/lib/db.ts, web/lib/auth.ts, web/middleware.ts, web/app/api/auth/**, web/test/b03/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B03/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/web/lib/db.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/db/migrations/001_init.sql ตรงกับ ER ใน DESIGN §2 (คอลัมน์ invoice_no…client · net_c vat_c gross_c bigint · conf_pct · m_missing · d_cents) · web/lib/db.ts · web/lib/auth.ts (bcrypt · คุกกี้ HttpOnly ลงนาม · requireRole) · middleware.ts ตาม G12 (admin เห็นเฉพาะ /telemetry) · seed staff1/U1 staff2/U2 reviewer1 admin1 รหัส Hw-test-pass\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold · prompt.json)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: web/db/migrations/**, web/lib/db.ts, web/lib/auth.ts, web/middleware.ts, web/app/api/auth/**, web/test/b03/** (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = web/lib/db.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B04",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B04 (1 ใน 12 บล็อก): แปลงคำตอบ (JSON · เซนต์ · M · D · logprob ของ gross · conf_pct) + rules R1–R4 + G7 + รายงาน + BUG_MODE\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §5.3–5.4 · ref/docs/TEST-DATA.md §2 §2.1 §3.1 · ref/docs/BUGS-SECRET.md · ref/problem.md §2 §4–6 · ผู้ตรวจต้องรัน unit test เอง · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/lib/rules.ts, web/lib/answer.ts, web/lib/report.ts, web/test/unit/**, ai/common/answer.py, ai/common/rules.py, ai/common/test_*.py · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B04/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/lib/rules.ts ตรงกับโค้ดใน BUGS-SECRET.md (D_ALERT_ABOVE · GROSS_WARN_MIN · URGENT_MAX · QUEUE_CAP) · web/lib/answer.ts ตาม DESIGN §5.4 (เซนต์คิดด้วยสตริง · หา token ของค่า gross จาก bytes · conf_pct = floor(exp(sum)*100) · JSON เสีย = throw BadJson) · web/lib/report.ts คิดอัตราปกติด้วยจำนวนเต็ม · ai/common/answer.py และ ai/common/rules.py ให้ผลเดียวกัน (ไม่มี BUG_MODE) · unit test ผ่านทุกแถวของ TEST-DATA §2 §2.1 §3.1 ทั้ง TS และ Python · BUG_MODE=1 ผิดเฉพาะ g10701 g10699 g1000000_m0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold · prompt.json)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: web/lib/rules.ts, web/lib/answer.ts, web/lib/report.ts, web/test/unit/**, ai/common/answer.py, ai/common/rules.py, ai/common/test_*.py (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = web/lib/rules.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "web/lib/rules.ts ตรงกับโค้ดใน BUGS-SECRET.md (D_ALERT_ABOVE · GROSS_WARN_MIN · URGENT_MAX · QUEUE_CAP) · web/lib/answer.ts ตาม DESIGN §5.4 (เซนต์คิดด้วยสตริง · หา token ของค่า gross จาก bytes · conf_pct = floor(exp(sum)*100) · JSON เสีย = throw BadJson) · web/lib/report.ts คิดอัตราปกติด้วยจำนวนเต็ม · ai/common/answer.py และ ai/common/rules.py ให้ผลเดียวกัน (ไม่มี BUG_MODE) · unit test ผ่านทุกแถวของ TEST-DATA §2 §2.1 §3.1 ทั้ง TS และ Python · BUG_MODE=1 ผิดเฉพาะ g10701 g10699 g1000000_m0 · ไฟล์ /root/ai-accounts/plans/invoiceflow/app/web/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง) · ไฟล์ของบล็อกนี้ (web/lib/rules.ts, web/lib/answer.ts, web/lib/report.ts, web/test/unit/**, ai/common/answer.py, ai/common/rules.py, ai/common/test_*.py) ที่เกณฑ์ต้องการมีจริงครบ · ไฟล์นอกรายการนี้เป็นของบล็อกอื่น ห้ามขอให้บล็อกนี้สร้าง",
+   "max_rounds": 2,
+   "review_difficulty": 4,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B06",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B06 (1 ใน 12 บล็อก): mock-ai OpenAI-compatible (stream + ไม่ stream) + nginx โหมดจำลอง\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §5 §7.3 · max_fails=1 fail_timeout=30s · proxy_next_upstream error timeout non_idempotent · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): mock-ai/main.py, mock-ai/test_*.py, nginx/nginx.conf.template, nginx/entrypoint.sh · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B06/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/mock-ai/main.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock-ai/main.py ตอบ POST /v1/chat/completions ตาม DESIGN §5.3 §7.3: ชื่อไฟล์จาก X-Item-Filename (n<net>_v<vat>_g<gross>_m<M> · g0=null · M ช่องแรก null ที่เหลือ MOCK · ยอดเขียนแบบ \"$ 10 000,00\" · ค่าตั้งต้น n10000_v700_g10700_m0) · logprobs.content มี token+logprob+bytes ให้ conf_pct = 90 · stream SSE จบด้วย usage และ [DONE] · poison=500 · fail2=500 เมื่อ X-Attempt≤2 · หน่วง MOCK_DELAY_MS · พอร์ตจาก env (8001/8002) · nginx/nginx.conf.template + entrypoint สร้าง hw_key.conf · proxy_buffering off · log_format hw ลงท้าย hw-41b-ra2vua\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold · prompt.json)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: mock-ai/main.py, mock-ai/test_*.py, nginx/nginx.conf.template, nginx/entrypoint.sh (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = mock-ai/main.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B09",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B09 (1 ใน 12 บล็อก): GPU serving: vLLM 2 replica + nginx_gpu c1/c2/c3\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §1 §5.6 · c1 = replica GPU0 --max-num-seqs 1 · c2 = replica GPU0 --max-num-seqs 256 · c3 = 2 replica · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/serve/**, ai/requirements-serve.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B09/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/ai/serve/run_replica.sh (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/serve/run_replica.sh <gpu> <port> <max_num_seqs> เปิด vllm serve Qwen/Qwen3-VL-2B-Instruct --served-model-name base --enable-lora --lora-modules trained=<adapter> --max-lora-rank 16 --gpu-memory-utilization 0.90 ด้วย setsid (kill ทั้ง process group รวม VLLM::EngineCore ได้) · ai/serve/wait_ready.sh · ai/serve/nginx_gpu.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN §5.6 (proxy_buffering off · key อยู่ใน hw_key.conf ที่ไม่ commit)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold · prompt.json)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: ai/serve/**, ai/requirements-serve.txt (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = ai/serve/run_replica.sh)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B05",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B05 (1 ใน 12 บล็อก): ส่งชุด + Outbox + Dispatcher (G1–G6 · SKIP LOCKED · data-seq · ย่อภาพ · ลองซ้ำ · upstream_stats · test API)\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §3 §5 §6 · ตัวอย่าง V9 ใน §6.3 ต้องได้ลำดับ seq ตามที่เขียน · ใช้ lib ของ B03 B04 · ห้ามแก้ไฟล์ของบล็อกอื่น · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/lib/dispatcher.ts, web/instrumentation.ts, web/app/api/batches/**, web/app/api/test/**, web/app/api/health/**, web/test/b05/**, web/lib/image.ts · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B05/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/web/lib/dispatcher.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): POST /api/batches ตรวจ G1 G2(magic bytes ≤5242880) G3 G6(advisory lock · QUEUE_CAP · 429 + Retry-After) แล้ว INSERT ใน transaction เดียว · web/lib/image.ts ย่อด้านยาว = image_size ด้วย sharp · web/lib/dispatcher.ts หยิบตาม G4 · worker pool 8 · POST /v1/chat/completions (model trained · logprobs · top_logprobs 1 · header X-Item-Filename X-Attempt) timeout 60s · JSON เสีย = ไม่สำเร็จ · G5 ≤3 · บันทึก raw answer X-Request-Id X-Upstream · upstream_stats ตาม §6.5 · POST /api/test/reset /api/test/dispatcher · GET /api/health · เริ่มใน instrumentation.ts\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/web/lib/db.ts (ผลของ B03: ฐานข้อมูล: schema · migration · seed 4 บัญชี · auth/session · ตรวจสิทธิ์ G12)\n- /root/ai-accounts/plans/invoiceflow/app/web/lib/rules.ts (ผลของ B04: แปลงคำตอบ (JSON · เซนต์ · M · D · logprob ของ gross · conf_pct) + rules R1–R4 + G7 + รายงาน + BUG_MODE)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: web/lib/dispatcher.ts, web/instrumentation.ts, web/app/api/batches/**, web/app/api/test/**, web/app/api/health/**, web/test/b05/**, web/lib/image.ts (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = web/lib/dispatcher.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "POST /api/batches ตรวจ G1 G2(magic bytes ≤5242880) G3 G6(advisory lock · QUEUE_CAP · 429 + Retry-After) แล้ว INSERT ใน transaction เดียว · web/lib/image.ts ย่อด้านยาว = image_size ด้วย sharp · web/lib/dispatcher.ts หยิบตาม G4 · worker pool 8 · POST /v1/chat/completions (model trained · logprobs · top_logprobs 1 · header X-Item-Filename X-Attempt) timeout 60s · JSON เสีย = ไม่สำเร็จ · G5 ≤3 · บันทึก raw answer X-Request-Id X-Upstream · upstream_stats ตาม §6.5 · POST /api/test/reset /api/test/dispatcher · GET /api/health · เริ่มใน instrumentation.ts · ไฟล์ /root/ai-accounts/plans/invoiceflow/app/web/lib/dispatcher.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง) · ไฟล์ของบล็อกนี้ (web/lib/dispatcher.ts, web/instrumentation.ts, web/app/api/batches/**, web/app/api/test/**, web/app/api/health/**, web/test/b05/**, web/lib/image.ts) ที่เกณฑ์ต้องการมีจริงครบ · ไฟล์นอกรายการนี้เป็นของบล็อกอื่น ห้ามขอให้บล็อกนี้สร้าง",
+   "max_rounds": 2,
+   "review_difficulty": 4,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B08",
+   "depends_on": [
+    "B04"
+   ],
+   "difficulty": 5,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B08 (1 ใน 12 บล็อก): สคริปต์เทรน LoRA Qwen3-VL-2B (seed · split.json · train-log ทุก step · val-log · หยุด 50 นาที · adapter.tar.gz)\nรายละเอียดงาน: อ่าน ref/problem.md §2–4 · ref/README-hw.md หัวข้อ 'รูปแบบของไฟล์ผล' 'ค่าที่ได้จาก nonce' · ใช้ ai/common/answer.py ของ B04 คิด acc_all · HF_TOKEN จาก env · adapter ต้องโหลดใน vLLM --lora-modules ได้ (PEFT format) · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/train/**, ai/requirements-train.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B08/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/train/train.py: โหลด katanaml-org/invoices-donut-data-v1 เฉพาะ split train 425 / validation 50 (ไม่โหลด test) · ย่อภาพด้วย image_size จาก prompt.json · prompt เดียวกับ serving · เป้าหมาย = JSON 7 ช่องจาก gt_parse · split.json (id+sha256) และตรวจไม่ซ้ำ manifest ของ hidden_eval · seed 3739948387 · LoRA rank 16 lr 1e-4 warmup_steps · บันทึก train-log.csv ทุก optimizer step และ val-log.csv ทุก epoch (val_loss + acc_all บน validation) · หยุดเองที่ 50 นาที · เลือก checkpoint จาก validation · เขียน train-config.json model-card.json prompt.md DATA-CARD.md · แพ็ก adapter.tar.gz · โหมด --smoke รัน 4 ตัวอย่างได้ · ไม่ตั้ง HF_HUB_OFFLINE\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/web/lib/rules.ts (ผลของ B04: แปลงคำตอบ (JSON · เซนต์ · M · D · logprob ของ gross · conf_pct) + rules R1–R4 + G7 + รายงาน + BUG_MODE)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: ai/train/**, ai/requirements-train.txt (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = ai/train/train.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\n[รอบแก้จากผลตรวจ Codex r2] โค้ด ai/train/train.py ปัจจุบันเกือบผ่านแล้ว แก้เฉพาะ 2 ข้อที่ผู้ตรวจ (Codex) ยังค้าง ห้ามรื้อส่วนอื่น: (1) ยกเลิก fallback ที่แพ็ก checkpoint ซึ่ง validation ไม่ครบ 50 ใบ: best() เลือกเฉพาะ checkpoint ที่ตรวจครบ; เพื่อให้มี checkpoint ที่ตรวจครบเสมอ ให้กันเวลา validation ของ epoch แรกไว้ล่วงหน้า (เช่น หยุด train epoch ถัดไปเมื่อเวลาที่เหลือไม่พอสำหรับ validation เต็มชุด โดยประมาณจากเวลาที่วัดได้) และถ้ายังไม่มี checkpoint ที่ตรวจครบเลย ให้จบด้วย exit code ≠ 0 พร้อมข้อความชัดเจน แทนการแพ็กของที่ยังไม่ตรวจ; val_loss ที่ตรวจไม่ครบห้ามบันทึกเป็นสถานะ done (2) ไม่ให้เกิน 50 นาทีแม้ prefill ช้า: ก่อนเรียก generate() แต่ละครั้งให้ประมาณเวลา prefill+decode จากเวลาที่วัดได้ (ครั้งแรกใช้ค่าประมาณเชิงอนุรักษ์จากเวลา forward ของ train step) และไม่เริ่มเรียกถ้าไม่ทันเส้นตาย; เคสจำลอง micro_s=12.5, loss_s=14, prefill_s=100 ต้องเริ่มแพ็กก่อนวินาที 2910 · เพิ่ม unit test จำลองนาฬิกาครอบทั้งสองข้อ · ห้ามรัน Qwen ขนาดจริงบน CPU อีก (ใช้โมเดลจิ๋ว/mock) · ทำให้เสร็จใน ≤ 35 นาที",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "ai/train/train.py: โหลด katanaml-org/invoices-donut-data-v1 เฉพาะ split train 425 / validation 50 (ไม่โหลด test) · ย่อภาพด้วย image_size จาก prompt.json · prompt เดียวกับ serving · เป้าหมาย = JSON 7 ช่องจาก gt_parse · split.json (id+sha256) และตรวจไม่ซ้ำ manifest ของ hidden_eval · seed 3739948387 · LoRA rank 16 lr 1e-4 warmup_steps · บันทึก train-log.csv ทุก optimizer step และ val-log.csv ทุก epoch (val_loss + acc_all บน validation) · หยุดเองที่ 50 นาที · เลือก checkpoint จาก validation · เขียน train-config.json model-card.json prompt.md DATA-CARD.md · แพ็ก adapter.tar.gz · โหมด --smoke รัน 4 ตัวอย่างได้ · ไม่ตั้ง HF_HUB_OFFLINE · ไฟล์ /root/ai-accounts/plans/invoiceflow/app/ai/train/train.py มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง) · ไฟล์ของบล็อกนี้ (ai/train/**, ai/requirements-train.txt) ที่เกณฑ์ต้องการมีจริงครบ · ไฟล์นอกรายการนี้เป็นของบล็อกอื่น ห้ามขอให้บล็อกนี้สร้าง",
+   "max_rounds": 3,
+   "review_difficulty": 5,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B10",
+   "depends_on": [
+    "B04",
+    "B09"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B10 (1 ใน 12 บล็อก): eval + loadgen stream + summary + failover (ตามนิยามของ hw_checker)\nรายละเอียดงาน: อ่าน ref/README-hw.md หัวข้อ 'การวัด Serving' 'schema ของ predictions.jsonl' 'รูปแบบของไฟล์ผล' และ ref/problem.md §6 §8 · ภาพย่อก่อนเริ่มยิง · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/eval/**, ai/loadgen/**, ai/requirements-eval.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B10/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/eval/eval.py ยิง 127.0.0.1:8080 ตาม ORDER (model base และ trained) เขียน val_predictions/baseline_predictions/predictions.jsonl ตาม schema แทร็ก B (raw text/logprobs/completion_tokens · answer จาก ai/common/answer.py) และ SCORE ตาม §6 · ai/loadgen/loadgen.py stream closed-loop ขั้น 1…512 warm-up 10s + 60s หยุดเมื่อพลาด SLO 2 ขั้นติด · t_first = chunk แรกที่มีข้อความ · stream_broken · completion_tokens จาก usage · ai/loadgen/summary.py คิด ttft p95 / speed p5 nearest-rank / tokens_per_s / error / capacity ตรงนิยาม · ai/loadgen/failover.py 90s หยุด replica 8002 ที่วินาที 30 · ทดสอบกับ nginx+mock ได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/web/lib/rules.ts (ผลของ B04: แปลงคำตอบ (JSON · เซนต์ · M · D · logprob ของ gross · conf_pct) + rules R1–R4 + G7 + รายงาน + BUG_MODE)\n- /root/ai-accounts/plans/invoiceflow/app/ai/serve/run_replica.sh (ผลของ B09: GPU serving: vLLM 2 replica + nginx_gpu c1/c2/c3)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: ai/eval/**, ai/loadgen/**, ai/requirements-eval.txt (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = ai/loadgen/loadgen.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B07",
+   "depends_on": [
+    "B02",
+    "B05"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B07 (1 ใน 12 บล็อก): หน้าเว็บ: login · submit · results + override · report + CSV · telemetry · build-stamp\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §7.4 และ ref/docs/USER-STORIES.md · ใช้ API และ lib ของ B03 B04 B05 · โลโก้ web/public/logo.png · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/app/layout.tsx, web/app/page.tsx, web/app/globals.css, web/app/login/**, web/app/submit/**, web/app/results/**, web/app/report/**, web/app/telemetry/**, web/app/forbidden/**, web/components/**, web/app/api/items/**, web/app/api/override/**, web/app/api/results/**, web/app/api/report/**, web/app/api/report.csv/**, web/app/api/telemetry/**, web/app/api/me/**, web/test/b07/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B07/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกหน้าและทุก data-testid/แอตทริบิวต์ใน DESIGN §7.4 มีครบ · /results ไม่แบ่งหน้า ใหม่อยู่บน รีเฟรชทุก 1s แสดงหัวใบ 4 ช่อง ยอดเป็นดอลลาร์ conf_pct · override API ตรวจ reviewer และ [...reason.trim()].length ≥ 10 · /report วันนี้ Asia/Bangkok · GET /api/report.csv คอลัมน์ G11 · /telemetry · build-stamp ทุกหน้า · next build ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/web/public/logo.png (ผลของ B02: โลโก้ InvoiceFlow (PNG))\n- /root/ai-accounts/plans/invoiceflow/app/web/lib/dispatcher.ts (ผลของ B05: ส่งชุด + Outbox + Dispatcher (G1–G6 · SKIP LOCKED · data-seq · ย่อภาพ · ลองซ้ำ · upstream_stats · test API))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: web/app/layout.tsx, web/app/page.tsx, web/app/globals.css, web/app/login/**, web/app/submit/**, web/app/results/**, web/app/report/**, web/app/telemetry/**, web/app/forbidden/**, web/components/**, web/app/api/items/**, web/app/api/override/**, web/app/api/results/**, web/app/api/report/**, web/app/api/report.csv/**, web/app/api/telemetry/**, web/app/api/me/**, web/test/b07/** (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = web/app/results/page.tsx)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B11",
+   "depends_on": [
+    "B08"
+   ],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 1200,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B11 (1 ใน 12 บล็อก): dashboard สด + จับภาพทุก 20 วินาที + สร้าง MP4\nรายละเอียดงาน: อ่าน ref/README-hw.md หัวข้อ 'ขั้นที่ 4 · timelapse ระหว่างเทรนและวัดผล' · ห้ามแสดงอีเมล ยอดเครดิต หรือ key · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): dashboard/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B11/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/dashboard/capture.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): dashboard/server.py เสิร์ฟหน้าเดียวบน 127.0.0.1:7860 แสดง tag · phase · loss ล่าสุดจาก train-log.csv · util/mem ของ 2 GPU · เวลา UTC · ค่าเช่าสะสม · dashboard/capture.py จับทุก 20s กว้าง 1280 JPEG q70 ≤150KB ชื่อ <phase>_NNNN.jpg คัดลอกไป ~/evidence/evidence/live/timelapse/frames/ · dashboard/make_mp4.sh ffmpeg 1 fps\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/ai/train/train.py (ผลของ B08: สคริปต์เทรน LoRA Qwen3-VL-2B (seed · split.json · train-log ทุก step · val-log · หยุด 50 นาที · adapter.tar.gz))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: dashboard/** (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = dashboard/capture.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B12",
+   "depends_on": [
+    "B06",
+    "B07",
+    "B10",
+    "B11"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow/app",
+   "timeout": 3000,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ InvoiceFlow (โจทย์ 3 · แทร็ก B · ป้ายเครื่อง hw-41b-ra2vua) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1 แบบ OpenAI-compatible) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: LoRA บน Qwen/Qwen3-VL-2B-Instruct ≤ 60 นาที · vLLM 1 replica ต่อ GPU (8001/8002) หลัง NGINX proxy_buffering off · eval/loadgen stream/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B12 (1 ใน 12 บล็อก): รวมระบบ + ทดสอบโหมดจำลองตาม V1–V17\nรายละเอียดงาน: แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · บันทึกทุกการแก้ใน TEST.md · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): TEST.md, scripts/** · บล็อกนี้ exclusive แก้ไฟล์ของทุกบล็อกได้เพื่อให้รวมกันทำงาน (บันทึกทุกการแก้ใน TEST.md) · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B12/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cp .env.example .env && docker compose up -d --build แล้ว /api/health = 200 ภายใน 600s · smoke ผ่าน: ล็อกอิน 4 บัญชี · ค่าขอบ R1–R4 ใน TEST-DATA §2 · G3 · G4 (ตัวอย่าง V9) · G5 (fail2/poison) · G6 (200/201) · upstream 2 ตัว · stop mock-ai-1 แล้ว 20 รายการไม่มี ERROR · loadgen กับ mock ได้ t_first ทุกคำขอ · BUG_MODE=1 ผิด 3 กติกา · TEST.md บันทึกผลทุกข้อ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow/app/mock-ai/main.py (ผลของ B06: mock-ai OpenAI-compatible (stream + ไม่ stream) + nginx โหมดจำลอง)\n- /root/ai-accounts/plans/invoiceflow/app/web/app/results/page.tsx (ผลของ B07: หน้าเว็บ: login · submit · results + override · report + CSV · telemetry · build-stamp)\n- /root/ai-accounts/plans/invoiceflow/app/ai/loadgen/loadgen.py (ผลของ B10: eval + loadgen stream + summary + failover (ตามนิยามของ hw_checker))\n- /root/ai-accounts/plans/invoiceflow/app/dashboard/capture.py (ผลของ B11: dashboard สด + จับภาพทุก 20 วินาที + สร้าง MP4)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# B08 · LoRA training of Qwen/Qwen3-VL-2B-Instruct (ai/train/train.py) on the rented GPU machine.
+# Install in the same environment as the serving stack so both use one torch/transformers:
+#   pip install -r ai/requirements-serve.txt -r ai/requirements-train.txt
+# vllm==0.15.1 pins torch==2.9.1 · torchvision==0.24.1 · transformers<5 — the ranges below accept those.
+torch>=2.6
+torchvision>=0.21          # fast Qwen2-VL image processor (same preprocessing as vLLM)
+transformers>=4.57.1,<5    # Qwen3-VL support · <5 = the line vllm 0.15.1 installs
+peft>=0.17,<1.0            # LoRA saved in PEFT format (adapter_config.json + adapter_model.safetensors)
+huggingface_hub>=0.34      # downloads; HF_TOKEN is read from the environment
+safetensors>=0.4
+pyarrow>=15                # reads the train/validation parquet files directly (test split never fetched)
+pillow>=10
+numpy
+matplotlib>=3.8            # results/train/curves.png

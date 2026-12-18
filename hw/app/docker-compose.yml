@@ -1,0 +1,67 @@
+services:
+  web:
+    build:
+      context: ./web
+      additional_contexts:
+        ai_common: ./ai/common
+    ports:
+      - "3430:3430"
+    environment:
+      DATABASE_URL: postgres://invoiceflow:invoiceflow@db:5432/invoiceflow
+      SESSION_SECRET: ${SESSION_SECRET:-local-demo-only-change-before-deployment}
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-41b-ra2vua}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key-not-secret}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
+      PROMPT_PATH: /app/ai/common/prompt.json
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: invoiceflow
+      POSTGRES_PASSWORD: invoiceflow
+      POSTGRES_DB: invoiceflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U invoiceflow -d invoiceflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  nginx:
+    build: ./nginx
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-key-not-secret}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-41b-ra2vua}
+    volumes:
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      PORT: "8001"
+    expose: ["8001"]
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      PORT: "8002"
+    expose: ["8002"]
+
+volumes:
+  pgdata:

@@ -1,0 +1,6 @@
+# B10 · ai/eval/eval.py + ai/loadgen/{loadgen,failover}.py (summary.py needs only the standard library)
+# aiohttp and Pillow already come with vllm==0.15.1; uvloop is used when present.
+aiohttp>=3.9
+Pillow>=10.0
+# only for `eval.py prepare-val` (exports the public validation split)
+datasets>=2.19

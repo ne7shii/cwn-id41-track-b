@@ -1,0 +1,206 @@
+▶ run invoiceflow-20261218-035211 · run directory /root/ai-accounts/.agent-team/invoiceflow-20261218-035211
+· บัญชีที่อนุญาต: cyolo1, yolo1
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+· แผน: B01→cyolo1, B02→cyolo1, B03→yolo1, B04→yolo/cyolo, B06→cyolo1, B09→cyolo1, B05→yolo/cyolo, B08→yolo/cyolo, B10→yolo1, B07→yolo1, B11→cyolo1, B12→yolo1
+▶ B01 → cyolo1 (gpt-6.3-astra/medium)
+▶ B02 → cyolo1 (gpt-6.3-astra/low)
+✔ B02 ← cyolo1 43.1s in=96558 out=378 
+✔ B01 ← cyolo1 128.2s in=264734 out=4322 
+▶ B06 → cyolo1 (gpt-6.3-astra/high)
+▶ B09 → cyolo1 (gpt-6.3-astra/medium)
+▶ B03 → yolo1 (opus/high)
+▶ B04#w1 → yolo1 (opus/xhigh)
+✔ B09 ← cyolo1 89.4s in=235101 out=2393 
+✔ B06 ← cyolo1 229.0s in=590949 out=7223 
+✔ B03 ← yolo1 433.3s in=62 out=41823 
+✔ B04#w1 ← yolo1 728.4s in=76 out=86131 
+▶ B04#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B04#r1 ← cyolo1 84.2s in=638326 out=1901 
+▶ B04#w2 → yolo1 (opus/xhigh)
+✔ B04#w2 ← yolo1 243.6s in=66 out=26268 
+▶ B04#r2 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B04#r2 ← cyolo1 107.3s in=787754 out=2718 
+✔ B04 APPROVED ในรอบ 2
+▶ B10 → yolo1 (opus/xhigh)
+▶ B05#w1 → yolo1 (opus/xhigh)
+▶ B08#w1 → yolo1 (opus/max)
+✔ B05#w1 ← yolo1 1066.4s in=120 out=93058 
+▶ B05#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r1 ← cyolo1 156.4s in=1164127 out=3351 
+▶ B05#w2 → yolo1 (opus/xhigh)
+✔ B10 ← yolo1 1526.2s in=138 out=112768 
+✔ B05#w2 ← yolo1 403.5s in=76 out=22063 
+▶ B05#r2 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r2 ← cyolo1 171.4s in=1340807 out=4039 
+✘ B05: ไม่ได้ APPROVED ภายใน max_rounds=2
+⛔ B07 ถูกบล็อกเพราะ B05
+⛔ B12 ถูกบล็อกเพราะ B07
+▶ resume invoiceflow-20261218-035211: รันใหม่เฉพาะ B05, B08, B07, B11, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+▶ B08#w1 → yolo1 (opus/max)
+▶ B05#w1 → yolo1 (opus/xhigh)
+✘ B08#w1 ← yolo1 2402.9s in=274 out=2942 (timeout: timeout after 2400s)
+✘ B08: timeout after 2400s
+⛔ B11 ถูกบล็อกเพราะ B08
+
+## สรุป run invoiceflow-20261218-035211
+run directory: /root/ai-accounts/.agent-team/invoiceflow-20261218-035211
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 128.2 | 264734 | 4322 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 43.1 | 96558 | 378 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/invoiceflow/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 433.4 | 62 | 41823 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 1163.7 | 1426222 | 117018 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B06 | cyolo1 | gpt-6.3-astra/high | 229.0 | 590949 | 7223 | ok |
+| B09 | cyolo1 | gpt-6.3-astra/medium | 89.5 | 235101 | 2393 | ok |
+| B05 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 1797.9 | 2505130 | 122511 | running |
+| B08 | yolo1 | opus/max | 2403.2 | 274 | 2942 | failed: timeout after 2400s |
+| B10 | yolo1 | opus/xhigh | 1526.3 | 138 | 112768 | ok |
+| B07 | yolo1 | - | 0 | 0 | 0 | pending |
+| B11 | cyolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B08 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B12 | yolo1 | - | 0 | 0 | 0 | pending |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 42% (ข้อมูล 2026-12-18 04:47) |
+▶ resume invoiceflow-20261218-035211: รันใหม่เฉพาะ B05, B08, B07, B11, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@04:46:49, yolo1=พร้อม@04:46:48
+▶ B08#w1 → yolo1 (opus/max)
+▶ B05#w1 → yolo1 (opus/xhigh)
+✔ B08#w1 ← yolo1 399.1s in=48 out=31746 
+▶ B08#r1 → cyolo1 (gpt-6.3-astra/max)
+✔ B05#w1 ← yolo1 562.4s in=52 out=18288 
+▶ B05#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✘ B05#r1 ← cyolo1 66.7s in=0 out=0 (limit: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), …)
+↪ ย้ายงาน B05#r1: cyolo1 → None (cyolo1 ล้มเพราะ limit)
+✘ B05: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 8:13 AM.
+⛔ B07 ถูกบล็อกเพราะ B05
+⛔ B12 ถูกบล็อกเพราะ B07
+✘ B08#r1 ← cyolo1 231.5s in=0 out=0 (limit: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), …)
+↪ ย้ายงาน B08#r1: cyolo1 → None (cyolo1 ล้มเพราะ limit)
+✘ B08: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 8:13 AM.
+⛔ B11 ถูกบล็อกเพราะ B08
+
+## สรุป run invoiceflow-20261218-035211
+run directory: /root/ai-accounts/.agent-team/invoiceflow-20261218-035211
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 128.2 | 264734 | 4322 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 43.1 | 96558 | 378 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/invoiceflow/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 433.4 | 62 | 41823 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 1163.7 | 1426222 | 117018 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B06 | cyolo1 | gpt-6.3-astra/high | 229.0 | 590949 | 7223 | ok |
+| B09 | cyolo1 | gpt-6.3-astra/medium | 89.5 | 235101 | 2393 | ok |
+| B05 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 629.2 | 2505182 | 140799 | failed: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/expl… |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/max,opus/max | 630.7 | 322 | 34688 | failed: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/expl… |
+| B10 | yolo1 | opus/xhigh | 1526.3 | 138 | 112768 | ok |
+| B07 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B05 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B11 | cyolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B08 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B12 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B07 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B05#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:15 |
+| B08#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:17 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 42% (ข้อมูล 2026-12-18 04:56) |
+▶ resume invoiceflow-20261218-035211: รันใหม่เฉพาะ B05, B08, B07, B11, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+▶ B05#w1 → yolo1 (opus/xhigh)
+▶ B08#w1 → yolo1 (opus/max)
+✔ B05#w1 ← yolo1 154.7s in=52 out=11123 
+▶ B05#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r1 ← cyolo1 236.0s in=1768718 out=5429 
+✔ B05 APPROVED ในรอบ 1
+▶ B07 → yolo1 (opus/high)
+✔ B07 ← yolo1 831.4s in=116 out=67305 
+✔ B08#w1 ← yolo1 1856.6s in=154 out=76306 
+▶ B08#r1 → cyolo1 (gpt-6.3-astra/max)
+✔ B08#r1 ← cyolo1 102.0s in=571313 out=2206 
+▶ B08#w2 → yolo1 (opus/max)
+✔ B08#w2 ← yolo1 2339.1s in=158 out=140704 
+▶ B08#r2 → cyolo1 (gpt-6.3-astra/max)
+✔ B08#r2 ← cyolo1 125.1s in=634428 out=2408 
+✘ B08: ไม่ได้ APPROVED ภายใน max_rounds=2
+⛔ B11 ถูกบล็อกเพราะ B08
+⛔ B12 ถูกบล็อกเพราะ B11
+
+## สรุป run invoiceflow-20261218-035211
+run directory: /root/ai-accounts/.agent-team/invoiceflow-20261218-035211
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 128.2 | 264734 | 4322 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 43.1 | 96558 | 378 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/invoiceflow/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 433.4 | 62 | 41823 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 1163.7 | 1426222 | 117018 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B06 | cyolo1 | gpt-6.3-astra/high | 229.0 | 590949 | 7223 | ok |
+| B09 | cyolo1 | gpt-6.3-astra/medium | 89.5 | 235101 | 2393 | ok |
+| B05 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 390.8 | 4273952 | 157351 | ok (APPROVED รอบ 1 โดย cyolo1) |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/max,opus/max | 4423.0 | 1206375 | 256312 | bad_output: ไม่ได้ APPROVED ภายใน max_rounds=2 |
+| B10 | yolo1 | opus/xhigh | 1526.3 | 138 | 112768 | ok |
+| B07 | yolo1 | opus/high | 831.5 | 116 | 67305 | ok |
+| B11 | cyolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B08 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B12 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B11 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B05#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:15 |
+| B08#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:17 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 45% (ข้อมูล 2026-12-18 08:48) |
+▶ resume invoiceflow-20261218-035211: รันใหม่เฉพาะ B08, B11, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+▶ B08#w1 → yolo1 (opus/max)
+✔ B08#w1 ← yolo1 798.8s in=64 out=89834 
+▶ B08#r1 → cyolo1 (gpt-6.3-astra/max)
+✔ B08#r1 ← cyolo1 85.1s in=586344 out=1880 
+✔ B08 APPROVED ในรอบ 1
+▶ B11 → cyolo1 (gpt-6.3-astra/medium)
+✔ B11 ← cyolo1 368.8s in=805531 out=10192 
+▶ B12 → yolo1 (opus/high)
+✔ B12 ← yolo1 771.4s in=82 out=39539 
+
+## สรุป run invoiceflow-20261218-035211
+run directory: /root/ai-accounts/.agent-team/invoiceflow-20261218-035211
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 128.2 | 264734 | 4322 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 43.1 | 96558 | 378 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/invoiceflow/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 433.4 | 62 | 41823 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 1163.7 | 1426222 | 117018 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B06 | cyolo1 | gpt-6.3-astra/high | 229.0 | 590949 | 7223 | ok |
+| B09 | cyolo1 | gpt-6.3-astra/medium | 89.5 | 235101 | 2393 | ok |
+| B05 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 390.8 | 4273952 | 157351 | ok (APPROVED รอบ 1 โดย cyolo1) |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/max,opus/max | 883.9 | 1792783 | 348026 | ok (APPROVED รอบ 1 โดย cyolo1) |
+| B10 | yolo1 | opus/xhigh | 1526.3 | 138 | 112768 | ok |
+| B07 | yolo1 | opus/high | 831.5 | 116 | 67305 | ok |
+| B11 | cyolo1 | gpt-6.3-astra/medium | 368.9 | 805531 | 10192 | ok |
+| B12 | yolo1 | opus/high | 771.4 | 82 | 39539 | ok |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B05#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:15 |
+| B08#r1 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 05:07:17 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 46% (ข้อมูล 2026-12-18 10:12) |

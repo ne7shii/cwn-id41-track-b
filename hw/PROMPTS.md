@@ -83,3 +83,12 @@ dagplan.py export invoiceflow → patchgraph.py invoiceflow (แก้บรร�
 ตรวจซ้ำบนเครื่อง host: cp .env.example .env && docker compose up -d --build แล้ว scripts/smoke.py
 เขียนใน REPORT.md: บล็อกที่เบี่ยงจากแผนมากที่สุดและสาเหตุ · ประวัติทุก run ที่รันจริง
 ```
+
+พรอมต์เสริมที่ใช้ระหว่าง run (ผ่าน `team.py run graph.json --resume invoiceflow-20261218-035211 --set …`):
+
+```text
+B08.prompt += ห้ามรัน Qwen ขนาดจริงบน CPU (ใช้โมเดลจิ๋ว/mock) · ทำให้เสร็จใน ≤ 35 นาที · B08.timeout=3600 · B05.max_rounds=3
+B08.prompt += [รอบแก้จากผลตรวจ Codex r2] แก้เฉพาะ 2 ข้อที่ผู้ตรวจค้าง: (1) best() เลือกเฉพาะ checkpoint ที่ validation ครบ 50 ใบ ·
+  ไม่มีเลย = exit ≠ 0 ไม่แพ็ก (2) ประมาณเวลา prefill+decode ก่อนเรียก generate() ทุกครั้ง · เคสจำลอง micro_s=12.5 loss_s=14 prefill_s=100
+  ต้องเริ่มแพ็กก่อนวินาที 2910 · เพิ่ม unit test นาฬิกาจำลอง · B08.max_rounds=3
+```

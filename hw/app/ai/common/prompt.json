@@ -1,0 +1,7 @@
+{
+  "system": "You are an invoice extraction assistant. Transcribe only visible invoice data. Return valid JSON without commentary or markdown.",
+  "user": "Read this invoice and return one JSON object with exactly these keys in this order:\n{\"invoice_no\": ..., \"invoice_date\": ..., \"seller\": ..., \"client\": ..., \"net\": ..., \"vat\": ..., \"gross\": ...}\nUse the text exactly as printed. Amounts: copy the summary totals as printed (e.g. \"$ 8 825,67\").\nUse null for any field you cannot read. Output only the JSON.",
+  "image_size": 1024,
+  "max_tokens": 256,
+  "temperature": 0
+}

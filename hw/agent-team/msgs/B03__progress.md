@@ -1,0 +1,2 @@
+- 2026-12-18 03:55:53 B03 เริ่ม: อ่าน DESIGN/REQ แล้ว · เขียน migrations + lib/db.ts + lib/auth.ts + middleware + api/auth
+- 2026-12-18 04:01:35 B03 เสร็จ: migrations 001/002 + run.ts · lib/db.ts · lib/auth.ts · middleware.ts · api/auth/{login,logout,me} · test/b03 56/56 ผ่าน · next build + curl G12 ผ่าน · ลบ .tmp-B03 และหยุด container แล้ว

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>InvoiceFlow · Live training</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121f;color:#ecf3ff;font:17px Arial,sans-serif;font-variant-numeric:tabular-nums;width:1280px;padding:0 32px}
+header,footer,.row,h2{display:flex;align-items:center;justify-content:space-between}
+header{height:88px}h1{font-size:29px;letter-spacing:-1px}h1 span{font-weight:400;color:#9baec8;margin-left:16px;font-size:21px}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:264px 282px;gap:16px}
+section{border:1px solid #2a3b52;background:#111e30;border-radius:14px;padding:20px 24px}
+h2{font-size:20px;margin:0 0 18px}small,footer,.sub{color:#a7bcd5;font-size:16px;font-weight:400}
+b,#phase{color:#53e1bd}#phase{background:#153d3d;border-radius:8px;padding:9px 18px;text-transform:uppercase;letter-spacing:2px}
+time,footer{font-family:monospace}time{font-size:21px}footer{height:70px}
+#tag{font-size:24px}#vast{width:548px;height:93px;object-fit:contain;object-position:left center;display:none}
+#instance{height:97px;display:flex;align-items:center}.price{border-top:1px solid #31435b;padding-top:13px}
+.price strong{display:block;margin-top:5px;font-size:20px}
+.track{height:9px;background:#27374f;border-radius:6px;margin:11px 0;overflow:hidden}
+.fill{height:100%;background:#53e1bd;border-radius:6px}.mem .fill{background:#89afff}
+.gpu{display:grid;grid-template-columns:80px 1fr 1.3fr;gap:18px;align-items:center;height:85px}
+.gpu strong{font-size:19px}.gpu .sub{font-size:15px}.eval{padding:8px 0 18px}.eval strong{font-size:21px}
+canvas{display:block;margin:12px 0 0}#val{color:#ffc880}#warning{color:#ffb475}
+</style>
+<header><h1>InvoiceFlow<span>Live training dashboard</span></h1><strong id="phase">Connecting</strong><time id="utc"></time></header>
+<main>
+<section><h2>Vast.ai · Instances <small id="tag"></small></h2>
+<div id="instance"><img id="vast" alt=""><span class="sub" id="preview">Instance capture unavailable</span></div>
+<div class="row price"><div>Uptime<strong id="uptime"></strong></div><div>Hourly rate<strong id="rate"></strong></div><div>Estimated rent<strong id="cost"></strong></div></div></section>
+<section><h2>GPU activity <small>nvidia-smi · 3 s refresh</small></h2><div id="gpus"></div></section>
+<section><h2>Loss history <small id="step"></small></h2><div class="row"><b id="train"></b><b id="val"></b><span id="metric"></span></div><canvas width="548" height="167"></canvas></section>
+<section><h2>Evaluation <small>Hidden set · responses</small></h2><div id="eval"></div></section>
+</main>
+<footer><span id="nonce"></span><span id="warning"></span><span id="sha"></span></footer>
+<script>
+const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value
+const bar=p=>'<div class="track"><div class="fill" style="width:'+Math.min(100,p)+'%"></div></div>'
+function plot(train,val){
+ const ctx=document.querySelector('canvas').getContext('2d'), all=train.concat(val)
+ ctx.clearRect(0,0,548,167);ctx.font='14px Arial';ctx.fillStyle='#a7bcd5'
+ if(!all.length){ctx.fillText('Waiting for the first training step',165,90);return}
+ const max=Math.max(.001,...all.map(p=>p[1])), end=Math.max(1,...all.map(p=>p[0]))
+ for(let i=0;i<=3;i++){
+   const y=12+i*42;ctx.fillText((max*(3-i)/3).toFixed(2),0,y+5)
+   ctx.fillStyle='#2a3b52';ctx.fillRect(46,y,494,1);ctx.fillStyle='#a7bcd5'
+ }
+ ctx.fillText('0',46,161);ctx.fillText('Step '+end,465,161)
+ for(const [points,color] of [[train,'#53e1bd'],[val,'#ffc880']]){
+   ctx.lineWidth=2;ctx.strokeStyle=ctx.fillStyle=color;ctx.beginPath()
+   const xy=([s,l])=>[46+494*s/end,138-126*l/max]
+   points.forEach(p=>ctx.lineTo(...xy(p)));ctx.stroke()
+   for(const p of points===val?points:points.slice(-1)){
+     ctx.beginPath();ctx.arc(...xy(p),4,0,Math.PI*2);ctx.fill()
+   }
+ }
+}
+function render(d){
+ for(const key of ['tag','phase'])put(key,d[key])
+ put('utc',d.utc+' UTC');put('nonce','Nonce '+(d.nonce??'—'));put('sha','Evidence commit '+(d.sha??'—'))
+ put('uptime',d.uptime==null?'—':Math.floor(d.uptime/3600)+'h '+Math.floor(d.uptime%3600/60)+'m')
+ for(const k of ['rate','cost'])put(k,d[k]==null?'—':'$'+d[k].toFixed(4))
+ $('gpus').innerHTML=d.gpus.map((g,i)=>'<div class="gpu"><strong>GPU '+i+'</strong>'+(g?
+ '<div>Utilization · '+g[0]+'%'+bar(g[0])+'</div><div class="mem">'+g[1]+' / '+g[2]+' MiB'+bar(100*g[1]/g[2])+'</div>':'<span class="sub">Unavailable</span>')+'</div>').join('')
+ const t=d.train.at(-1),v=d.val.at(-1)
+ put('step','Step '+(t?.[0]??'—'));put('train','Train '+(t?.[1].toFixed(5)??'—'))
+ put('val','Val '+(v?.[1].toFixed(5)??'—'));put('metric','Acc all '+(v?v[2]+'%':'—'))
+ plot(d.train,d.val)
+ $('eval').innerHTML=['Baseline','Trained'].map(name=>{
+   const [n,e,a,b]=d[name.toLowerCase()]
+   return '<div class="eval"><div class="row"><strong>'+name+'</strong><strong>'+n+' / '+(d.total||'—')+'</strong></div>'+bar(d.total?100*n/d.total:0)+'<div class="row sub"><span>Errors '+e+'</span><span>:8001 &nbsp; '+a+'</span><span>:8002 &nbsp; '+b+'</span></div></div>'
+ }).join('')
+ put('warning',d.cost==null?'Rental rate or start unavailable':'')
+}
+let pending
+window.refresh=()=>pending??=(fetch('/metrics').then(r=>r.json()).then(render).catch(()=>put('warning','Disconnected')).finally(()=>pending=null))
+refresh();setInterval(refresh,3000)
+</script></html>
