@@ -1,0 +1,53 @@
+{
+  "id": "TC-PRI-1",
+  "title": "TC-PRI-1 · G7 R2(WARN)+R3 M2(ALERT) → ALERT",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m2.jpg: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m2.jpg: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m2.jpg: คอลัมน์ M",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m2.jpg: คอลัมน์ ยอดรวม",
+      "expected": "$10,000.00",
+      "actual": "$10,000.00",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.129
+}

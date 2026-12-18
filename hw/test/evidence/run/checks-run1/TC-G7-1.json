@@ -1,0 +1,101 @@
+{
+  "id": "TC-G7-1",
+  "title": "TC-G7-1 · ชุดผสม 6 ใบ คิดสถานะอิสระ (INVALID > ALERT > WARN > OK)",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (6 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "6",
+      "actual": "6",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000002_m0.jpg: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000002_m0.jpg: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m1.jpg: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m1.jpg: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_01.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_01.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1_01.jpg: data-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1_01.jpg: data-original-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m0_01.jpg: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m0_01.jpg: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0_01.jpg: data-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0_01.jpg: data-original-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.097
+}

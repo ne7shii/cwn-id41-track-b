@@ -1,0 +1,94 @@
+{
+  "run": "bug1",
+  "made_utc": "2026-12-18T05:16:56.825Z",
+  "limits": {
+    "fps": 10,
+    "width": 960,
+    "max_s": 20,
+    "max_bytes": 3145728,
+    "max_total": 62914560
+  },
+  "files": {
+    "TC-R1-2": {
+      "file": "test/evidence/bughunt/gif/TC-R1-2.gif",
+      "bytes": 205087,
+      "video_s": 6.76,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 6.76,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-R2-2": {
+      "file": "test/evidence/bughunt/gif/TC-R2-2.gif",
+      "bytes": 213145,
+      "video_s": 6.92,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 6.92,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-R1-5": {
+      "file": "test/evidence/bughunt/gif/TC-R1-5.gif",
+      "bytes": 203251,
+      "video_s": 6.76,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 6.76,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-G6-2": {
+      "file": "test/evidence/bughunt/gif/TC-G6-2.gif",
+      "bytes": 383131,
+      "video_s": 10.16,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0.32,
+      "len_s": 9.84,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-G6-3": {
+      "file": "test/evidence/bughunt/gif/TC-G6-3.gif",
+      "bytes": 235970,
+      "video_s": 8.92,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0.29,
+      "len_s": 8.63,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-CFG-1": {
+      "file": "test/evidence/bughunt/gif/TC-CFG-1.gif",
+      "bytes": 320843,
+      "video_s": 5.48,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 5.48,
+      "dims": "960,570",
+      "status": "failed"
+    },
+    "TC-BUG-1": {
+      "file": "test/evidence/bughunt/gif/TC-BUG-1.gif",
+      "bytes": 1062553,
+      "video_s": 17.24,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 17.24,
+      "dims": "960,570",
+      "status": "passed"
+    }
+  },
+  "total_bytes": 2623980,
+  "count": 7,
+  "over_3mb": [],
+  "over_20s": []
+}

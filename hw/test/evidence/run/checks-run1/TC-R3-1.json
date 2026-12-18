@@ -1,0 +1,71 @@
+{
+  "id": "TC-R3-1",
+  "title": "TC-R3-1 · R3 M=0 → OK · หัวใบ 4 ช่อง MOCK",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: คอลัมน์ M",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: เลขที่",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: วันที่",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: ผู้ขาย",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0.jpg: ผู้ซื้อ",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.051
+}

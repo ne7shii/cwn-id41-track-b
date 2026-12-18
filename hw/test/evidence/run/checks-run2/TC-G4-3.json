@@ -1,0 +1,53 @@
+{
+  "id": "TC-G4-3",
+  "title": "TC-G4-3 · ปกติ 2 → ด่วน 3 → seq 1–3 ด่วน · 4–5 ปกติ",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "ส่งปกติ 2 ใบ (n01.jpg…)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ส่งด่วน 3 ใบ (u01.jpg…)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: 5 แถว QUEUED",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: data-seq ว่างทุกแถว",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: data-attempts=\"0\" ทุกแถว",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "data-seq = 1..5 ไม่ซ้ำ ไม่ขาด",
+      "expected": "[1,2,3,4,5]",
+      "actual": "[1,2,3,4,5]",
+      "ok": true
+    },
+    {
+      "label": "รูปแบบ seq 1–5",
+      "expected": "UUUNN",
+      "actual": "UUUNN",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 8.662
+}

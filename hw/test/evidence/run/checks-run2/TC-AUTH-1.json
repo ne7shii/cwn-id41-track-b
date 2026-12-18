@@ -1,0 +1,59 @@
+{
+  "id": "TC-AUTH-1",
+  "title": "TC-AUTH-1 · รหัสผิด / ผู้ใช้ไม่มี → login-error · 401 · ไม่มีเซสชัน",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "staff1: POST /api/auth/login status",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "label": "staff1: login-error แสดง",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "staff1: URL ยังเป็น /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "staff1: ไม่มีเซสชัน (เปิด /results ถูกพาไป /login)",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "nobody: POST /api/auth/login status",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "label": "nobody: login-error แสดง",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "nobody: URL ยังเป็น /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "nobody: ไม่มีเซสชัน (เปิด /results ถูกพาไป /login)",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.919
+}

@@ -1,0 +1,35 @@
+playwright-cli -s=ch3-review open --config=.playwright/cli.config.json http://127.0.0.1:3432/login
+playwright-cli -s=ch3-review resize 1600 1000
+playwright-cli -s=ch3-review fill getByTestId\(\'login-username\'\) reviewer1
+playwright-cli -s=ch3-review fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch3-review click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch3-review eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.unit+\':\'+r.dataset.item+\':\'+r.dataset.status+\':\'+\!\!r.querySelector\(\'\[data-testid=override-open\]\'\)\).join\(\'\ \|\ \'\)
+playwright-cli -s=ch3-review screenshot --filename=test/evidence/exploration/ch3-01-reviewer-results.png
+playwright-cli -s=ch3-review click locator\(\'\[data-testid=result-row\]\[data-item=\"n10000_v700_g10700_m0_01.jpg\"\]\'\).getByTestId\(\'override-open\'\)
+playwright-cli -s=ch3-review select getByTestId\(\'override-status\'\) WARN
+playwright-cli -s=ch3-review fill getByTestId\(\'override-reason\'\) blurry-09
+playwright-cli -s=ch3-review click getByTestId\(\'override-submit\'\)
+playwright-cli -s=ch3-review eval \(document.querySelector\(\'\[data-testid=override-error\]\'\)\?.textContent\|\|\'-\'\)\ +\ \'\ \|\ dialog=\'\ +\ \!\!document.querySelector\(\'dialog\[open\]\,\[role=dialog\]\'\)\ +\ \'\ \|\ row=\'\ +\ \(\(\)=\>\{const\ r=document.querySelector\(\'\[data-testid=result-row\]\[data-item=\"n10000_v700_g10700_m0_01.jpg\"\]\'\)\;return\ r.dataset.status+\'/\'+r.dataset.originalStatus\}\)\(\)
+playwright-cli -s=ch3-review screenshot --filename=test/evidence/exploration/ch3-02-g8-reason9-rejected.png
+playwright-cli -s=ch3-review select getByTestId\(\'override-status\'\) WARN
+playwright-cli -s=ch3-review fill getByTestId\(\'override-reason\'\) \ \ abcdefghi\ \ 
+playwright-cli -s=ch3-review click getByTestId\(\'override-submit\'\)
+playwright-cli -s=ch3-review eval \(document.querySelector\(\'\[data-testid=override-error\]\'\)\?.textContent\|\|\'-\'\)\ +\ \'\ \|\ dialog=\'\ +\ \!\!document.querySelector\(\'dialog\[open\]\,\[role=dialog\]\'\)\ +\ \'\ \|\ row=\'\ +\ \(\(\)=\>\{const\ r=document.querySelector\(\'\[data-testid=result-row\]\[data-item=\"n10000_v700_g10700_m0_01.jpg\"\]\'\)\;return\ r.dataset.status+\'/\'+r.dataset.originalStatus\}\)\(\)
+playwright-cli -s=ch3-review select getByTestId\(\'override-status\'\) WARN
+playwright-cli -s=ch3-review fill getByTestId\(\'override-reason\'\) blurry-010
+playwright-cli -s=ch3-review click getByTestId\(\'override-submit\'\)
+playwright-cli -s=ch3-review eval \(document.querySelector\(\'\[data-testid=override-error\]\'\)\?.textContent\|\|\'-\'\)\ +\ \'\ \|\ dialog=\'\ +\ \!\!document.querySelector\(\'dialog\[open\]\,\[role=dialog\]\'\)\ +\ \'\ \|\ row=\'\ +\ \(\(\)=\>\{const\ r=document.querySelector\(\'\[data-testid=result-row\]\[data-item=\"n10000_v700_g10700_m0_01.jpg\"\]\'\)\;return\ r.dataset.status+\'/\'+r.dataset.originalStatus\}\)\(\)
+playwright-cli -s=ch3-review screenshot --filename=test/evidence/exploration/ch3-03-g8-reason10-accepted.png
+playwright-cli -s=ch3-review reload
+playwright-cli -s=ch3-review eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(-10\)+\':\'+r.dataset.status+\'/\'+r.dataset.originalStatus+\':gross=\'+r.dataset.grossC\).join\(\'\ \|\ \'\)
+playwright-cli -s=ch3-review goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-review eval document.querySelector\(\'\[data-testid=report-date\]\'\).value\ +\ \'\ \|\|\ \'\ +\ JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\(\{...r.dataset\}\)\)\)
+playwright-cli -s=ch3-review screenshot --filename=test/evidence/exploration/ch3-04-report-after-overrides.png
+playwright-cli -s=ch3-review goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-review screenshot --filename=test/evidence/exploration/ch3-05-report-td-g9-1.png
+playwright-cli -s=ch3-review snapshot --filename=test/evidence/exploration/ch3-05-report-snapshot.yml
+playwright-cli -s=ch3-review click getByTestId\(\'report-export-csv\'\)
+playwright-cli -s=ch3-review fill getByTestId\(\'report-date\'\) 2026-12-17
+playwright-cli -s=ch3-review eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>r.dataset.unit+\':\'+r.dataset.total+\':\'+r.dataset.okRate\)\)
+playwright-cli -s=ch3-review goto http://127.0.0.1:3432/results
+playwright-cli -s=ch3-review eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.status+\':\'+\!\!r.querySelector\(\'\[data-testid=override-open\]\'\)\).join\(\'\ \'\)

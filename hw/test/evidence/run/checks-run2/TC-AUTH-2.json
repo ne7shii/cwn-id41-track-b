@@ -1,0 +1,83 @@
+{
+  "id": "TC-AUTH-2",
+  "title": "TC-AUTH-2 · login ครบ 4 บัญชี → หน้าหลักของบทบาท → logout",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "staff1: login สำเร็จ (URL ไม่ใช่ /login)",
+      "expected": "≠ /login",
+      "actual": "/submit",
+      "ok": true
+    },
+    {
+      "label": "staff1: เห็น submit-files ที่ /submit",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "staff1: หลัง logout เปิด /submit ถูกพาไป /login",
+      "expected": "/login…",
+      "actual": "/login?next=%2Fsubmit",
+      "ok": true
+    },
+    {
+      "label": "staff2: login สำเร็จ (URL ไม่ใช่ /login)",
+      "expected": "≠ /login",
+      "actual": "/submit",
+      "ok": true
+    },
+    {
+      "label": "staff2: เห็น submit-files ที่ /submit",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "staff2: หลัง logout เปิด /submit ถูกพาไป /login",
+      "expected": "/login…",
+      "actual": "/login?next=%2Fsubmit",
+      "ok": true
+    },
+    {
+      "label": "reviewer1: login สำเร็จ (URL ไม่ใช่ /login)",
+      "expected": "≠ /login",
+      "actual": "/results",
+      "ok": true
+    },
+    {
+      "label": "reviewer1: เห็น report-date ที่ /report",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "reviewer1: หลัง logout เปิด /report ถูกพาไป /login",
+      "expected": "/login…",
+      "actual": "/login?next=%2Freport",
+      "ok": true
+    },
+    {
+      "label": "admin1: login สำเร็จ (URL ไม่ใช่ /login)",
+      "expected": "≠ /login",
+      "actual": "/telemetry",
+      "ok": true
+    },
+    {
+      "label": "admin1: เห็น telemetry-pending ที่ /telemetry",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "admin1: หลัง logout เปิด /telemetry ถูกพาไป /login",
+      "expected": "/login…",
+      "actual": "/login?next=%2Ftelemetry",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 10.152
+}

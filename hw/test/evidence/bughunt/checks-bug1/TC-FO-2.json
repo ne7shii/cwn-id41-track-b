@@ -1,0 +1,68 @@
+{
+  "id": "TC-FO-2",
+  "title": "TC-FO-2 · mock-ai-1 ฟื้น: 5 ใบช่วงล้ม OK · รอ ≥ 35 s · 30 ใบใหม่ → :8002 กลับ up",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "FO-2a ส่ง 5 ใบ (ช่วงล้ม)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "FO-2a 5 ใบแรกจบ OK ครบ",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "start mock-ai-1 แล้ว NGINX ตอบ",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "FO-2b ส่ง 15 ใบ (b)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "FO-2b ส่ง 15 ใบ (c)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "30 แถวใหม่ OK",
+      "expected": "30",
+      "actual": "30",
+      "ok": true
+    },
+    {
+      "label": "รวม 35 แถว",
+      "expected": "35",
+      "actual": "35",
+      "ok": true
+    },
+    {
+      "label": ":8002 กลับเป็น up",
+      "expected": "up",
+      "actual": "up",
+      "ok": true
+    },
+    {
+      "label": ":8002 data-count > 0",
+      "expected": "> 0",
+      "actual": "12",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "คำขอที่ล้มครั้งสุดท้าย 2026-12-18T05:15:28.742Z · รอเพิ่ม 35.0 s (fail_timeout=30s)",
+    "P8: start mock-ai-1 · NGINX ตอบ=true · health=200"
+  ],
+  "gif_start_s": 48.508,
+  "duration_s": 57.855
+}

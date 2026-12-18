@@ -1,0 +1,47 @@
+{
+  "id": "TC-G10-2",
+  "title": "TC-G10-2 · 4 OK + 1 ALERT → 80.0 · none (เท่ากับเกณฑ์)",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "U1: data-total",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-ok",
+      "expected": "4",
+      "actual": "4",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-alert",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "80.0",
+      "actual": "80.0",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 1.16,
+  "duration_s": 6.02
+}

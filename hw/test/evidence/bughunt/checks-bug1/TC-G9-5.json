@@ -1,0 +1,161 @@
+{
+  "id": "TC-G9-5",
+  "title": "TC-G9-5 · report-date ตั้งต้น = วันนี้ Asia/Bangkok · แยก U1/U2 · เมื่อวาน = 0",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "[staff2] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff2] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff2] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "report-date ตั้งต้น = วันนี้ (Asia/Bangkok)",
+      "expected": "2026-12-18",
+      "actual": "2026-12-18",
+      "ok": true
+    },
+    {
+      "label": "จำนวน report-row",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "U1: data-total",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "100.0",
+      "actual": "100.0",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    },
+    {
+      "label": "U2: data-total",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "U2: data-n-warn",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "U2: data-ok-rate",
+      "expected": "0.0",
+      "actual": "0.0",
+      "ok": true
+    },
+    {
+      "label": "U2: data-alert",
+      "expected": "red",
+      "actual": "red",
+      "ok": true
+    },
+    {
+      "label": "U2: สีของอัตรา (แดง)",
+      "expected": "สีแดง",
+      "actual": "rgb(180, 35, 24)",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U1: data-total",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U1: data-ok-rate",
+      "expected": "NA",
+      "actual": "NA",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U2: data-total",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U2: data-ok-rate",
+      "expected": "NA",
+      "actual": "NA",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U2: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "เมื่อวาน U2: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 11.027
+}

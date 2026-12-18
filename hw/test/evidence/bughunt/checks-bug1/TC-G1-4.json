@@ -1,0 +1,65 @@
+{
+  "id": "TC-G1-4",
+  "title": "TC-G1-4 · ชุดว่าง (UI + API) → 400 · ชุด 29 ใบ → 201 · 29 แถว OK",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "UI ชุดว่าง: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "กรุณาเลือกรูปอย่างน้อย 1 ใบ (ส่งได้ชุดละ 1–30 ใบ)",
+      "ok": true
+    },
+    {
+      "label": "API POST /api/batches ไม่มี files (staff1) status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "ชุดว่าง: ไม่บันทึก (0 แถว)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (29 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "29",
+      "actual": "29",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ข้อความรับ 29 ใบ",
+      "expected": "มี \"29\"",
+      "actual": "รับแล้ว 29 ใบ · ดูผล",
+      "ok": true
+    },
+    {
+      "label": "29 แถว OK/OK",
+      "expected": "29",
+      "actual": "29",
+      "ok": true
+    },
+    {
+      "label": "data-item ไม่ซ้ำ",
+      "expected": "29",
+      "actual": "29",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 8.728
+}

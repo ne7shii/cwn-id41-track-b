@@ -1,0 +1,190 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-CFG-1 "
+    ],
+    "configFile": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/playwright.config.ts",
+    "rootDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/gpu",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/gpu",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "snapshotDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3432",
+          "channel": "chrome",
+          "launchOptions": {
+            "chromiumSandbox": false
+          },
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 760
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 760
+            }
+          },
+          "screenshot": "off",
+          "trace": "off",
+          "acceptDownloads": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 15000,
+          "navigationTimeout": 20000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/root/ai-accounts/plans/invoiceflow-d/app/test/evidence/run/results-gpu.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "06-infra.spec.ts",
+      "file": "06-infra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5457,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T06:07:48.639Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1DRkctMSIsCiAgInRpdGxlIjogIlRDLUNGRy0xIMK3IHByb21wdC5qc29uIOC4o+C5iOC4p+C4oSAoMjU2IMK3IDAgwrcgaW1hZ2Vfc2l6ZSkgwrcgdHJhaW4tY29uZmlnL3Byb21wdC5tZCDguIjguLLguIEgUkVTVUxUU19ESVIgwrcgLmdpdGlnbm9yZSDguKHguLUgLmVudiIsCiAgInJ1biI6ICJncHUiLAogICJlcnJvciI6IG51bGwsCiAgImNoZWNrcyI6IFsKICAgIHsKICAgICAgImxhYmVsIjogInByb21wdC5qc29uIOC4oeC4teC4hOC4teC4ouC5jCIsCiAgICAgICJleHBlY3RlZCI6ICJbXCJpbWFnZV9zaXplXCIsXCJtYXhfdG9rZW5zXCIsXCJzeXN0ZW1cIixcInRlbXBlcmF0dXJlXCIsXCJ1c2VyXCJdIiwKICAgICAgImFjdHVhbCI6ICJbXCJpbWFnZV9zaXplXCIsXCJtYXhfdG9rZW5zXCIsXCJzeXN0ZW1cIixcInRlbXBlcmF0dXJlXCIsXCJ1c2VyXCJdIiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIm1heF90b2tlbnMiLAogICAgICAiZXhwZWN0ZWQiOiAiMjU2IiwKICAgICAgImFjdHVhbCI6ICIyNTYiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAidGVtcGVyYXR1cmUiLAogICAgICAiZXhwZWN0ZWQiOiAiMCIsCiAgICAgICJhY3R1YWwiOiAiMCIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJpbWFnZV9zaXplIOC5gOC4m+C5h+C4meC4iOC4s+C4meC4p+C4meC5gOC4leC5h+C4oSIsCiAgICAgICJleHBlY3RlZCI6ICLguIjguLPguJnguKfguJnguYDguJXguYfguKEgPiAwIiwKICAgICAgImFjdHVhbCI6ICIxMDI0IiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIi5naXRpZ25vcmUg4Lih4Li1IC5lbnYiLAogICAgICAiZXhwZWN0ZWQiOiAidHJ1ZSIsCiAgICAgICJhY3R1YWwiOiAidHJ1ZSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJ0cmFpbi1jb25maWc6IHRhZyIsCiAgICAgICJleHBlY3RlZCI6ICJody00MWItcmEydnVhIiwKICAgICAgImFjdHVhbCI6ICJody00MWItcmEydnVhIiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInRyYWluLWNvbmZpZzogYmFzZV9tb2RlbCDguYDguJvguYfguJnguILguYnguK3guITguKfguLLguKEiLAogICAgICAiZXhwZWN0ZWQiOiAic3RyaW5nIOC5hOC4oeC5iOC4p+C5iOC4suC4hyIsCiAgICAgICJhY3R1YWwiOiAiUXdlbi9Rd2VuMy1WTC0yQi1JbnN0cnVjdCIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJ0cmFpbi1jb25maWc6IG1ldGhvZCIsCiAgICAgICJleHBlY3RlZCI6ICJmaW5ldHVuZXxsb3JhfHFsb3JhIiwKICAgICAgImFjdHVhbCI6ICJsb3JhIiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInRyYWluLWNvbmZpZzogc2VlZCDguIjguLPguJnguKfguJnguYDguJXguYfguKEiLAogICAgICAiZXhwZWN0ZWQiOiAiaW50IiwKICAgICAgImFjdHVhbCI6ICIzNzM5OTQ4Mzg3IiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInRyYWluLWNvbmZpZzogZXBvY2hzID4gMCIsCiAgICAgICJleHBlY3RlZCI6ICI+IDAiLAogICAgICAiYWN0dWFsIjogIjUiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAidHJhaW4tY29uZmlnOiBiYXRjaF9zaXplIOC4iOC4s+C4meC4p+C4meC5gOC4leC5h+C4oSA+IDAiLAogICAgICAiZXhwZWN0ZWQiOiAiaW50ID4gMCIsCiAgICAgICJhY3R1YWwiOiAiOCIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJ0cmFpbi1jb25maWc6IGxlYXJuaW5nX3JhdGUgPiAwIiwKICAgICAgImV4cGVjdGVkIjogIj4gMCIsCiAgICAgICJhY3R1YWwiOiAiMC4wMDAxIiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInRyYWluLWNvbmZpZzogZ3B1cyIsCiAgICAgICJleHBlY3RlZCI6ICIxfDIiLAogICAgICAiYWN0dWFsIjogIjEiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAidHJhaW4tY29uZmlnOiBzZWxlY3RlZF9jaGVja3BvaW50IiwKICAgICAgImV4cGVjdGVkIjogIuC4oeC4teC4hOC5iOC4siIsCiAgICAgICJhY3R1YWwiOiAiZXBvY2gtNSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJ0cmFpbi1jb25maWc6IGxvcmFfcmFuayDguIjguLPguJnguKfguJnguYDguJXguYfguKEiLAogICAgICAiZXhwZWN0ZWQiOiAiaW50IiwKICAgICAgImFjdHVhbCI6ICIxNiIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJ0cmFpbi1jb25maWc6IGltYWdlX3NpemUgPSBwcm9tcHQuanNvbiIsCiAgICAgICJleHBlY3RlZCI6ICIxMDI0IiwKICAgICAgImFjdHVhbCI6ICIxMDI0IiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInByb21wdC5tZCDguKHguLUgc3lzdGVtIHByb21wdCDguYDguJTguLXguKLguKfguIHguLHguJogcHJvbXB0Lmpzb24iLAogICAgICAiZXhwZWN0ZWQiOiAidHJ1ZSIsCiAgICAgICJhY3R1YWwiOiAidHJ1ZSIsCiAgICAgICJvayI6IHRydWUKICAgIH0KICBdLAogICJub3RlcyI6IFsKICAgICLguJXguKPguKfguIjguYTguJ/guKXguYzguKDguLLguKLguYPguJkg4LmB4Lii4LiB4LiI4Liy4LiB4LiK4Li44LiUIGJsYWNrLWJveCAoUFItOSkgwrcgUkVTVUxUU19ESVIgPSAvcm9vdC9haS1hY2NvdW50cy9wbGFucy9pbnZvaWNlZmxvdy1kL3Jlc3VsdHMiCiAgXSwKICAiZ2lmX3N0YXJ0X3MiOiBudWxsLAogICJkdXJhdGlvbl9zIjogNC43NTkKfQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/gpu/06-infra-TC-CFG-1-·-prompt-2176d-ULTS-DIR-·-gitignore-มี-env/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c008b9707b876e98c9d8-742745d340d9f973502b",
+          "file": "06-infra.spec.ts",
+          "line": 231,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T06:07:47.344Z",
+    "duration": 7136.58,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

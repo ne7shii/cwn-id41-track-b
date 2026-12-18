@@ -1,0 +1,55 @@
+{
+  "id": "TC-CFG-1",
+  "title": "TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "prompt.json มีคีย์",
+      "expected": "[\"image_size\",\"max_tokens\",\"system\",\"temperature\",\"user\"]",
+      "actual": "[\"image_size\",\"max_tokens\",\"system\",\"temperature\",\"user\"]",
+      "ok": true
+    },
+    {
+      "label": "max_tokens",
+      "expected": "256",
+      "actual": "256",
+      "ok": true
+    },
+    {
+      "label": "temperature",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "image_size เป็นจำนวนเต็ม",
+      "expected": "จำนวนเต็ม > 0",
+      "actual": "1024",
+      "ok": true
+    },
+    {
+      "label": ".gitignore มี .env",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "รอตรวจ-GPU: results/train/train-config.json",
+      "expected": "มีไฟล์ (ผลระยะ M)",
+      "actual": "ไม่พบ /root/ai-accounts/plans/invoiceflow-d/results/train/train-config.json",
+      "ok": false
+    },
+    {
+      "label": "รอตรวจ-GPU: results/train/prompt.md",
+      "expected": "มีไฟล์ (ผลระยะ M)",
+      "actual": "ไม่พบ /root/ai-accounts/plans/invoiceflow-d/results/train/prompt.md",
+      "ok": false
+    }
+  ],
+  "notes": [
+    "ตรวจไฟล์ภายใน แยกจากชุด black-box (PR-9) · RESULTS_DIR = /root/ai-accounts/plans/invoiceflow-d/results"
+  ],
+  "gif_start_s": null,
+  "duration_s": 4.644
+}

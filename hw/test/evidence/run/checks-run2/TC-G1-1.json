@@ -1,0 +1,47 @@
+{
+  "id": "TC-G1-1",
+  "title": "TC-G1-1 · ชุด 30 ใบ → 201 · 30 แถว OK ภายใน 60 วินาที",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "POST /api/batches status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ข้อความรับแล้ว 30 ใบ",
+      "expected": "มี \"30\"",
+      "actual": "รับแล้ว 30 ใบ · ดูผล",
+      "ok": true
+    },
+    {
+      "label": "จำนวนที่รับ",
+      "expected": "30",
+      "actual": "30",
+      "ok": true
+    },
+    {
+      "label": "30 แถวได้สถานะสุดท้ายภายใน 60 วินาที",
+      "expected": "≤ 60 s",
+      "actual": "2.6 s",
+      "ok": true
+    },
+    {
+      "label": "ทุกแถว OK/OK",
+      "expected": "30",
+      "actual": "30",
+      "ok": true
+    },
+    {
+      "label": "data-item ไม่ซ้ำกัน",
+      "expected": "30",
+      "actual": "30",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.949
+}

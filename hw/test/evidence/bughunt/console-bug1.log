@@ -1,0 +1,284 @@
+npm notice run invoiceflow-e2e@1.0.0 npx
+npm notice run 'playwright' test
+
+Running 73 tests using 1 worker
+
+  ✓   1 specs/01-sys.spec.ts:16:1 › TC-SYS-1 · health + API ทดสอบต้องมี X-Test-Key (404) · reset ล้างข้อมูล/seq/Dispatcher (9.8s)
+  ✓   2 specs/01-sys.spec.ts:54:1 › TC-SYS-2 · build-stamp ทุกหน้า (9.1s)
+  ✓   3 specs/01-sys.spec.ts:89:1 › TC-AUTH-1 · รหัสผิด / ผู้ใช้ไม่มี → login-error · 401 · ไม่มีเซสชัน (7.6s)
+  ✓   4 specs/01-sys.spec.ts:114:1 › TC-AUTH-2 · login ครบ 4 บัญชี → หน้าหลักของบทบาท → logout (10.7s)
+  ✓   5 specs/02-status.spec.ts:35:3 › TC-R1-1 · R1 D=0 ต่ำกว่าเส้น → OK (6.6s)
+  ✘   6 specs/02-status.spec.ts:35:3 › TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK (6.7s)
+  ✓   7 specs/02-status.spec.ts:35:3 › TC-R1-3 · R1 D=2 สูงกว่าเส้น (ด้านเกิน) → ALERT (6.8s)
+  ✓   8 specs/02-status.spec.ts:35:3 › TC-R1-4 · R1 D=2 ด้านขาด → ALERT (6.6s)
+  ✓   9 specs/02-status.spec.ts:35:3 › TC-R2-1 · R2 gross_c 999,999 → OK (6.7s)
+  ✘  10 specs/02-status.spec.ts:35:3 › TC-R2-2 · R2 gross_c 1,000,000 → WARN (6.8s)
+  ✓  11 specs/02-status.spec.ts:35:3 › TC-R2-3 · R2 gross_c 1,000,001 → WARN (6.9s)
+  ✓  12 specs/02-status.spec.ts:35:3 › TC-R3-1 · R3 M=0 → OK · หัวใบ 4 ช่อง MOCK (6.7s)
+  ✓  13 specs/02-status.spec.ts:35:3 › TC-R3-2 · R3 M=1 (invoice_no null) → WARN (6.7s)
+  ✓  14 specs/02-status.spec.ts:35:3 › TC-R3-3 · R3 M=2 → ALERT (6.6s)
+  ✓  15 specs/02-status.spec.ts:35:3 › TC-R4-1 · R4 gross null → INVALID (6.7s)
+  ✓  16 specs/02-status.spec.ts:35:3 › TC-R4-2 · R4 gross_c 1 (เท่ากับเส้น) → OK (6.6s)
+  ✓  17 specs/02-status.spec.ts:35:3 › TC-R4-3 · R4 gross_c 2 → OK (6.6s)
+  ✓  18 specs/02-status.spec.ts:35:3 › TC-PRI-1 · G7 R2(WARN)+R3 M2(ALERT) → ALERT (6.6s)
+  ✓  19 specs/02-status.spec.ts:35:3 › TC-PRI-2 · G7 R4(INVALID)+R3 M2(ALERT) → INVALID (6.6s)
+  ✓  20 specs/02-status.spec.ts:35:3 › TC-MOCK-1 · ชื่อไม่ตรงรูปแบบ scan.jpg → ค่าตั้งต้น OK (6.6s)
+  ✘  21 specs/02-status.spec.ts:35:3 › TC-R1-5 · R1 D=1 ด้านขาด → OK (6.7s)
+  ✓  22 specs/02-status.spec.ts:35:3 › TC-PRI-3 · G7 R2 WARN + R3 M1 WARN → WARN (7.0s)
+  ✓  23 specs/02-status.spec.ts:47:1 › TC-R3-4 · R3 M=3 และ M=4 → ALERT ทั้งคู่ (6.7s)
+  ✓  24 specs/02-status.spec.ts:60:1 › TC-MOCK-2 · ส่วนต่อท้าย _a และ PNG จริง (6.6s)
+  ✓  25 specs/02-status.spec.ts:70:1 › TC-ANS-1 · ทุกคอลัมน์และแอตทริบิวต์ของแถว + request id ในล็อก NGINX (6.8s)
+  ✓  26 specs/02-status.spec.ts:103:1 › TC-G7-1 · ชุดผสม 6 ใบ คิดสถานะอิสระ (INVALID > ALERT > WARN > OK) (6.8s)
+  ✓  27 specs/03-batch.spec.ts:32:1 › TC-G1-1 · ชุด 30 ใบ → 201 · 30 แถว OK ภายใน 60 วินาที (7.7s)
+  ✓  28 specs/03-batch.spec.ts:61:1 › TC-G1-2 · ชุด 31 ใบ → 400 · submit-error · 0 แถว (7.8s)
+  ✓  29 specs/03-batch.spec.ts:69:1 › TC-G1-3 · ชุด 0 ใบ → ปฏิเสธ · ชุด 1 ใบ → รับ (8.1s)
+  ✓  30 specs/03-batch.spec.ts:94:1 › TC-G1-4 · ชุดว่าง (UI + API) → 400 · ชุด 29 ใบ → 201 · 29 แถว OK (9.3s)
+  ✓  31 specs/03-batch.spec.ts:115:1 › TC-G2-1 · 5,242,879 และ 5,242,880 ไบต์ → รับ · 2 แถว OK (9.0s)
+  ✓  32 specs/03-batch.spec.ts:125:1 › TC-G2-2 · ไฟล์ 5,242,881 ไบต์ในชุด 3 ใบ → 400 ทั้งชุด · 0 แถว (8.9s)
+  ✓  33 specs/03-batch.spec.ts:135:1 › TC-G2-3 · PDF จริง / fake.jpg (ข้อความ) → 400 ทั้งชุด · 0 แถว (10.8s)
+  ✓  34 specs/03-batch.spec.ts:144:1 › TC-G3-1 · ด่วน 4 · ด่วน 5 · ปกติ 1 → 201 · data-urgent ถูก (7.2s)
+  ✓  35 specs/03-batch.spec.ts:166:1 › TC-G3-2 · ด่วน 6 → 400 · ปกติ 6 ใบเดิม → 201 (9.7s)
+  ✓  36 specs/04-queue.spec.ts:45:1 › TC-G4-1 · ปกติ 10 → ด่วน 5 → ด่วน 5: ลำดับ 4:1 (V9) (10.4s)
+  ✓  37 specs/04-queue.spec.ts:69:1 › TC-G4-2 · ด่วน 5 + ด่วน 5 ไม่มีปกติ → seq 1–10 ด่วนทั้งหมด (9.2s)
+  ✓  38 specs/04-queue.spec.ts:80:1 › TC-G4-3 · ปกติ 2 → ด่วน 3 → seq 1–3 ด่วน · 4–5 ปกติ (9.2s)
+  ✓  39 specs/04-queue.spec.ts:90:1 › TC-G5-1 · fail2 → ALERT/3 · poison → ERROR/3 · ปกติ OK/1 · ไม่มีครั้งที่ 4 (V10) (14.0s)
+  ✓  40 specs/04-queue.spec.ts:115:1 › TC-G5-2 · poison ได้ ERROR แล้วส่งไฟล์เดิมเป็นชุดใหม่ได้ (13.0s)
+  ✓  41 specs/04-queue.spec.ts:145:1 › TC-G6-1 · P 180 + 19 → 201 (199) · + 1 ทาง UI → 201 (200) (11.6s)
+  ✘  42 specs/04-queue.spec.ts:164:1 › TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11) (9.9s)
+  ✘  43 specs/04-queue.spec.ts:185:1 › TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429 (9.5s)
+  ✓  44 specs/04-queue.spec.ts:207:1 › TC-G6-4 · สูตร Retry-After ขั้นละ 8 ใบ · ชุดที่ถูกปฏิเสธไม่เพิ่ม P (8.3s)
+  ✓  45 specs/04-queue.spec.ts:235:1 › TC-G6-5 · P 190 + 3 ชุด × 10 พร้อมกัน → [201, 429, 429] · pending 200 (8.1s)
+  ✓  46 specs/04-queue.spec.ts:251:1 › TC-RES-1 · /results 330 แถวหน้าเดียว · ใหม่อยู่บน · รีเฟรชเอง (26.2s)
+  ✓  47 specs/05-review.spec.ts:101:1 › TC-G8-1 · เหตุผล 9 ตัว → override-error · ไม่แก้ (10.6s)
+  ✓  48 specs/05-review.spec.ts:118:1 › TC-G8-2 · เหตุผล 10 ตัว → แก้ได้ · เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล (11.6s)
+  ✓  49 specs/05-review.spec.ts:169:1 › TC-G8-3 · เหตุผล 11 ตัว / ไทย 10 code point → รับ · ไทย 9 / 9 หลัง trim → ปฏิเสธ (17.1s)
+  ✓  50 specs/05-review.spec.ts:200:1 › TC-G8-4 · สิทธิ์แก้ผล: staff/admin 403 · ไม่ล็อกอิน 401 · แถว ERROR แก้ไม่ได้ · ห้ามตั้ง ERROR (11.2s)
+  ✓  51 specs/05-review.spec.ts:239:1 › TC-G9-1 · 4·0·1·3·2 → total 10 · 80.0 (ไม่นับ INVALID/ERROR) · U2 NA (9.1s)
+  ✓  52 specs/05-review.spec.ts:250:1 › TC-G9-2 · INVALID × 2 → NA · none (6.5s)
+  ✓  53 specs/05-review.spec.ts:260:1 › TC-G9-3 · 7 OK + 9 WARN → 43.8 (ปัดครึ่งขึ้น) · red (6.8s)
+  ✓  54 specs/05-review.spec.ts:270:1 › TC-G9-4 · ใช้สถานะหลังแก้: ALERT→WARN 80.0 none · OK→ALERT 60.0 red (9.8s)
+  ✓  55 specs/05-review.spec.ts:292:1 › TC-G9-5 · report-date ตั้งต้น = วันนี้ Asia/Bangkok · แยก U1/U2 · เมื่อวาน = 0 (11.6s)
+  ✓  56 specs/05-review.spec.ts:315:1 › TC-G9-6 · ปัดครึ่งขึ้น 6.25 → 6.3 · 80.77 → 80.8 · แก้ OK→ALERT 4/0/1 → 3/0/2 = 60.0 red (12.2s)
+  ✓  57 specs/05-review.spec.ts:339:1 › TC-G10-1 · 107 OK + 27 WARN → 79.9 · red (11.6s)
+  ✓  58 specs/05-review.spec.ts:349:1 › TC-G10-2 · 4 OK + 1 ALERT → 80.0 · none (เท่ากับเกณฑ์) (6.2s)
+  ✓  59 specs/05-review.spec.ts:359:1 › TC-G10-3 · 109 OK + 27 WARN → 80.1 · none (11.8s)
+  ✓  60 specs/05-review.spec.ts:369:1 › TC-G10-4 · 79.9 red → แก้ WARN→OK 1 แถว → 80.6 · none (13.4s)
+  ✓  61 specs/05-review.spec.ts:384:1 › TC-G11-1 · ดาวน์โหลด CSV · หัวคอลัมน์ · 1 แถวต่อแผนก · ตรงกับ report-row (10.3s)
+  ✓  62 specs/05-review.spec.ts:413:1 › TC-G12-1 · staff2 เห็นเฉพาะ U2 (หน้า + API) · staff1 เห็นเฉพาะ U1 (12.6s)
+  ✓  63 specs/05-review.spec.ts:440:1 › TC-G12-2 · admin1: เฉพาะ /telemetry · ส่งงาน/CSV 403 (7.4s)
+  ✓  64 specs/05-review.spec.ts:464:1 › TC-G12-3 · staff1 เปิด /telemetry /report ไม่ได้ · CSV 403 (6.2s)
+  ✓  65 specs/05-review.spec.ts:480:1 › TC-G12-4 · reviewer1 เห็นทุกแผนก แต่ส่งงาน/telemetry ไม่ได้ · ไม่ล็อกอิน → /login · 401 (13.5s)
+  ✓  66 specs/06-infra.spec.ts:28:1 › TC-TEL-1 · ส่ง 30 ใบ → upstream 2 ตัว count > 0 · pending = QUEUED+PROCESSING · ไม่แสดงข้อมูลใบ (V15) (9.7s)
+  ✓  67 specs/06-infra.spec.ts:87:1 › TC-NGX-1 · NGINX API key 401/401/200 · X-Request-Id · X-Upstream · ล็อก hw 9 ช่อง (5.5s)
+  ✓  68 specs/06-infra.spec.ts:115:1 › TC-MOCK-3 · mock contract: models · JSON 7 ช่อง · logprobs gross → conf 90 · fail2 · poison (7.0s)
+  ✓  69 specs/06-infra.spec.ts:152:1 › TC-STREAM-1 · stream ผ่าน NGINX 4 พร้อมกัน × 3 รอบ (ตรวจสัญญาบางส่วน) (6.0s)
+  ✘  70 specs/06-infra.spec.ts:231:1 › TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env (5.4s)
+  ✓  71 specs/06-infra.spec.ts:274:1 › TC-FO-1 · stop mock-ai-1 → ส่ง 20 ใบ → ไม่มี ERROR · :8002 down · :8001 up (V16) (24.0s)
+  ✓  72 specs/06-infra.spec.ts:298:1 › TC-FO-2 · mock-ai-1 ฟื้น: 5 ใบช่วงล้ม OK · รอ ≥ 35 s · 30 ใบใหม่ → :8002 กลับ up (58.4s)
+  ✓  73 specs/07-bug.spec.ts:99:1 › TC-BUG-1 · probe 8 กติกา (R1–R4 · G3–G6) · BUG_MODE=0 ต้องไม่ผ่าน 0/8 (17.2s)
+
+
+  1) specs/02-status.spec.ts:35:3 › TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK ───────────────────
+
+    Error: TC-R1-2: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "n10000_v700_g10701_m0.jpg: data-status: คาด OK · ได้ ALERT",
+    +   "n10000_v700_g10701_m0.jpg: data-original-status: คาด OK · ได้ ALERT",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/02-status-TC-R1-2-·-R1-D-1-เท่ากับเส้น-ด้านเกิน-→-OK/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/02-status-TC-R1-2-·-R1-D-1-เท่ากับเส้น-ด้านเกิน-→-OK/error-context.md
+
+  2) specs/02-status.spec.ts:35:3 › TC-R2-2 · R2 gross_c 1,000,000 → WARN ──────────────────────────
+
+    Error: TC-R2-2: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "n934579_v65421_g1000000_m0.jpg: data-status: คาด WARN · ได้ OK",
+    +   "n934579_v65421_g1000000_m0.jpg: data-original-status: คาด WARN · ได้ OK",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/02-status-TC-R2-2-·-R2-gross-c-1-000-000-→-WARN/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/02-status-TC-R2-2-·-R2-gross-c-1-000-000-→-WARN/error-context.md
+
+  3) specs/02-status.spec.ts:35:3 › TC-R1-5 · R1 D=1 ด้านขาด → OK ──────────────────────────────────
+
+    Error: TC-R1-5: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "n10000_v700_g10699_m0.jpg: data-status: คาด OK · ได้ ALERT",
+    +   "n10000_v700_g10699_m0.jpg: data-original-status: คาด OK · ได้ ALERT",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/02-status-TC-R1-5-·-R1-D-1-ด้านขาด-→-OK/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/02-status-TC-R1-5-·-R1-D-1-ด้านขาด-→-OK/error-context.md
+
+  4) specs/04-queue.spec.ts:164:1 › TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11) 
+
+    Error: TC-G6-2: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "POST /api/batches status: คาด 429 · ได้ 201",
+    +   "header Retry-After: คาด 60 · ได้ undefined",
+    +   "submit-error: คาด รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที · ได้ null",
+    +   "ไม่มีแถวใหม่ (ยัง 200 แถว): คาด 200 · ได้ 201",
+    +   "telemetry-pending ยัง 200: คาด 200 · ได้ 201",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:165:3
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/04-queue-TC-G6-2-·-P-200-1-8a004-y-After-60-·-ไม่บันทึก-V11-/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/04-queue-TC-G6-2-·-P-200-1-8a004-y-After-60-·-ไม่บันทึก-V11-/error-context.md
+
+  5) specs/04-queue.spec.ts:185:1 › TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429 ───
+
+    Error: TC-G6-3: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "staff2 (U2) ปกติ 1 → status (P นับทั้งระบบ): คาด 429 · ได้ 201",
+    +   "staff2 → Retry-After: คาด 60 · ได้ undefined",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:186:3
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/04-queue-TC-G6-3-·-P-200-ด-f9fda-ม่นับ-·-staff2-ปกติ-1-→-429/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/04-queue-TC-G6-3-·-P-200-ด-f9fda-ม่นับ-·-staff2-ปกติ-1-→-429/error-context.md
+
+  6) specs/06-infra.spec.ts:231:1 › TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env 
+
+    Error: TC-CFG-1: ข้อตรวจที่ไม่ผ่าน
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "รอตรวจ-GPU: results/train/train-config.json: คาด มีไฟล์ (ผลระยะ M) · ได้ ไม่พบ /root/ai-accounts/plans/invoiceflow-d/results/train/train-config.json",
+    +   "รอตรวจ-GPU: results/train/prompt.md: คาด มีไฟล์ (ผลระยะ M) · ได้ ไม่พบ /root/ai-accounts/plans/invoiceflow-d/results/train/prompt.md",
+    + ]
+
+       at ../lib/tc.ts:221
+
+      219 |   if (err) throw err;
+      220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);
+    > 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);
+          |                                              ^
+      222 | }
+      223 |
+        at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)
+        at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/06-infra.spec.ts:232:3
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../.tmp-D05/test-results/bug1/06-infra-TC-CFG-1-·-prompt-2176d-ULTS-DIR-·-gitignore-มี-env/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../.tmp-D05/test-results/bug1/06-infra-TC-CFG-1-·-prompt-2176d-ULTS-DIR-·-gitignore-มี-env/error-context.md
+
+  6 failed
+    specs/02-status.spec.ts:35:3 › TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK ────────────────────
+    specs/02-status.spec.ts:35:3 › TC-R2-2 · R2 gross_c 1,000,000 → WARN ───────────────────────────
+    specs/02-status.spec.ts:35:3 › TC-R1-5 · R1 D=1 ด้านขาด → OK ───────────────────────────────────
+    specs/04-queue.spec.ts:164:1 › TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11) 
+    specs/04-queue.spec.ts:185:1 › TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429 ────
+    specs/06-infra.spec.ts:231:1 › TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env 
+  67 passed (12.2m)
+exit=1

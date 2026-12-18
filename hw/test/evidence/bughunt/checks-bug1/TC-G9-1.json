@@ -1,0 +1,89 @@
+{
+  "id": "TC-G9-1",
+  "title": "TC-G9-1 · 4·0·1·3·2 → total 10 · 80.0 (ไม่นับ INVALID/ERROR) · U2 NA",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "U1: data-total",
+      "expected": "10",
+      "actual": "10",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-ok",
+      "expected": "4",
+      "actual": "4",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-warn",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-alert",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-invalid",
+      "expected": "3",
+      "actual": "3",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-error",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "80.0",
+      "actual": "80.0",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    },
+    {
+      "label": "U2: data-total",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "U2: data-ok-rate",
+      "expected": "NA",
+      "actual": "NA",
+      "ok": true
+    },
+    {
+      "label": "U2: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U2: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 3.73,
+  "duration_s": 8.654
+}

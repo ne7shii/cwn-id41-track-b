@@ -1,0 +1,34 @@
+playwright-cli -s=ch3-perm open --config=.playwright/cli.config.json http://127.0.0.1:3432/login
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/login
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-username\'\) staff1
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch3-perm click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/telemetry
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/results
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-perm screenshot --filename=test/evidence/exploration/ch3-07-g12-staff1-report.png
+playwright-cli -s=ch3-perm click getByRole\(\'button\'\,\{name:\'ออกจากระบบ\'\}\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/login
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-username\'\) staff2
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch3-perm click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/results
+playwright-cli -s=ch3-perm eval JSON.stringify\(\[...new\ Set\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.unit\)\)\]\)\ +\ \'\ rows=\'\ +\ document.querySelectorAll\(\'\[data-testid=result-row\]\'\).length
+playwright-cli -s=ch3-perm screenshot --filename=test/evidence/exploration/ch3-08-g12-staff2-results.png
+playwright-cli -s=ch3-perm click getByRole\(\'button\'\,\{name:\'ออกจากระบบ\'\}\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/login
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-username\'\) admin1
+playwright-cli -s=ch3-perm fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch3-perm click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/results
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/telemetry
+playwright-cli -s=ch3-perm eval fetch\(\'/api/batches\'\,\{method:\'POST\'\,body:new\ FormData\(\)\}\).then\(r=\>r.status\)
+playwright-cli -s=ch3-perm eval fetch\(\'/api/report.csv\'\).then\(r=\>r.status\)
+playwright-cli -s=ch3-perm click getByRole\(\'button\'\,\{name:\'ออกจากระบบ\'\}\)
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/results
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/report
+playwright-cli -s=ch3-perm goto http://127.0.0.1:3432/telemetry

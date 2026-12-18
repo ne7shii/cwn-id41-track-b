@@ -1,0 +1,57 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - link "InvoiceFlow InvoiceFlow" [ref=f4e3] [cursor=pointer]:
+      - /url: /
+      - img "InvoiceFlow" [ref=f4e4]
+      - generic [ref=f4e5]: InvoiceFlow
+    - navigation [ref=f4e6]:
+      - link "ผล" [ref=f4e7] [cursor=pointer]:
+        - /url: /results
+      - link "รายงานรายวัน" [ref=f4e8] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f4e9]:
+      - generic [ref=f4e10]: reviewer1 · ผู้ตรวจทาน
+      - button "ออกจากระบบ" [ref=f4e11] [cursor=pointer]
+  - main [ref=f4e12]:
+    - generic [ref=f4e13]:
+      - heading "รายงานรายวัน" [level=1] [ref=f4e14]
+      - generic [ref=f4e15]:
+        - generic [ref=f4e16]:
+          - text: วันที่ (Asia/Bangkok)
+          - textbox "วันที่ (Asia/Bangkok)" [ref=f4e17]: 2026-12-18
+        - link "ดาวน์โหลด CSV" [ref=f4e18] [cursor=pointer]:
+          - /url: /api/report.csv?date=2026-12-18
+        - generic [ref=f4e19]: อัปเดตทุก 1 วินาที · ใช้สถานะหลังแก้ผล
+      - table [ref=f4e21]:
+        - rowgroup [ref=f4e22]:
+          - row [ref=f4e23]:
+            - columnheader "แผนก" [ref=f4e24]
+            - columnheader "ทั้งหมด" [ref=f4e25]
+            - columnheader "OK" [ref=f4e26]
+            - columnheader "WARN" [ref=f4e27]
+            - columnheader "ALERT" [ref=f4e28]
+            - columnheader "INVALID" [ref=f4e29]
+            - columnheader "ERROR" [ref=f4e30]
+            - columnheader "อัตราปกติ (%)" [ref=f4e31]
+        - rowgroup [ref=f4e32]:
+          - row [ref=f4e33]:
+            - cell "U1 · จัดซื้อ" [ref=f4e34]
+            - cell "10" [ref=f4e35]
+            - cell "4" [ref=f4e36]
+            - cell "0" [ref=f4e37]
+            - cell "1" [ref=f4e38]
+            - cell "3" [ref=f4e39]
+            - cell "2" [ref=f4e40]
+            - cell "80.0" [ref=f4e41]
+          - row [ref=f4e42]:
+            - cell "U2 · คลังสินค้า" [ref=f4e43]
+            - cell "0" [ref=f4e44]
+            - cell "0" [ref=f4e45]
+            - cell "0" [ref=f4e46]
+            - cell "0" [ref=f4e47]
+            - cell "0" [ref=f4e48]
+            - cell "0" [ref=f4e49]
+            - cell "NA" [ref=f4e50]
+      - paragraph [ref=f4e51]: อัตราปกติ = OK ÷ (OK + WARN + ALERT) × 100 ปัดครึ่งขึ้นทศนิยม 1 ตำแหน่ง · ไม่มีตัวหาร = NA · ต่ำกว่า 80.0 แสดงเป็นสีแดง
+  - contentinfo [ref=f4e52]: hw-41b-ra2vua · mock · 0000000 · 2026-12-18T03:46:25Z
+  - alert [ref=f4e53]

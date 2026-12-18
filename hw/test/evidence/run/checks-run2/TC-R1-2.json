@@ -1,0 +1,47 @@
+{
+  "id": "TC-R1-2",
+  "title": "TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10701_m0.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10701_m0.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10701_m0.jpg: คอลัมน์ D (¢)",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.173
+}

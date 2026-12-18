@@ -1,0 +1,6 @@
+{
+  "TC-CFG-1": {
+    "category": "แผนผิด (ขอบเขต) · สถานะ รอตรวจ-GPU",
+    "evidence": "test/evidence/run/checks-run1/TC-CFG-1.json · test/evidence/run/fail-run1/TC-CFG-1.png · evidence/gif/TC-CFG-1.gif"
+  }
+}

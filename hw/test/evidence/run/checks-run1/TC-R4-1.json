@@ -1,0 +1,53 @@
+{
+  "id": "TC-R4-1",
+  "title": "TC-R4-1 · R4 gross null → INVALID",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0.jpg: data-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0.jpg: data-original-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0.jpg: คอลัมน์ ยอดรวม",
+      "expected": "—",
+      "actual": "—",
+      "ok": true
+    },
+    {
+      "label": "n0_v0_g0_m0.jpg: คอลัมน์ D (¢)",
+      "expected": "—",
+      "actual": "—",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.019
+}

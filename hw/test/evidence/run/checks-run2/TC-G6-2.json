@@ -1,0 +1,41 @@
+{
+  "id": "TC-G6-2",
+  "title": "TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11)",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "POST /api/batches status",
+      "expected": "429",
+      "actual": "429",
+      "ok": true
+    },
+    {
+      "label": "header Retry-After",
+      "expected": "60",
+      "actual": "60",
+      "ok": true
+    },
+    {
+      "label": "submit-error",
+      "expected": "รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที",
+      "actual": "รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที",
+      "ok": true
+    },
+    {
+      "label": "ไม่มีแถวใหม่ (ยัง 200 แถว)",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending ยัง 200",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 0.851,
+  "duration_s": 9.27
+}

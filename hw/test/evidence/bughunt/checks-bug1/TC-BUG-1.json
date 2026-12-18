@@ -1,0 +1,81 @@
+{
+  "id": "TC-BUG-1",
+  "title": "TC-BUG-1 · probe 8 กติกา (R1–R4 · G3–G6) · BUG_MODE=0 ต้องไม่ผ่าน 0/8",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "R1: n10000_v700_g10701_m0 → OK · n10000_v700_g10702_m0 → ALERT · n10000_v700_g10698_m0 → ALERT",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "n10000_v700_g10701_m0 → OK ได้ ALERT",
+      "ok": false,
+      "info": true
+    },
+    {
+      "label": "R2: n934579_v65420_g999999_m0 → OK · n934579_v65421_g1000000_m0 → WARN · n934579_v65422_g1000001_m0 → WARN",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "n934579_v65421_g1000000_m0 → WARN ได้ OK",
+      "ok": false,
+      "info": true
+    },
+    {
+      "label": "R3: n10000_v700_g10700_m1 → WARN · n10000_v700_g10700_m2 → ALERT",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "ผ่านทุกจุด",
+      "ok": true,
+      "info": true
+    },
+    {
+      "label": "R4: n0_v0_g0_m0 → INVALID · n1_v0_g1_m0 → OK · n2_v0_g2_m0 → OK",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "ผ่านทุกจุด",
+      "ok": true,
+      "info": true
+    },
+    {
+      "label": "G3: ด่วน 5 → 201 · ด่วน 6 → 400 · ด่วน 5: data-urgent=true ครบ",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "ผ่านทุกจุด",
+      "ok": true,
+      "info": true
+    },
+    {
+      "label": "G4: ส่ง 3 ชุด · รูปแบบ seq 1–20",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "ผ่านทุกจุด",
+      "ok": true,
+      "info": true
+    },
+    {
+      "label": "G5: fail2 → ALERT/3 · poison → ERROR/3",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "ผ่านทุกจุด",
+      "ok": true,
+      "info": true
+    },
+    {
+      "label": "G6: P 199 + 1 → 201 · P 200 + 1 → 429 · Retry-After 60",
+      "expected": "ผ่านทุกจุด (ตามเอกสาร)",
+      "actual": "P 200 + 1 → 429 · Retry-After 60 ได้ 201 · undefined",
+      "ok": false,
+      "info": true
+    },
+    {
+      "label": "probe ที่ระบบทดสอบผิดพลาด (ไม่นับเป็นบั๊ก)",
+      "expected": "[]",
+      "actual": "[]",
+      "ok": true
+    },
+    {
+      "label": "กติกาที่ไม่ผ่าน (V17 ≥ 3/8)",
+      "expected": "≥ 3/8",
+      "actual": "3/8 R1,R2,G6",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "ผลราย probe: /root/ai-accounts/plans/invoiceflow-d/app/test/evidence/bughunt/tc-bug-1-probe-bug1.json"
+  ],
+  "gif_start_s": null,
+  "duration_s": 16.52
+}

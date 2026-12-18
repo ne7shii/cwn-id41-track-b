@@ -1,0 +1,28 @@
+{
+  "run": "gpu",
+  "made_utc": "2026-12-18T06:08:06.775Z",
+  "limits": {
+    "fps": 10,
+    "width": 960,
+    "max_s": 20,
+    "max_bytes": 3145728,
+    "max_total": 62914560
+  },
+  "files": {
+    "TC-CFG-1": {
+      "file": "evidence/gif/TC-CFG-1.gif",
+      "bytes": 602401,
+      "video_s": 5.52,
+      "fps": 10,
+      "colors": 48,
+      "start_s": 0,
+      "len_s": 5.52,
+      "dims": "960,570",
+      "status": "passed"
+    }
+  },
+  "total_bytes": 602401,
+  "count": 1,
+  "over_3mb": [],
+  "over_20s": []
+}

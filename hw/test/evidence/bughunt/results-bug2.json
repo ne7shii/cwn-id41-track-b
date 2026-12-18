@@ -1,0 +1,626 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-R1-2 |TC-R1-5 |TC-R2-2 |TC-G6-2 |TC-G6-3 |TC-BUG-1 "
+    ],
+    "configFile": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/playwright.config.ts",
+    "rootDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "snapshotDir": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3432",
+          "channel": "chrome",
+          "launchOptions": {
+            "chromiumSandbox": false
+          },
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 760
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 760
+            }
+          },
+          "screenshot": "off",
+          "trace": "off",
+          "acceptDownloads": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 15000,
+          "navigationTimeout": 20000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/root/ai-accounts/plans/invoiceflow-d/app/test/evidence/bughunt/results-bug2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "02-status.spec.ts",
+      "file": "02-status.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7169,
+                  "error": {
+                    "message": "Error: TC-R1-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R1-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5",
+                    "location": {
+                      "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                      "column": 46,
+                      "line": 221
+                    },
+                    "snippet": "   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                        "column": 46,
+                        "line": 221
+                      },
+                      "message": "Error: TC-R1-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10701_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:17:20.988Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1SMS0yIiwKICAidGl0bGUiOiAiVEMtUjEtMiDCtyBSMSBEPTEg4LmA4LiX4LmI4Liy4LiB4Lix4Lia4LmA4Liq4LmJ4LiZICjguJTguYnguLLguJnguYDguIHguLTguJkpIOKGkiBPSyIsCiAgInJ1biI6ICJidWcyIiwKICAiZXJyb3IiOiBudWxsLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSBQT1NUIC9hcGkvYmF0Y2hlcyAoMSDguYPguJopIHN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICIyMDEiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguIjguLPguJnguKfguJnguJfguLXguYjguKPguLHguJogPSDguJfguLXguYjguKrguYjguIciLAogICAgICAiZXhwZWN0ZWQiOiAiMSIsCiAgICAgICJhY3R1YWwiOiAiMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguYTguKHguYjguKHguLUgc3VibWl0LWVycm9yIiwKICAgICAgImV4cGVjdGVkIjogIm51bGwiLAogICAgICAiYWN0dWFsIjogIm51bGwiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAibjEwMDAwX3Y3MDBfZzEwNzAxX20wLmpwZzogZGF0YS1zdGF0dXMiLAogICAgICAiZXhwZWN0ZWQiOiAiT0siLAogICAgICAiYWN0dWFsIjogIkFMRVJUIiwKICAgICAgIm9rIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJuMTAwMDBfdjcwMF9nMTA3MDFfbTAuanBnOiBkYXRhLW9yaWdpbmFsLXN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICJPSyIsCiAgICAgICJhY3R1YWwiOiAiQUxFUlQiLAogICAgICAib2siOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIm4xMDAwMF92NzAwX2cxMDcwMV9tMC5qcGc6IOC4hOC4reC4peC4seC4oeC4meC5jCBEICjCoikiLAogICAgICAiZXhwZWN0ZWQiOiAiMSIsCiAgICAgICJhY3R1YWwiOiAiMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0KICBdLAogICJub3RlcyI6IFtdLAogICJnaWZfc3RhcnRfcyI6IG51bGwsCiAgImR1cmF0aW9uX3MiOiA2LjUyNAp9"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R1-2-·-R1-D-1-เท่ากับเส้น-ด้านเกิน-→-OK/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R1-2-·-R1-D-1-เท่ากับเส้น-ด้านเกิน-→-OK/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                    "column": 46,
+                    "line": 221
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01b7bd608dc39be8bb5d-0f28eb7451a2fa0da1fd",
+          "file": "02-status.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 · R2 gross_c 1,000,000 → WARN",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6882,
+                  "error": {
+                    "message": "Error: TC-R2-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-original-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R2-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-original-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5",
+                    "location": {
+                      "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                      "column": 46,
+                      "line": 221
+                    },
+                    "snippet": "   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                        "column": 46,
+                        "line": 221
+                      },
+                      "message": "Error: TC-R2-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+   \"n934579_v65421_g1000000_m0.jpg: data-original-status: คาด WARN · ได้ OK\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:17:29.200Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1SMi0yIiwKICAidGl0bGUiOiAiVEMtUjItMiDCtyBSMiBncm9zc19jIDEsMDAwLDAwMCDihpIgV0FSTiIsCiAgInJ1biI6ICJidWcyIiwKICAiZXJyb3IiOiBudWxsLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSBQT1NUIC9hcGkvYmF0Y2hlcyAoMSDguYPguJopIHN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICIyMDEiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguIjguLPguJnguKfguJnguJfguLXguYjguKPguLHguJogPSDguJfguLXguYjguKrguYjguIciLAogICAgICAiZXhwZWN0ZWQiOiAiMSIsCiAgICAgICJhY3R1YWwiOiAiMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguYTguKHguYjguKHguLUgc3VibWl0LWVycm9yIiwKICAgICAgImV4cGVjdGVkIjogIm51bGwiLAogICAgICAiYWN0dWFsIjogIm51bGwiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAibjkzNDU3OV92NjU0MjFfZzEwMDAwMDBfbTAuanBnOiBkYXRhLXN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICJXQVJOIiwKICAgICAgImFjdHVhbCI6ICJPSyIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAibjkzNDU3OV92NjU0MjFfZzEwMDAwMDBfbTAuanBnOiBkYXRhLW9yaWdpbmFsLXN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICJXQVJOIiwKICAgICAgImFjdHVhbCI6ICJPSyIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAibjkzNDU3OV92NjU0MjFfZzEwMDAwMDBfbTAuanBnOiDguITguK3guKXguLHguKHguJnguYwg4Lii4Lit4LiU4Lij4Lin4LihIiwKICAgICAgImV4cGVjdGVkIjogIiQxMCwwMDAuMDAiLAogICAgICAiYWN0dWFsIjogIiQxMCwwMDAuMDAiLAogICAgICAib2siOiB0cnVlCiAgICB9CiAgXSwKICAibm90ZXMiOiBbXSwKICAiZ2lmX3N0YXJ0X3MiOiBudWxsLAogICJkdXJhdGlvbl9zIjogNi4yMzYKfQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R2-2-·-R2-gross-c-1-000-000-→-WARN/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R2-2-·-R2-gross-c-1-000-000-→-WARN/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                    "column": 46,
+                    "line": 221
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01b7bd608dc39be8bb5d-18581193b9b96493c22c",
+          "file": "02-status.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 · R1 D=1 ด้านขาด → OK",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7019,
+                  "error": {
+                    "message": "Error: TC-R1-5: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R1-5: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5",
+                    "location": {
+                      "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                      "column": 46,
+                      "line": 221
+                    },
+                    "snippet": "   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                        "column": 46,
+                        "line": 221
+                      },
+                      "message": "Error: TC-R1-5: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+   \"n10000_v700_g10699_m0.jpg: data-original-status: คาด OK · ได้ ALERT\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/02-status.spec.ts:36:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:17:37.071Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1SMS01IiwKICAidGl0bGUiOiAiVEMtUjEtNSDCtyBSMSBEPTEg4LiU4LmJ4Liy4LiZ4LiC4Liy4LiUIOKGkiBPSyIsCiAgInJ1biI6ICJidWcyIiwKICAiZXJyb3IiOiBudWxsLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSBQT1NUIC9hcGkvYmF0Y2hlcyAoMSDguYPguJopIHN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICIyMDEiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguIjguLPguJnguKfguJnguJfguLXguYjguKPguLHguJogPSDguJfguLXguYjguKrguYjguIciLAogICAgICAiZXhwZWN0ZWQiOiAiMSIsCiAgICAgICJhY3R1YWwiOiAiMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJbc3RhZmYxXSDguYTguKHguYjguKHguLUgc3VibWl0LWVycm9yIiwKICAgICAgImV4cGVjdGVkIjogIm51bGwiLAogICAgICAiYWN0dWFsIjogIm51bGwiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAibjEwMDAwX3Y3MDBfZzEwNjk5X20wLmpwZzogZGF0YS1zdGF0dXMiLAogICAgICAiZXhwZWN0ZWQiOiAiT0siLAogICAgICAiYWN0dWFsIjogIkFMRVJUIiwKICAgICAgIm9rIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJuMTAwMDBfdjcwMF9nMTA2OTlfbTAuanBnOiBkYXRhLW9yaWdpbmFsLXN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICJPSyIsCiAgICAgICJhY3R1YWwiOiAiQUxFUlQiLAogICAgICAib2siOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIm4xMDAwMF92NzAwX2cxMDY5OV9tMC5qcGc6IOC4hOC4reC4peC4seC4oeC4meC5jCBEICjCoikiLAogICAgICAiZXhwZWN0ZWQiOiAiMSIsCiAgICAgICJhY3R1YWwiOiAiMSIsCiAgICAgICJvayI6IHRydWUKICAgIH0KICBdLAogICJub3RlcyI6IFtdLAogICJnaWZfc3RhcnRfcyI6IG51bGwsCiAgImR1cmF0aW9uX3MiOiA2LjM1Cn0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R1-5-·-R1-D-1-ด้านขาด-→-OK/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/02-status-TC-R1-5-·-R1-D-1-ด้านขาด-→-OK/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                    "column": 46,
+                    "line": 221
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01b7bd608dc39be8bb5d-898da9fcd0d394999492",
+          "file": "02-status.spec.ts",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "04-queue.spec.ts",
+      "file": "04-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0.909"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10125,
+                  "error": {
+                    "message": "Error: TC-G6-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"POST /api/batches status: คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"header Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+   \"submit-error: คาด รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที · ได้ null\",\u001b[39m\n\u001b[31m+   \"ไม่มีแถวใหม่ (ยัง 200 แถว): คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"telemetry-pending ยัง 200: คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"POST /api/batches status: คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"header Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+   \"submit-error: คาด รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที · ได้ null\",\u001b[39m\n\u001b[31m+   \"ไม่มีแถวใหม่ (ยัง 200 แถว): คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"telemetry-pending ยัง 200: คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:165:3",
+                    "location": {
+                      "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                      "column": 46,
+                      "line": 221
+                    },
+                    "snippet": "   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                        "column": 46,
+                        "line": 221
+                      },
+                      "message": "Error: TC-G6-2: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"POST /api/batches status: คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"header Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+   \"submit-error: คาด รับไม่ไหว (ค้าง 200 ใบ) ลองใหม่ในอีก 60 วินาที · ได้ null\",\u001b[39m\n\u001b[31m+   \"ไม่มีแถวใหม่ (ยัง 200 แถว): คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"telemetry-pending ยัง 200: คาด 200 · ได้ 201\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:165:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:17:45.197Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0.909"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1HNi0yIiwKICAidGl0bGUiOiAiVEMtRzYtMiDCtyBQIDIwMCArIDEg4LiX4Liy4LiHIFVJIOKGkiA0MjkgwrcgUmV0cnktQWZ0ZXIgNjAgwrcg4LmE4Lih4LmI4Lia4Lix4LiZ4LiX4Li24LiBIChWMTEpIiwKICAicnVuIjogImJ1ZzIiLAogICJlcnJvciI6IG51bGwsCiAgImNoZWNrcyI6IFsKICAgIHsKICAgICAgImxhYmVsIjogIlBPU1QgL2FwaS9iYXRjaGVzIHN0YXR1cyIsCiAgICAgICJleHBlY3RlZCI6ICI0MjkiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAiaGVhZGVyIFJldHJ5LUFmdGVyIiwKICAgICAgImV4cGVjdGVkIjogIjYwIiwKICAgICAgImFjdHVhbCI6ICJ1bmRlZmluZWQiLAogICAgICAib2siOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInN1Ym1pdC1lcnJvciIsCiAgICAgICJleHBlY3RlZCI6ICLguKPguLHguJrguYTguKHguYjguYTguKvguKcgKOC4hOC5ieC4suC4hyAyMDAg4LmD4LiaKSDguKXguK3guIfguYPguKvguKHguYjguYPguJnguK3guLXguIEgNjAg4Lin4Li04LiZ4Liy4LiX4Li1IiwKICAgICAgImFjdHVhbCI6ICJudWxsIiwKICAgICAgIm9rIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICLguYTguKHguYjguKHguLXguYHguJbguKfguYPguKvguKHguYggKOC4ouC4seC4hyAyMDAg4LmB4LiW4LinKSIsCiAgICAgICJleHBlY3RlZCI6ICIyMDAiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAidGVsZW1ldHJ5LXBlbmRpbmcg4Lii4Lix4LiHIDIwMCIsCiAgICAgICJleHBlY3RlZCI6ICIyMDAiLAogICAgICAiYWN0dWFsIjogIjIwMSIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9CiAgXSwKICAibm90ZXMiOiBbXSwKICAiZ2lmX3N0YXJ0X3MiOiAwLjkwOSwKICAiZHVyYXRpb25fcyI6IDkuNDA0Cn0="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/04-queue-TC-G6-2-·-P-200-1-8a004-y-After-60-·-ไม่บันทึก-V11-/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/04-queue-TC-G6-2-·-P-200-1-8a004-y-After-60-·-ไม่บันทึก-V11-/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                    "column": 46,
+                    "line": 221
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-36f9fbc61698e9ff3df4",
+          "file": "04-queue.spec.ts",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0.83"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9574,
+                  "error": {
+                    "message": "Error: TC-G6-3: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff2 (U2) ปกติ 1 → status (P นับทั้งระบบ): คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"staff2 → Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-3: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff2 (U2) ปกติ 1 → status (P นับทั้งระบบ): คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"staff2 → Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:186:3",
+                    "location": {
+                      "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                      "column": 46,
+                      "line": 221
+                    },
+                    "snippet": "   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                        "column": 46,
+                        "line": 221
+                      },
+                      "message": "Error: TC-G6-3: ข้อตรวจที่ไม่ผ่าน\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff2 (U2) ปกติ 1 → status (P นับทั้งระบบ): คาด 429 · ได้ 201\",\u001b[39m\n\u001b[31m+   \"staff2 → Retry-After: คาด 60 · ได้ undefined\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/tc.ts:221\n\n  219 |   if (err) throw err;\n  220 |   const failed = t.checks.filter((c) => !c.ok && !c.info).map((c) => `${c.label}: คาด ${c.expected} · ได้ ${c.actual}`);\n> 221 |   expect(failed, `${id}: ข้อตรวจที่ไม่ผ่าน`).toEqual([]);\n      |                                              ^\n  222 | }\n  223 |\n    at runTc (/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts:221:46)\n    at /root/ai-accounts/plans/invoiceflow-d/app/test/e2e/specs/04-queue.spec.ts:186:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:17:56.439Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0.83"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1HNi0zIiwKICAidGl0bGUiOiAiVEMtRzYtMyDCtyBQIDIwMDog4LiU4LmI4Lin4LiZIDUg4oaSIDIwMSAo4LmE4Lih4LmI4LiZ4Lix4LiaKSDCtyBzdGFmZjIg4Lib4LiB4LiV4Li0IDEg4oaSIDQyOSIsCiAgInJ1biI6ICJidWcyIiwKICAiZXJyb3IiOiBudWxsLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJsYWJlbCI6ICLguJTguYjguKfguJkgNSDihpIgc3RhdHVzIiwKICAgICAgImV4cGVjdGVkIjogIjIwMSIsCiAgICAgICJhY3R1YWwiOiAiMjAxIiwKICAgICAgIm9rIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIuC4lOC5iOC4p+C4mSA1IOKGkiDguYTguKHguYjguKHguLUgc3VibWl0LWVycm9yIiwKICAgICAgImV4cGVjdGVkIjogIm51bGwiLAogICAgICAiYWN0dWFsIjogIm51bGwiLAogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAidGVsZW1ldHJ5LXBlbmRpbmcg4Lii4Lix4LiHIDIwMCAo4LiU4LmI4Lin4LiZ4LmE4Lih4LmI4LiZ4Lix4LiaKSIsCiAgICAgICJleHBlY3RlZCI6ICIyMDAiLAogICAgICAiYWN0dWFsIjogIjIwMCIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJzdGFmZjIgKFUyKSDguJvguIHguJXguLQgMSDihpIgc3RhdHVzIChQIOC4meC4seC4muC4l+C4seC5ieC4h+C4o+C4sOC4muC4mikiLAogICAgICAiZXhwZWN0ZWQiOiAiNDI5IiwKICAgICAgImFjdHVhbCI6ICIyMDEiLAogICAgICAib2siOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogInN0YWZmMiDihpIgUmV0cnktQWZ0ZXIiLAogICAgICAiZXhwZWN0ZWQiOiAiNjAiLAogICAgICAiYWN0dWFsIjogInVuZGVmaW5lZCIsCiAgICAgICJvayI6IGZhbHNlCiAgICB9CiAgXSwKICAibm90ZXMiOiBbXSwKICAiZ2lmX3N0YXJ0X3MiOiAwLjgzLAogICJkdXJhdGlvbl9zIjogOC44NDEKfQ=="
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/04-queue-TC-G6-3-·-P-200-ด-f9fda-ม่นับ-·-staff2-ปกติ-1-→-429/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/04-queue-TC-G6-3-·-P-200-ด-f9fda-ม่นับ-·-staff2-ปกติ-1-→-429/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/root/ai-accounts/plans/invoiceflow-d/app/test/e2e/lib/tc.ts",
+                    "column": 46,
+                    "line": 221
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-e2f875135cda33afacf3",
+          "file": "04-queue.spec.ts",
+          "line": 185,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "07-bug.spec.ts",
+      "file": "07-bug.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-BUG-1 · probe 8 กติกา (R1–R4 · G3–G6) · BUG_MODE=0 ต้องไม่ผ่าน 0/8",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "gif-start-s",
+                  "description": "0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17398,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:18:07.222Z",
+                  "annotations": [
+                    {
+                      "type": "gif-start-s",
+                      "description": "0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tc-checks.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJpZCI6ICJUQy1CVUctMSIsCiAgInRpdGxlIjogIlRDLUJVRy0xIMK3IHByb2JlIDgg4LiB4LiV4Li04LiB4LiyIChSMeKAk1I0IMK3IEcz4oCTRzYpIMK3IEJVR19NT0RFPTAg4LiV4LmJ4Lit4LiH4LmE4Lih4LmI4Lic4LmI4Liy4LiZIDAvOCIsCiAgInJ1biI6ICJidWcyIiwKICAiZXJyb3IiOiBudWxsLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJsYWJlbCI6ICJSMTogbjEwMDAwX3Y3MDBfZzEwNzAxX20wIOKGkiBPSyDCtyBuMTAwMDBfdjcwMF9nMTA3MDJfbTAg4oaSIEFMRVJUIMK3IG4xMDAwMF92NzAwX2cxMDY5OF9tMCDihpIgQUxFUlQiLAogICAgICAiZXhwZWN0ZWQiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUICjguJXguLLguKHguYDguK3guIHguKrguLLguKMpIiwKICAgICAgImFjdHVhbCI6ICJuMTAwMDBfdjcwMF9nMTA3MDFfbTAg4oaSIE9LIOC5hOC4lOC5iSBBTEVSVCIsCiAgICAgICJvayI6IGZhbHNlLAogICAgICAiaW5mbyI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJSMjogbjkzNDU3OV92NjU0MjBfZzk5OTk5OV9tMCDihpIgT0sgwrcgbjkzNDU3OV92NjU0MjFfZzEwMDAwMDBfbTAg4oaSIFdBUk4gwrcgbjkzNDU3OV92NjU0MjJfZzEwMDAwMDFfbTAg4oaSIFdBUk4iLAogICAgICAiZXhwZWN0ZWQiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUICjguJXguLLguKHguYDguK3guIHguKrguLLguKMpIiwKICAgICAgImFjdHVhbCI6ICJuOTM0NTc5X3Y2NTQyMV9nMTAwMDAwMF9tMCDihpIgV0FSTiDguYTguJTguYkgT0siLAogICAgICAib2siOiBmYWxzZSwKICAgICAgImluZm8iOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAiUjM6IG4xMDAwMF92NzAwX2cxMDcwMF9tMSDihpIgV0FSTiDCtyBuMTAwMDBfdjcwMF9nMTA3MDBfbTIg4oaSIEFMRVJUIiwKICAgICAgImV4cGVjdGVkIjogIuC4nOC5iOC4suC4meC4l+C4uOC4geC4iOC4uOC4lCAo4LiV4Liy4Lih4LmA4Lit4LiB4Liq4Liy4LijKSIsCiAgICAgICJhY3R1YWwiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUIiwKICAgICAgIm9rIjogdHJ1ZSwKICAgICAgImluZm8iOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAiUjQ6IG4wX3YwX2cwX20wIOKGkiBJTlZBTElEIMK3IG4xX3YwX2cxX20wIOKGkiBPSyDCtyBuMl92MF9nMl9tMCDihpIgT0siLAogICAgICAiZXhwZWN0ZWQiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUICjguJXguLLguKHguYDguK3guIHguKrguLLguKMpIiwKICAgICAgImFjdHVhbCI6ICLguJzguYjguLLguJnguJfguLjguIHguIjguLjguJQiLAogICAgICAib2siOiB0cnVlLAogICAgICAiaW5mbyI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJHMzog4LiU4LmI4Lin4LiZIDUg4oaSIDIwMSDCtyDguJTguYjguKfguJkgNiDihpIgNDAwIMK3IOC4lOC5iOC4p+C4mSA1OiBkYXRhLXVyZ2VudD10cnVlIOC4hOC4o+C4miIsCiAgICAgICJleHBlY3RlZCI6ICLguJzguYjguLLguJnguJfguLjguIHguIjguLjguJQgKOC4leC4suC4oeC5gOC4reC4geC4quC4suC4oykiLAogICAgICAiYWN0dWFsIjogIuC4nOC5iOC4suC4meC4l+C4uOC4geC4iOC4uOC4lCIsCiAgICAgICJvayI6IHRydWUsCiAgICAgICJpbmZvIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImxhYmVsIjogIkc0OiDguKrguYjguIcgMyDguIrguLjguJQgwrcg4Lij4Li54Lib4LmB4Lia4LiaIHNlcSAx4oCTMjAiLAogICAgICAiZXhwZWN0ZWQiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUICjguJXguLLguKHguYDguK3guIHguKrguLLguKMpIiwKICAgICAgImFjdHVhbCI6ICLguJzguYjguLLguJnguJfguLjguIHguIjguLjguJQiLAogICAgICAib2siOiB0cnVlLAogICAgICAiaW5mbyI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICJHNTogZmFpbDIg4oaSIEFMRVJULzMgwrcgcG9pc29uIOKGkiBFUlJPUi8zIiwKICAgICAgImV4cGVjdGVkIjogIuC4nOC5iOC4suC4meC4l+C4uOC4geC4iOC4uOC4lCAo4LiV4Liy4Lih4LmA4Lit4LiB4Liq4Liy4LijKSIsCiAgICAgICJhY3R1YWwiOiAi4Lic4LmI4Liy4LiZ4LiX4Li44LiB4LiI4Li44LiUIiwKICAgICAgIm9rIjogdHJ1ZSwKICAgICAgImluZm8iOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAiRzY6IFAgMTk5ICsgMSDihpIgMjAxIMK3IFAgMjAwICsgMSDihpIgNDI5IMK3IFJldHJ5LUFmdGVyIDYwIiwKICAgICAgImV4cGVjdGVkIjogIuC4nOC5iOC4suC4meC4l+C4uOC4geC4iOC4uOC4lCAo4LiV4Liy4Lih4LmA4Lit4LiB4Liq4Liy4LijKSIsCiAgICAgICJhY3R1YWwiOiAiUCAyMDAgKyAxIOKGkiA0MjkgwrcgUmV0cnktQWZ0ZXIgNjAg4LmE4LiU4LmJIDIwMSDCtyB1bmRlZmluZWQiLAogICAgICAib2siOiBmYWxzZSwKICAgICAgImluZm8iOiB0cnVlCiAgICB9LAogICAgewogICAgICAibGFiZWwiOiAicHJvYmUg4LiX4Li14LmI4Lij4Liw4Lia4Lia4LiX4LiU4Liq4Lit4Lia4Lic4Li04LiU4Lie4Lil4Liy4LiUICjguYTguKHguYjguJnguLHguJrguYDguJvguYfguJnguJrguLHguYrguIEpIiwKICAgICAgImV4cGVjdGVkIjogIltdIiwKICAgICAgImFjdHVhbCI6ICJbXSIsCiAgICAgICJvayI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJsYWJlbCI6ICLguIHguJXguLTguIHguLLguJfguLXguYjguYTguKHguYjguJzguYjguLLguJkgKFYxNyDiiaUgMy84KSIsCiAgICAgICJleHBlY3RlZCI6ICLiiaUgMy84IiwKICAgICAgImFjdHVhbCI6ICIzLzggUjEsUjIsRzYiLAogICAgICAib2siOiB0cnVlCiAgICB9CiAgXSwKICAibm90ZXMiOiBbCiAgICAi4Lic4Lil4Lij4Liy4LiiIHByb2JlOiAvcm9vdC9haS1hY2NvdW50cy9wbGFucy9pbnZvaWNlZmxvdy1kL2FwcC90ZXN0L2V2aWRlbmNlL2J1Z2h1bnQvdGMtYnVnLTEtcHJvYmUtYnVnMi5qc29uIgogIF0sCiAgImdpZl9zdGFydF9zIjogbnVsbCwKICAiZHVyYXRpb25fcyI6IDE2LjYyOQp9"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/root/ai-accounts/plans/invoiceflow-d/app/.tmp-D05/test-results/bug2/07-bug-TC-BUG-1-·-probe-8--98299--BUG-MODE-0-ต้องไม่ผ่าน-0-8/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91fe90b988b90d896e16-c5ab74f2a5838e771b24",
+          "file": "07-bug.spec.ts",
+          "line": 99,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:17:19.832Z",
+    "duration": 65169.748999999996,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

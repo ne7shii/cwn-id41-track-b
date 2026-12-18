@@ -1,0 +1,73 @@
+{
+ "goal": "ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น",
+ "defaults": {
+  "difficulty": 1,
+  "timeout": 600
+ },
+ "nodes": [
+  {
+   "id": "D01",
+   "depends_on": [],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D01 (1 ใน 6 บล็อก): Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli (D1)\nรายละเอียดงาน: ทดสอบแบบ black-box: อ่านเฉพาะ ref/README-hw.md ref/problem.md ref/docs/*.md · ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · เปิดระบบ: cp .env.example .env (BUG_MODE=0) แล้ว docker compose -p ifd -f docker-compose.yml -f test/compose.d.yml up -d --build · เว็บอยู่ที่ http://host.docker.internal:3432 (พอร์ตในคอนเทนเนอร์ยังเป็น 3430 · ห้ามใช้พอร์ต 3430 ของเครื่อง เพราะงานอื่นใช้อยู่ · ถ้าต่อ host.docker.internal ไม่ได้ให้ใช้ http://127.0.0.1:3432) · ล้างข้อมูลด้วย POST /api/test/reset (X-Test-Key: hw-test-key) · ภาพทดสอบสร้างเองตามรูปแบบชื่อไฟล์ใน TEST-DATA.md · สำรวจด้วย playwright-cli -s=<ชื่อ charter> (config อยู่ที่ .playwright/cli.config.json แล้ว) · จบงาน docker compose -p ifd -f docker-compose.yml -f test/compose.d.yml down -v · ไฟล์ของบล็อกนี้: test/CHARTERS.md, test/EXPLORATION.md, test/evidence/exploration/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ชั่วคราวใน .tmp-D01/ แล้วลบเมื่อจบ\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/EXPLORATION.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/CHARTERS.md มี Charter ≥ 4 ใบ (Explore … With … To discover … · เวลา · ผู้ใช้ · ข้อมูล) ครอบคลุม: ส่งใบแจ้งหนี้และสถานะ R1–R4/G7 (ค่าขอบ D · gross_c · M) · ลำดับคิว urgent และ Outbox/Dispatcher (G3–G6) · แก้ผล/สิทธิ์/รายงาน · telemetry/upstream 2 ตัว/failover/stream · test/EXPLORATION.md มีสิ่งที่พบของทุก Charter โดยทุกข้อเขียน 'ผลที่คาด' (อ้าง REQUIREMENTS/DESIGN/TEST-DATA) ก่อน 'ผลที่พบ' และบอกว่าตรงหรือไม่ · มีคำสั่ง playwright-cli ที่ใช้จริงและภาพ/snapshot ใน test/evidence/exploration/\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/EXPLORATION.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/EXPLORATION.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "D02",
+   "depends_on": [
+    "D01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D02 (1 ใน 6 บล็อก): Test Plan ≥ 30 Test Case + Traceability + Exit Criteria (D2)\nรายละเอียดงาน: black-box: อ่าน ref/ และ test/CHARTERS.md test/EXPLORATION.md · ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · ทุก TC ต้องรันอัตโนมัติด้วย Playwright ได้ (บล็อก D05 จะเขียนสคริปต์ตามแผนนี้ และทำ GIF ≤ 20 วินาทีต่อ TC) · ไฟล์ของบล็อกนี้: test/TEST-PLAN.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/TEST-PLAN.md มี ≥ 30 Test Case รหัส TC-… แต่ละข้อมี ขั้นตอน · ข้อมูล · ผลที่คาด · อ้าง FR/BR · มี Test Case ขั้นต่ำของไฟล์โจทย์หัวข้อ 9 ครบทั้ง 16 ข้อด้วยรหัสเดิม (TC-R1-1..4 · TC-R2-1..3 · TC-R3-1..3 · TC-R4-1..3 · TC-PRI-1..2 · TC-MOCK-1) และ Test Case ของกติกากลาง G1–G12 ใน ref/README-hw.md · ตาราง Traceability: ทุก FR และทุก BR ใน REQUIREMENTS.md มี TC ≥ 1 (ระบุรายการที่ครอบคลุมครบ) · Exit Criteria เป็นเงื่อนไขตัวเลข ≥ 2 ข้อ (เช่น ผ่าน ≥ 95 % ของ TC · TC ขั้นต่ำผ่าน 100 % · ไม่มีบั๊กรุนแรงสูงค้าง) · ใช้สิ่งที่พบจาก test/EXPLORATION.md\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow-d/app/test/EXPLORATION.md (ผลของ D01: Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli (D1))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-PLAN.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-PLAN.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "D03",
+   "depends_on": [
+    "D02"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 1200,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D03 (1 ใน 6 บล็อก): Codex ตรวจไขว้ Test Plan (D3 · ผู้ตรวจต่างค่าย)\nรายละเอียดงาน: อ่าน test/TEST-PLAN.md เทียบกับ ref/problem.md ref/README-hw.md ref/docs/REQUIREMENTS.md ref/docs/TEST-DATA.md · ห้ามแก้ test/TEST-PLAN.md เอง · ห้ามเปิดอ่านซอร์สใน web/ · ไฟล์ของบล็อกนี้: test/PLAN-REVIEW.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/PLAN-REVIEW.md: หัวไฟล์ระบุ ผู้เขียน Test Plan = บัญชี yolo1 (Claude Code CLI · บล็อก D02) และผู้ตรวจ = บัญชี cyolo1 (Codex CLI · บล็อก D03) · ตารางข้อค้นพบ รหัส PR-1.. · ความรุนแรง (สูง/กลาง/ต่ำ) · TC หรือหัวข้อที่เกี่ยวข้อง · ปัญหา · ข้อเสนอแก้ · ตรวจอย่างน้อย: TC ขั้นต่ำ 16 ข้อครบและผลที่คาดตรงกับไฟล์โจทย์ · ค่าขอบ 3 จุดของทุกกติกาที่มีตัวเลข · Traceability ครบทุก FR/BR · Exit Criteria เป็นตัวเลข · TC ที่รันอัตโนมัติไม่ได้ · มีคอลัมน์ 'ผลการแก้' เว้นว่างไว้ให้บล็อก D04\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-PLAN.md (ผลของ D02: Test Plan ≥ 30 Test Case + Traceability + Exit Criteria (D2))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/PLAN-REVIEW.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/PLAN-REVIEW.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "D04",
+   "depends_on": [
+    "D03"
+   ],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 1200,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D04 (1 ใน 6 บล็อก): แก้ Test Plan ตามผลตรวจ (ข้อรุนแรงสูงทุกข้อ)\nรายละเอียดงาน: แก้ได้เฉพาะ test/TEST-PLAN.md และเติมคอลัมน์ 'ผลการแก้' ใน test/PLAN-REVIEW.md (ห้ามแก้ข้อความข้อค้นพบของผู้ตรวจ) · ห้ามเปิดอ่านซอร์สใน web/ · ไฟล์ของบล็อกนี้: test/TEST-PLAN.md, test/PLAN-REVIEW.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกข้อที่รุนแรงสูงใน test/PLAN-REVIEW.md มีผลการแก้ (แก้แล้ว + อ้างตำแหน่งใน TEST-PLAN.md หรือ ไม่แก้ + เหตุผล) · ข้อกลาง/ต่ำ ระบุแก้หรือไม่แก้พร้อมเหตุผล · TEST-PLAN.md หลังแก้ยังมี ≥ 30 TC และ TC ขั้นต่ำครบ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow-d/app/test/PLAN-REVIEW.md (ผลของ D03: Codex ตรวจไขว้ Test Plan (D3 · ผู้ตรวจต่างค่าย))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-PLAN.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-PLAN.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "D05",
+   "depends_on": [
+    "D04"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 4800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D05 (1 ใน 6 บล็อก): Playwright ทุก Test Case + GIF + TEST-REPORT (D4)\nรายละเอียดงาน: black-box: ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · เปิดระบบ BUG_MODE=0 ด้วย docker compose -p ifd -f docker-compose.yml -f test/compose.d.yml up -d --build · ล้างข้อมูลก่อนแต่ละ TC ด้วย /api/test/reset · npm install ใน test/e2e/ ได้ (browser chrome ติดตั้งในเครื่องแล้ว: ใช้ channel 'chrome' และ launchOptions chromiumSandbox:false) · สคริปต์ห้ามแก้ผลให้ผ่าน: ถ้าเว็บทำผิดจากเอกสาร ให้รายงานเป็นเว็บผิด · ถ้า GIF ใหญ่เกินให้ลด fps/ความยาว ไม่ใช่ข้าม · จบงาน down -v · ไฟล์ของบล็อกนี้: test/e2e/**, test/TEST-REPORT.md, test/evidence/run/**, evidence/gif/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ชั่วคราวใน .tmp-D05/ แล้วลบ (ไม่ commit node_modules) · TC ที่ตรวจไฟล์ผลจากเครื่อง GPU (TC-GPU-…) ห้าม skip: อ่านจาก RESULTS_DIR (ค่าตั้งต้น ../results) ถ้าไม่มีไฟล์ให้ไม่ผ่านด้วยสถานะ รอตรวจ-GPU · ตัวตรวจต้องตามรูปแบบไฟล์ผลใน ref/README-hw.md หัวข้อรูปแบบของไฟล์ผล ทุกช่อง (เช่น split.json = รายการ {id, sha256} · เวลาใน loadgen_raw.jsonl เป็น UTC ISO string และใช้ level_start · การนับ upstream ใน nginx.conf ต้องไม่นับบล็อก server {)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e/ มีโปรเจกต์ @playwright/test (package.json · playwright.config · spec) ที่มี test ชื่อขึ้นต้นด้วยรหัส TC ครบทุก TC ใน TEST-PLAN.md · BASE_URL จาก env (ค่าตั้งต้น http://host.docker.internal:3432) · อัดวิดีโอทุก TC แล้วแปลงเป็น evidence/gif/TC-<รหัส>.gif ด้วย ffmpeg (GIF 10 fps · กว้าง 960 px · ≤ 20 วินาที · ≤ 3 MB ต่อไฟล์ · รวมทุก GIF ≤ 60 MB) · test/TEST-REPORT.md: ตารางผลรายข้อของทุก TC (ผ่าน/ไม่ผ่าน · เวลา · ชื่อไฟล์ GIF) · ทุกข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมหลักฐาน · สรุปเทียบ Exit Criteria · คำสั่งรันซ้ำ · ผลรันดิบใน test/evidence/run/ (JSON reporter)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-PLAN.md (ผลของ D04: แก้ Test Plan ตามผลตรวจ (ข้อรุนแรงสูงทุกข้อ))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-REPORT.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-REPORT.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "D06",
+   "depends_on": [
+    "D05"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/invoiceflow-d/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ InvoiceFlow (โจทย์ 3 · แทร็ก B · hw-41b-ra2vua): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D06 (1 ใน 6 บล็อก): ล่าบั๊กกับ BUG_MODE=1 (D5 · ไม่เปิดดูเฉลย)\nรายละเอียดงาน: ห้ามเปิดหรือค้น BUGS-SECRET.md และห้ามอ่านซอร์สใน web/ mock-ai/ nginx/ (ต้องหาบั๊กจากพฤติกรรมของเว็บเท่านั้น) · ห้ามแก้ test/e2e/ (ใช้ชุดเดิมของ D05 · ถ้าจำเป็นต้องมี TC เพิ่มให้เขียนเป็นข้อเสนอใน BUG-HUNT.md) · เปิดระบบ: แก้ .env เป็น BUG_MODE=1 แล้ว docker compose -p ifd -f docker-compose.yml -f test/compose.d.yml up -d --build --force-recreate · ตรวจด้วย docker compose -p ifd exec web printenv BUG_MODE · จบงานคืน BUG_MODE=0 แล้ว down -v · ไฟล์ของบล็อกนี้: test/BUG-HUNT.md, test/evidence/bughunt/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/invoiceflow-d/app/test/BUG-HUNT.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/invoiceflow-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิดระบบด้วย BUG_MODE=1 แล้วรันชุดทดสอบ test/e2e/ ทั้งชุด · ผลรันดิบและ GIF ของข้อที่ไม่ผ่านใน test/evidence/bughunt/ · test/BUG-HUNT.md: ตาราง TC ที่ผ่านใน BUG_MODE=0 แต่ไม่ผ่านใน BUG_MODE=1 · จัดกลุ่มเป็นบั๊กของกติกา (รหัส R/G) · สรุป 'จับได้ N ข้อจาก 3' พร้อมรหัส TC ที่จับได้ ตัวเลขตรงกับผลรันใน test/evidence/bughunt/ · ถ้าจับได้ไม่ครบ 3 ให้บอกสาเหตุที่น่าจะพลาดและ TC ที่ควรเพิ่ม\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/invoiceflow-d/app/test/TEST-REPORT.md (ผลของ D05: Playwright ทุก Test Case + GIF + TEST-REPORT (D4))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/BUG-HUNT.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/BUG-HUNT.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  }
+ ]
+}

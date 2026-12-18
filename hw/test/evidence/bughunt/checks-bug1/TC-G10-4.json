@@ -1,0 +1,71 @@
+{
+  "id": "TC-G10-4",
+  "title": "TC-G10-4 · 79.9 red → แก้ WARN→OK 1 แถว → 80.6 · none",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ก่อนแก้ U1: data-total",
+      "expected": "134",
+      "actual": "134",
+      "ok": true
+    },
+    {
+      "label": "ก่อนแก้ U1: data-ok-rate",
+      "expected": "79.9",
+      "actual": "79.9",
+      "ok": true
+    },
+    {
+      "label": "ก่อนแก้ U1: data-alert",
+      "expected": "red",
+      "actual": "red",
+      "ok": true
+    },
+    {
+      "label": "ก่อนแก้ U1: สีของอัตรา (แดง)",
+      "expected": "สีแดง",
+      "actual": "rgb(180, 35, 24)",
+      "ok": true
+    },
+    {
+      "label": "แก้ WARN → OK",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "หลังแก้ U1: data-n-ok",
+      "expected": "108",
+      "actual": "108",
+      "ok": true
+    },
+    {
+      "label": "หลังแก้ U1: data-n-warn",
+      "expected": "26",
+      "actual": "26",
+      "ok": true
+    },
+    {
+      "label": "หลังแก้ U1: data-ok-rate",
+      "expected": "80.6",
+      "actual": "80.6",
+      "ok": true
+    },
+    {
+      "label": "หลังแก้ U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "หลังแก้ U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 5.922,
+  "duration_s": 12.88
+}

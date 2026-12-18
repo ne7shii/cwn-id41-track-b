@@ -1,0 +1,53 @@
+{
+  "id": "TC-G11-1",
+  "title": "TC-G11-1 · ดาวน์โหลด CSV · หัวคอลัมน์ · 1 แถวต่อแผนก · ตรงกับ report-row",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ชื่อไฟล์ที่ดาวน์โหลด",
+      "expected": "มี 2026-12-18",
+      "actual": "report-2026-12-18.csv",
+      "ok": true
+    },
+    {
+      "label": "บรรทัดแรก (หัวคอลัมน์)",
+      "expected": "date,unit,total,ok,warn,alert,invalid,error,ok_rate",
+      "actual": "date,unit,total,ok,warn,alert,invalid,error,ok_rate",
+      "ok": true
+    },
+    {
+      "label": "จำนวนบรรทัดข้อมูล (1 แถวต่อแผนก)",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "แถว U1",
+      "expected": "2026-12-18,U1,10,4,0,1,3,2,80.0",
+      "actual": "2026-12-18,U1,10,4,0,1,3,2,80.0",
+      "ok": true
+    },
+    {
+      "label": "แถว U2",
+      "expected": "2026-12-18,U2,0,0,0,0,0,0,NA",
+      "actual": "2026-12-18,U2,0,0,0,0,0,0,NA",
+      "ok": true
+    },
+    {
+      "label": "CSV U1 ตรงกับแอตทริบิวต์ report-row",
+      "expected": "2026-12-18,U1,10,4,0,1,3,2,80.0",
+      "actual": "2026-12-18,U1,10,4,0,1,3,2,80.0",
+      "ok": true
+    },
+    {
+      "label": "CSV U2 ตรงกับแอตทริบิวต์ report-row",
+      "expected": "2026-12-18,U2,0,0,0,0,0,0,NA",
+      "actual": "2026-12-18,U2,0,0,0,0,0,0,NA",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 3.349,
+  "duration_s": 9.508
+}

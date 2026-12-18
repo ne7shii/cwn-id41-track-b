@@ -1,0 +1,59 @@
+{
+  "id": "TC-G2-1",
+  "title": "TC-G2-1 · 5,242,879 และ 5,242,880 ไบต์ → รับ · 2 แถว OK",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ขนาดไฟล์ fixture",
+      "expected": "[5242879,5242880]",
+      "actual": "[5242879,5242880]",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (2 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_5mbm1.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_5mbm1.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_5mb.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m0_5mb.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 8.504
+}

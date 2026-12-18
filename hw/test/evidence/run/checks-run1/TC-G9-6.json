@@ -1,0 +1,149 @@
+{
+  "id": "TC-G9-6",
+  "title": "TC-G9-6 · ปัดครึ่งขึ้น 6.25 → 6.3 · 80.77 → 80.8 · แก้ OK→ALERT 4/0/1 → 3/0/2 = 60.0 red",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "(ก) U1: data-total",
+      "expected": "16",
+      "actual": "16",
+      "ok": true
+    },
+    {
+      "label": "(ก) U1: data-n-ok",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "(ก) U1: data-n-warn",
+      "expected": "15",
+      "actual": "15",
+      "ok": true
+    },
+    {
+      "label": "(ก) U1: data-ok-rate",
+      "expected": "6.3",
+      "actual": "6.3",
+      "ok": true
+    },
+    {
+      "label": "(ก) U1: data-alert",
+      "expected": "red",
+      "actual": "red",
+      "ok": true
+    },
+    {
+      "label": "(ก) U1: สีของอัตรา (แดง)",
+      "expected": "สีแดง",
+      "actual": "rgb(180, 35, 24)",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: data-total",
+      "expected": "26",
+      "actual": "26",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: data-n-ok",
+      "expected": "21",
+      "actual": "21",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: data-n-warn",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: data-ok-rate",
+      "expected": "80.8",
+      "actual": "80.8",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "(ข) U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    },
+    {
+      "label": "(ค) ก่อนแก้ U1: data-total",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "(ค) ก่อนแก้ U1: data-ok-rate",
+      "expected": "80.0",
+      "actual": "80.0",
+      "ok": true
+    },
+    {
+      "label": "(ค) ก่อนแก้ U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "(ค) ก่อนแก้ U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    },
+    {
+      "label": "แก้ OK → ALERT",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: data-n-ok",
+      "expected": "3",
+      "actual": "3",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: data-n-warn",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: data-n-alert",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: data-ok-rate",
+      "expected": "60.0",
+      "actual": "60.0",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: data-alert",
+      "expected": "red",
+      "actual": "red",
+      "ok": true
+    },
+    {
+      "label": "(ค) หลังแก้ U1: สีของอัตรา (แดง)",
+      "expected": "สีแดง",
+      "actual": "rgb(180, 35, 24)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 11.373
+}

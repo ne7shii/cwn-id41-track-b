@@ -1,0 +1,89 @@
+{
+  "id": "TC-G5-2",
+  "title": "TC-G5-2 · poison ได้ ERROR แล้วส่งไฟล์เดิมเป็นชุดใหม่ได้",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "แถวเดิม: data-status",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "ok": true
+    },
+    {
+      "label": "แถวเดิม: data-original-status",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "ok": true
+    },
+    {
+      "label": "แถวเดิม attempts",
+      "expected": "3",
+      "actual": "3",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ชุดใหม่ได้ 201",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "มี 2 แถว data-item=\"poison_x.jpg\" ต่าง data-id",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "แถวเดิมยัง ERROR/3",
+      "expected": "ERROR/3",
+      "actual": "ERROR/3",
+      "ok": true
+    },
+    {
+      "label": "แถวใหม่จบ ERROR/3",
+      "expected": "ERROR/3",
+      "actual": "ERROR/3",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 12.368
+}

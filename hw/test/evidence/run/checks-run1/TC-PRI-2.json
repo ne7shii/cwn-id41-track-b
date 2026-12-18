@@ -1,0 +1,53 @@
+{
+  "id": "TC-PRI-2",
+  "title": "TC-PRI-2 · G7 R4(INVALID)+R3 M2(ALERT) → INVALID",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g0_m2.jpg: data-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g0_m2.jpg: data-original-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g0_m2.jpg: คอลัมน์ M",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g0_m2.jpg: คอลัมน์ ยอดรวม",
+      "expected": "—",
+      "actual": "—",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.05
+}

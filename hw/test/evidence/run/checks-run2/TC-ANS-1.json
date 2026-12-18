@@ -1,0 +1,221 @@
+{
+  "id": "TC-ANS-1",
+  "title": "TC-ANS-1 · ทุกคอลัมน์และแอตทริบิวต์ของแถว + request id ในล็อก NGINX",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (2 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ ก่อนภาษี",
+      "expected": "$100.00",
+      "actual": "$100.00",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ ภาษี",
+      "expected": "$7.00",
+      "actual": "$7.00",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ ยอดรวม",
+      "expected": "$107.02",
+      "actual": "$107.02",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ D (¢)",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ M",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: คอลัมน์ conf",
+      "expected": "/^90\\s*%?$/",
+      "actual": "90%",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: เลขที่ ไม่ใช่ MOCK (null)",
+      "expected": "≠ MOCK",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: วันที่ ไม่ใช่ MOCK (null)",
+      "expected": "≠ MOCK",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: ผู้ขาย",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: ผู้ซื้อ",
+      "expected": "MOCK",
+      "actual": "MOCK",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-gross-c",
+      "expected": "10702",
+      "actual": "10702",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-conf-pct",
+      "expected": "90",
+      "actual": "90",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-original-status",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: คอลัมน์ ยอดรวม",
+      "expected": "—",
+      "actual": "—",
+      "ok": true
+    },
+    {
+      "label": "data-seq ของ 2 แถว = 1,2 (ไม่ซ้ำ)",
+      "expected": "[\"1\",\"2\"]",
+      "actual": "[\"1\",\"2\"]",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-item = ชื่อไฟล์",
+      "expected": "n10000_v700_g10702_m2.jpg",
+      "actual": "n10000_v700_g10702_m2.jpg",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-unit",
+      "expected": "U1",
+      "actual": "U1",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-urgent",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-attempts",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-upstream ลงท้าย :8001/:8002",
+      "expected": "/:800[12]$/",
+      "actual": "172.18.0.4:8001",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: data-request-id 32 hex",
+      "expected": "/^[0-9a-f]{32}$/",
+      "actual": "e27b2e8d18bb863345432f26832e8e4b",
+      "ok": true
+    },
+    {
+      "label": "ใบแรก: request id พบใน nginx_access.log (status 200)",
+      "expected": "[\"200\"]",
+      "actual": "[\"200\"]",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-item = ชื่อไฟล์",
+      "expected": "n10000_v700_g0_m0.jpg",
+      "actual": "n10000_v700_g0_m0.jpg",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-unit",
+      "expected": "U1",
+      "actual": "U1",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-urgent",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-attempts",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-upstream ลงท้าย :8001/:8002",
+      "expected": "/:800[12]$/",
+      "actual": "172.18.0.3:8002",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: data-request-id 32 hex",
+      "expected": "/^[0-9a-f]{32}$/",
+      "actual": "1755258f2e40121d44113bb4fbc94743",
+      "ok": true
+    },
+    {
+      "label": "ใบที่สอง: request id พบใน nginx_access.log (status 200)",
+      "expected": "[\"200\"]",
+      "actual": "[\"200\"]",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.646
+}

@@ -1,0 +1,12 @@
+date_utc: 2026-12-18T05:04:15Z
+cmd: docker compose -p ifd exec web printenv BUG_MODE
+BUG_MODE(web)=1
+.env: BUG_MODE=1
+ifd-db-1 Up 12 seconds (healthy)
+ifd-mock-ai-0-1 Up 12 seconds
+ifd-mock-ai-1-1 Up 13 seconds
+ifd-nginx-1 Up 12 seconds
+ifd-web-1 Up 7 seconds
+teardown_utc: 2026-12-18T05:19:13Z
+.env after: BUG_MODE=0
+docker compose -p ifd ... down -v → done

@@ -1,0 +1,107 @@
+{
+  "id": "TC-G8-3",
+  "title": "TC-G8-3 · เหตุผล 11 ตัว / ไทย 10 code point → รับ · ไทย 9 / 9 หลัง trim → ปฏิเสธ",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (4 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "4",
+      "actual": "4",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "จำนวน code point ของเหตุผลไทย",
+      "expected": "10/9",
+      "actual": "10/9",
+      "ok": true
+    },
+    {
+      "label": "\"blurry-0011\": รับ (200)",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "\"blurry-0011\": ไม่มี override-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "\"blurry-0011\": แถว status/original",
+      "expected": "WARN/OK",
+      "actual": "WARN/OK",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมาก\": รับ (200)",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมาก\": ไม่มี override-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมาก\": แถว status/original",
+      "expected": "WARN/OK",
+      "actual": "WARN/OK",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมา\": override-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมา\": API ปฏิเสธ (400)",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "\"ภาพเบลอมา\": แถว status/original",
+      "expected": "OK/OK",
+      "actual": "OK/OK",
+      "ok": true
+    },
+    {
+      "label": "\"  abcdefghi  \": override-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร",
+      "ok": true
+    },
+    {
+      "label": "\"  abcdefghi  \": API ปฏิเสธ (400)",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "\"  abcdefghi  \": แถว status/original",
+      "expected": "OK/OK",
+      "actual": "OK/OK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 16.47
+}

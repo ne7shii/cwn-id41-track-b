@@ -1,0 +1,34 @@
+▶ run 20261218-103639-uxkb · run directory /root/ai-accounts/.agent-team/20261218-103639-uxkb
+· บัญชีที่อนุญาต: yolo1, cyolo1
+· ตรวจความพร้อมด้วยการเรียกจริง: yolo1, cyolo1
+· แผน: D01→yolo1, D02→yolo1, D03→cyolo1, D04→yolo1, D05→yolo1, D06→yolo1
+▶ D01 → yolo1 (opus/high)
+✔ D01 ← yolo1 1086.1s in=126 out=66707 
+▶ D02 → yolo1 (opus/high)
+✔ D02 ← yolo1 500.0s in=38 out=60183 
+▶ D03 → cyolo1 (gpt-6.3-astra/high)
+✔ D03 ← cyolo1 175.4s in=574781 out=6844 
+▶ D04 → yolo1 (sonnet/medium)
+✔ D04 ← yolo1 134.7s in=14 out=22479 
+▶ D05 → yolo1 (opus/xhigh)
+✔ D05 ← yolo1 3305.7s in=130 out=161996 
+▶ D06 → yolo1 (opus/high)
+✔ D06 ← yolo1 1257.8s in=4 out=126 
+
+## สรุป run 20261218-103639-uxkb
+run directory: /root/ai-accounts/.agent-team/20261218-103639-uxkb
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| D01 | yolo1 | opus/high | 1086.1 | 126 | 66707 | ok |
+| D02 | yolo1 | opus/high | 500.0 | 38 | 60183 | ok |
+| D03 | cyolo1 | gpt-6.3-astra/high | 175.4 | 574781 | 6844 | ok |
+| D04 | yolo1 | sonnet/medium | 134.7 | 14 | 22479 | ok |
+| D05 | yolo1 | opus/xhigh | 3305.7 | 130 | 161996 | ok |
+| D06 | yolo1 | opus/high | 1257.8 | 4 | 126 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 49% (ข้อมูล 2026-12-18 12:17) |

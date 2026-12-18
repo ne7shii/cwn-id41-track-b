@@ -1,0 +1,47 @@
+{
+  "id": "TC-G9-3",
+  "title": "TC-G9-3 · 7 OK + 9 WARN → 43.8 (ปัดครึ่งขึ้น) · red",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "U1: data-total",
+      "expected": "16",
+      "actual": "16",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-ok",
+      "expected": "7",
+      "actual": "7",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-warn",
+      "expected": "9",
+      "actual": "9",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "43.8",
+      "actual": "43.8",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "red",
+      "actual": "red",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (แดง)",
+      "expected": "สีแดง",
+      "actual": "rgb(180, 35, 24)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 1.533,
+  "duration_s": 6.362
+}

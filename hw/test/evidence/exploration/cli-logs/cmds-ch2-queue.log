@@ -1,0 +1,78 @@
+playwright-cli -s=ch2-queue open --config=.playwright/cli.config.json http://127.0.0.1:3432/login
+playwright-cli -s=ch2-queue fill getByTestId\(\'login-username\'\) staff1
+playwright-cli -s=ch2-queue fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch2-queue click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/u6/urg6_1.jpg .tmp-D01/img/u6/urg6_2.jpg .tmp-D01/img/u6/urg6_3.jpg .tmp-D01/img/u6/urg6_4.jpg .tmp-D01/img/u6/urg6_5.jpg .tmp-D01/img/u6/urg6_6.jpg
+playwright-cli -s=ch2-queue check getByTestId\(\'submit-urgent\'\)
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue screenshot --filename=test/evidence/exploration/ch2-01-g3-urgent6-rejected.png
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_1.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_2.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_3.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_4.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_5.jpg
+playwright-cli -s=ch2-queue check getByTestId\(\'submit-urgent\'\)
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/u4/urg4_1.jpg .tmp-D01/img/u4/urg4_2.jpg .tmp-D01/img/u4/urg4_3.jpg .tmp-D01/img/u4/urg4_4.jpg
+playwright-cli -s=ch2-queue check getByTestId\(\'submit-urgent\'\)
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_01.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_02.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_03.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_04.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_05.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_06.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_07.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_08.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_09.jpg .tmp-D01/img/n10/norm_n10000_v700_g10700_m0_10.jpg
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_1.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_2.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_3.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_4.jpg .tmp-D01/img/u5a/urgA_n10000_v700_g10700_m1_5.jpg
+playwright-cli -s=ch2-queue check getByTestId\(\'submit-urgent\'\)
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/u5b/urgB_n10000_v700_g10700_m1_1.jpg .tmp-D01/img/u5b/urgB_n10000_v700_g10700_m1_2.jpg .tmp-D01/img/u5b/urgB_n10000_v700_g10700_m1_3.jpg .tmp-D01/img/u5b/urgB_n10000_v700_g10700_m1_4.jpg .tmp-D01/img/u5b/urgB_n10000_v700_g10700_m1_5.jpg
+playwright-cli -s=ch2-queue check getByTestId\(\'submit-urgent\'\)
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/results
+playwright-cli -s=ch2-queue screenshot --full-page --filename=test/evidence/exploration/ch2-02-g4-paused-queued.png
+playwright-cli -s=ch2-queue eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.status\).reduce\(\(a\,s\)=\>\(a\[s\]=\(a\[s\]\|\|0\)+1\,a\)\,\{\}\)\)
+playwright-cli -s=ch2-queue reload
+playwright-cli -s=ch2-queue eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\(\{s:+r.dataset.seq\,u:r.dataset.urgent\,i:r.dataset.item\,st:r.dataset.status\}\)\).sort\(\(a\,b\)=\>a.s-b.s\).map\(x=\>x.s+\':\'+\(x.u===\'true\'\?\'U\':\'N\'\)+\':\'+x.st\)\)
+playwright-cli -s=ch2-queue screenshot --full-page --filename=test/evidence/exploration/ch2-03-g4-seq-after-resume.png
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/n10000_v700_g10702_m0_fail2.jpg .tmp-D01/img/poison_x.jpg .tmp-D01/img/n10000_v700_g10700_m0.jpg
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/results
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\'=\'+r.dataset.status+\'/a\'+r.dataset.attempts\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\(\{...r.dataset\}\)\)\)
+playwright-cli -s=ch2-queue screenshot --full-page --filename=test/evidence/exploration/ch2-04-g5-retry.png
+playwright-cli -s=ch2-queue snapshot --filename=test/evidence/exploration/ch2-04-g5-retry-snapshot.yml
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch2-queue upload .tmp-D01/img/scan.jpg
+playwright-cli -s=ch2-queue click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch2-queue eval document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent
+playwright-cli -s=ch2-queue screenshot --filename=test/evidence/exploration/ch2-05-g6-429-ui.png
+playwright-cli -s=ch2-queue goto http://127.0.0.1:3432/results
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.status+\'/seq\'+r.dataset.seq\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue screenshot --filename=test/evidence/exploration/ch2-06-autorefresh-before.png
+playwright-cli -s=ch2-queue eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.status+\'/seq\'+r.dataset.seq\).join\(\'\ \'\)
+playwright-cli -s=ch2-queue screenshot --filename=test/evidence/exploration/ch2-07-autorefresh-after.png
+playwright-cli -s=ch2-queue reload
+playwright-cli -s=ch2-queue eval \(\(\)=\>\{const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;const\ ids=r.map\(x=\>+x.dataset.id\)\;return\ \'rows=\'+r.length+\'\ newestFirst=\'+ids.every\(\(v\,i\)=\>i==0\|\|ids\[i-1\]\>=v\)+\'\ pager=\'+\!\!document.querySelector\(\'\[aria-label\*=page\ i\]\,.pagination\'\)\}\)\(\)
+playwright-cli -s=ch2-queue reload
+playwright-cli -s=ch2-queue eval \(\(\)=\>\{const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;const\ ids=r.map\(x=\>+x.dataset.id\)\;return\ \'rows=\'+r.length+\'\ newestFirst=\'+ids.every\(\(v\,i\)=\>i==0\|\|ids\[i-1\]\>=v\)+\'\ final=\'+r.filter\(x=\>x.dataset.status===\'OK\'\).length\}\)\(\)
+playwright-cli -s=ch2-queue screenshot --filename=test/evidence/exploration/ch2-08-results-330-rows.png

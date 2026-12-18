@@ -1,0 +1,16 @@
+{
+  "run_a": "run1",
+  "run_b": "run2",
+  "total": 73,
+  "pass_a": 72,
+  "pass_b": 72,
+  "same": 73,
+  "diff": [],
+  "gif_count": 73,
+  "gif_total_bytes": 33303038,
+  "dur_a_s": 717.9976359999999,
+  "dur_b_s": 717.565336,
+  "failed_a": [
+    "TC-CFG-1"
+  ]
+}

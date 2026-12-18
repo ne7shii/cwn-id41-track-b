@@ -1,0 +1,59 @@
+{
+  "id": "TC-MOCK-1",
+  "title": "TC-MOCK-1 · ชื่อไม่ตรงรูปแบบ scan.jpg → ค่าตั้งต้น OK",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "scan.jpg: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "scan.jpg: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "scan.jpg: คอลัมน์ ยอดรวม",
+      "expected": "$107.00",
+      "actual": "$107.00",
+      "ok": true
+    },
+    {
+      "label": "scan.jpg: คอลัมน์ D (¢)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "scan.jpg: คอลัมน์ M",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.059
+}

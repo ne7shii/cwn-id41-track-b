@@ -1,0 +1,17 @@
+{
+  "name": "invoiceflow-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "InvoiceFlow D4 · Playwright ทุก TC ใน test/TEST-PLAN.md (black-box · โหมดจำลอง)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:local": "BASE_URL=http://127.0.0.1:3432 playwright test",
+    "gifs": "node scripts/make-gifs.mjs",
+    "report": "node scripts/make-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.10.0"
+  }
+}

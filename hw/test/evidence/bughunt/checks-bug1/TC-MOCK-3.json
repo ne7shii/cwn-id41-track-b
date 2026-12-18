@@ -1,0 +1,122 @@
+{
+  "id": "TC-MOCK-3",
+  "title": "TC-MOCK-3 · mock contract: models · JSON 7 ช่อง · logprobs gross → conf 90 · fail2 · poison",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "GET /v1/models status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "/v1/models มี base และ trained",
+      "expected": "มี base, trained",
+      "actual": "[\"base\",\"trained\"]",
+      "ok": true
+    },
+    {
+      "label": "trained: status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "trained: ช่อง JSON ตามลำดับ",
+      "expected": "[\"invoice_no\",\"invoice_date\",\"seller\",\"client\",\"net\",\"vat\",\"gross\"]",
+      "actual": "[\"invoice_no\",\"invoice_date\",\"seller\",\"client\",\"net\",\"vat\",\"gross\"]",
+      "ok": true
+    },
+    {
+      "label": "trained: invoice_no · invoice_date = null",
+      "expected": "[null,null]",
+      "actual": "[null,null]",
+      "ok": true
+    },
+    {
+      "label": "trained: seller · client = MOCK",
+      "expected": "[\"MOCK\",\"MOCK\"]",
+      "actual": "[\"MOCK\",\"MOCK\"]",
+      "ok": true
+    },
+    {
+      "label": "trained: net · vat · gross",
+      "expected": "[\"$ 100,00\",\"$ 7,00\",\"$ 107,00\"]",
+      "actual": "[\"$ 100,00\",\"$ 7,00\",\"$ 107,00\"]",
+      "ok": true
+    },
+    {
+      "label": "trained: conf_pct = ⌊exp(Σ logprob ของค่า gross) × 100⌋",
+      "expected": "90",
+      "actual": "90",
+      "ok": true
+    },
+    {
+      "label": "trained: Σ logprob ≈ ln 0.905 (±0.001)",
+      "expected": "-0.0998",
+      "actual": "-0.0998203352822109",
+      "ok": true
+    },
+    {
+      "label": "base: status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "base: ช่อง JSON ตามลำดับ",
+      "expected": "[\"invoice_no\",\"invoice_date\",\"seller\",\"client\",\"net\",\"vat\",\"gross\"]",
+      "actual": "[\"invoice_no\",\"invoice_date\",\"seller\",\"client\",\"net\",\"vat\",\"gross\"]",
+      "ok": true
+    },
+    {
+      "label": "base: invoice_no · invoice_date = null",
+      "expected": "[null,null]",
+      "actual": "[null,null]",
+      "ok": true
+    },
+    {
+      "label": "base: seller · client = MOCK",
+      "expected": "[\"MOCK\",\"MOCK\"]",
+      "actual": "[\"MOCK\",\"MOCK\"]",
+      "ok": true
+    },
+    {
+      "label": "base: net · vat · gross",
+      "expected": "[\"$ 100,00\",\"$ 7,00\",\"$ 107,00\"]",
+      "actual": "[\"$ 100,00\",\"$ 7,00\",\"$ 107,00\"]",
+      "ok": true
+    },
+    {
+      "label": "base: conf_pct = ⌊exp(Σ logprob ของค่า gross) × 100⌋",
+      "expected": "90",
+      "actual": "90",
+      "ok": true
+    },
+    {
+      "label": "base: Σ logprob ≈ ln 0.905 (±0.001)",
+      "expected": "-0.0998",
+      "actual": "-0.0998203352822109",
+      "ok": true
+    },
+    {
+      "label": "fail2 X-Attempt 1·2·3 → status",
+      "expected": "[500,500,200]",
+      "actual": "[500,500,200]",
+      "ok": true
+    },
+    {
+      "label": "poison X-Attempt 3 → status",
+      "expected": "500",
+      "actual": "500",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "trained: token ของ gross = [\"$ 107,00\"]",
+    "base: token ของ gross = [\"$ 107,00\"]"
+  ],
+  "gif_start_s": null,
+  "duration_s": 6.349
+}

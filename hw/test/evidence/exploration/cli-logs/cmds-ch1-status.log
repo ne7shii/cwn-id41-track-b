@@ -1,0 +1,65 @@
+playwright-cli -s=ch1-status open --config=.playwright/cli.config.json http://127.0.0.1:3432/login
+playwright-cli -s=ch1-status fill e13 staff1
+playwright-cli -s=ch1-status fill e15 wrong-pass
+playwright-cli -s=ch1-status click e16
+playwright-cli -s=ch1-status eval document.querySelector\(\'\[data-testid=login-error\]\'\)\?.textContent
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-01-login-error.png
+playwright-cli -s=ch1-status fill e15 Hw-test-pass
+playwright-cli -s=ch1-status click e16
+playwright-cli -s=ch1-status network
+playwright-cli -s=ch1-status click f1e18
+playwright-cli -s=ch1-status upload .tmp-D01/img/n10000_v700_g10700_m0.jpg .tmp-D01/img/n10000_v700_g10701_m0.jpg .tmp-D01/img/n10000_v700_g10702_m0.jpg .tmp-D01/img/n10000_v700_g10698_m0.jpg .tmp-D01/img/n10000_v700_g10699_m0.jpg .tmp-D01/img/n934579_v65420_g999999_m0.jpg .tmp-D01/img/n934579_v65421_g1000000_m0.jpg .tmp-D01/img/n934579_v65422_g1000001_m0.jpg .tmp-D01/img/n10000_v700_g10700_m1.jpg .tmp-D01/img/n10000_v700_g10700_m2.jpg .tmp-D01/img/n10000_v700_g10700_m3.jpg .tmp-D01/img/n10000_v700_g10700_m4.jpg .tmp-D01/img/n0_v0_g0_m0.jpg .tmp-D01/img/n1_v0_g1_m0.jpg .tmp-D01/img/n2_v0_g2_m0.jpg .tmp-D01/img/n934579_v65421_g1000000_m2.jpg .tmp-D01/img/n10000_v700_g0_m2.jpg .tmp-D01/img/n934579_v65421_g1000000_m1.jpg .tmp-D01/img/n934579_v65421_g1000002_m0.jpg .tmp-D01/img/n10000_v700_g10702_m1.jpg .tmp-D01/img/scan.jpg .tmp-D01/img/n10000_v700_g10702_m0_a.jpg .tmp-D01/img/n10000_v700_g10700_m1.png
+playwright-cli -s=ch1-status find เลือกแล้ว
+playwright-cli -s=ch1-status click f1e22
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/results
+playwright-cli -s=ch1-status eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\{const\ d=\{...r.dataset\}\;d.text=r.innerText.replace\(/\\s+/g\,\'\ \'\)\;return\ d\}\)\)
+playwright-cli -s=ch1-status resize 1600 1400
+playwright-cli -s=ch1-status screenshot --full-page --filename=test/evidence/exploration/ch1-02-results-r1-r4.png
+playwright-cli -s=ch1-status snapshot --filename=test/evidence/exploration/ch1-02-results-snapshot.yml
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\ \?\?\ \'NO\ submit-error\'
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-03-g1-zero-files.png
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/b31/n10000_v700_g10700_m0_01.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_02.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_03.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_04.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_05.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_06.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_07.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_08.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_09.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_10.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_11.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_12.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_13.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_14.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_15.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_16.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_17.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_18.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_19.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_20.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_21.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_22.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_23.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_24.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_25.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_26.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_27.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_28.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_29.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_30.jpg .tmp-D01/img/b31/n10000_v700_g10700_m0_31.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\ \?\?\ \'NO\ submit-error\'
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-04-g1-31-files.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/n10000_v700_g10700_m0_5mb.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ status:\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-05-g2-5mb.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/n10000_v700_g10700_m0_5mbm1.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ status:\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-05-g2-5mbm1.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/n10000_v700_g10700_m0_5mb1.jpg .tmp-D01/img/n10000_v700_g10700_m0.jpg .tmp-D01/img/n10000_v700_g10701_m0.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ status:\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-05-g2-5mb1-in-batch.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/invoice.pdf .tmp-D01/img/n10000_v700_g10700_m0.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ status:\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-05-g2-pdf.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/fake.jpg .tmp-D01/img/n10000_v700_g10700_m0.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status eval \(document.querySelector\(\'\[data-testid=submit-error\]\'\)\?.textContent\|\|\'\'\)\ +\ \'\ \|\ status:\ \'\ +\ \(document.querySelector\(\'\[role=status\]\'\)\?.textContent\|\|\'\'\)
+playwright-cli -s=ch1-status screenshot --filename=test/evidence/exploration/ch1-05-g2-fakejpg.png
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/submit
+playwright-cli -s=ch1-status click getByTestId\(\'submit-files\'\)
+playwright-cli -s=ch1-status upload .tmp-D01/img/b30/n10000_v700_g10700_m0_01.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_02.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_03.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_04.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_05.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_06.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_07.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_08.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_09.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_10.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_11.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_12.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_13.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_14.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_15.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_16.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_17.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_18.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_19.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_20.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_21.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_22.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_23.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_24.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_25.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_26.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_27.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_28.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_29.jpg .tmp-D01/img/b30/n10000_v700_g10700_m0_30.jpg
+playwright-cli -s=ch1-status click getByTestId\(\'submit-send\'\)
+playwright-cli -s=ch1-status goto http://127.0.0.1:3432/results
+playwright-cli -s=ch1-status eval \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].filter\(r=\>\[\'OK\'\,\'WARN\'\,\'ALERT\'\,\'INVALID\'\,\'ERROR\'\].includes\(r.dataset.status\)\).length
+playwright-cli -s=ch1-status eval JSON.stringify\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].reduce\(\(a\,r\)=\>\{a\[r.dataset.status+\'@\'+r.dataset.upstream\]=\(a\[r.dataset.status+\'@\'+r.dataset.upstream\]\|\|0\)+1\;return\ a\}\,\{\}\)\)
+playwright-cli -s=ch1-status screenshot --full-page --filename=test/evidence/exploration/ch1-06-g1-30-files-done.png

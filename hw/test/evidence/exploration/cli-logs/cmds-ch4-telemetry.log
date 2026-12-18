@@ -1,0 +1,23 @@
+playwright-cli -s=ch4-telemetry open --config=.playwright/cli.config.json http://127.0.0.1:3432/login
+playwright-cli -s=ch4-telemetry fill getByTestId\(\'login-username\'\) admin1
+playwright-cli -s=ch4-telemetry fill getByTestId\(\'login-password\'\) Hw-test-pass
+playwright-cli -s=ch4-telemetry click getByTestId\(\'login-submit\'\)
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry snapshot
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry screenshot --filename=test/evidence/exploration/ch4-01-telemetry-lb-30.png
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry screenshot --filename=test/evidence/exploration/ch4-02-failover-8002-down.png
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry screenshot --filename=test/evidence/exploration/ch4-03-failover-recovery.png
+playwright-cli -s=ch4-telemetry reload
+playwright-cli -s=ch4-telemetry eval document.querySelector\(\'\[data-testid=telemetry-pending\]\'\)\?.textContent\ +\ \'\ \|\ \'\ +\ \[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'=\'+r.dataset.state+\'/\'+r.dataset.count\).join\(\'\ \'\)
+playwright-cli -s=ch4-telemetry screenshot --filename=test/evidence/exploration/ch4-04-idle-replica-down.png

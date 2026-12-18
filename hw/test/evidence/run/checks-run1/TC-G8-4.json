@@ -1,0 +1,95 @@
+{
+  "id": "TC-G8-4",
+  "title": "TC-G8-4 · สิทธิ์แก้ผล: staff/admin 403 · ไม่ล็อกอิน 401 · แถว ERROR แก้ไม่ได้ · ห้ามตั้ง ERROR",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (2 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "เตรียม: มีแถว OK และ ERROR",
+      "expected": "OK/ERROR",
+      "actual": "OK/ERROR",
+      "ok": true
+    },
+    {
+      "label": "staff1 ไม่เห็น override-open",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "API override ด้วย staff1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "label": "API override ด้วย admin1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "label": "API override ไม่ล็อกอิน",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "label": "แถว ERROR ไม่มี override-open",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "override-status มีตัวเลือกเฉพาะ",
+      "expected": "[\"OK\",\"WARN\",\"ALERT\",\"INVALID\"]",
+      "actual": "[\"OK\",\"WARN\",\"ALERT\",\"INVALID\"]",
+      "ok": true
+    },
+    {
+      "label": "API แก้แถว ERROR → 4xx",
+      "expected": "4xx",
+      "actual": "409",
+      "ok": true
+    },
+    {
+      "label": "API ส่ง status:\"ERROR\" → 4xx",
+      "expected": "4xx",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "แถว ERROR ยัง ERROR",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "ok": true
+    },
+    {
+      "label": "แถว OK ยัง OK",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 10.405
+}

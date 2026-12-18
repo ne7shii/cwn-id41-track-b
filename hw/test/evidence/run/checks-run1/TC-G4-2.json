@@ -1,0 +1,59 @@
+{
+  "id": "TC-G4-2",
+  "title": "TC-G4-2 · ด่วน 5 + ด่วน 5 ไม่มีปกติ → seq 1–10 ด่วนทั้งหมด",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ส่งด่วน 5 ใบ (u01.jpg…)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ส่งด่วน 5 ใบ (u06.jpg…)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: 10 แถว QUEUED",
+      "expected": "10",
+      "actual": "10",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: data-seq ว่างทุกแถว",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "ก่อนเปิด: data-attempts=\"0\" ทุกแถว",
+      "expected": "10",
+      "actual": "10",
+      "ok": true
+    },
+    {
+      "label": "data-seq = 1..10 ไม่ซ้ำ ไม่ขาด",
+      "expected": "[1,2,3,4,5,6,7,8,9,10]",
+      "actual": "[1,2,3,4,5,6,7,8,9,10]",
+      "ok": true
+    },
+    {
+      "label": "รูปแบบ seq 1–10",
+      "expected": "UUUUUUUUUU",
+      "actual": "UUUUUUUUUU",
+      "ok": true
+    },
+    {
+      "label": "เรียง _u01→_u10",
+      "expected": "[\"n10000_v700_g10700_m0_u01.jpg\",\"n10000_v700_g10700_m0_u02.jpg\",\"n10000_v700_g10700_m0_u03.jpg\",\"n10000_v700_g10700_m0_u04.jpg\",\"n10000_v700_g10700_m0_u05.jpg\",\"n10000_v700_g10700_m0_u06.jpg\",\"n10000_v700_g10700_m0_u07.jpg\",\"n10000_v700_g10700_m0_u08.jpg\",\"n10000_v700_g10700_m0_u09.jpg\",\"n10000_v700_g10700_m0_u10.jpg\"]",
+      "actual": "[\"n10000_v700_g10700_m0_u01.jpg\",\"n10000_v700_g10700_m0_u02.jpg\",\"n10000_v700_g10700_m0_u03.jpg\",\"n10000_v700_g10700_m0_u04.jpg\",\"n10000_v700_g10700_m0_u05.jpg\",\"n10000_v700_g10700_m0_u06.jpg\",\"n10000_v700_g10700_m0_u07.jpg\",\"n10000_v700_g10700_m0_u08.jpg\",\"n10000_v700_g10700_m0_u09.jpg\",\"n10000_v700_g10700_m0_u10.jpg\"]",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 8.754
+}

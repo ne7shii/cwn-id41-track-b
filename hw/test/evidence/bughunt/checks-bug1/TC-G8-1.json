@@ -1,0 +1,59 @@
+{
+  "id": "TC-G8-1",
+  "title": "TC-G8-1 · เหตุผล 9 ตัว → override-error · ไม่แก้",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "override-error แสดง",
+      "expected": "มีข้อความ (≥ 10 ตัวอักษร)",
+      "actual": "เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร",
+      "ok": true
+    },
+    {
+      "label": "กล่องยังเปิด",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "ถ้าส่งถึง API ต้องได้ 400",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "แถวยัง data-status=\"OK\"",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "แถวยัง data-original-status=\"OK\"",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 9.915
+}

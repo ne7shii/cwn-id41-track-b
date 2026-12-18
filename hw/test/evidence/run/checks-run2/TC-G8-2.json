@@ -1,0 +1,157 @@
+{
+  "id": "TC-G8-2",
+  "title": "TC-G8-2 · เหตุผล 10 ตัว → แก้ได้ · เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "POST override status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "ไม่มี override-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "กล่องปิด",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "response: สถานะเดิม (old_status)",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "response: original_status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "response: new_status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "response: ผู้แก้",
+      "expected": "reviewer1",
+      "actual": "reviewer1",
+      "ok": true
+    },
+    {
+      "label": "response: เหตุผล",
+      "expected": "blurry-010",
+      "actual": "blurry-010",
+      "ok": true
+    },
+    {
+      "label": "response: เวลาแก้ (ISO ห่าง ≤ 120 s)",
+      "expected": "≤ 120 s",
+      "actual": "2026-12-18T04:57:20.484Z",
+      "ok": true
+    },
+    {
+      "label": "แถว data-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "แถว data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "data-gross-c ไม่เปลี่ยน",
+      "expected": "10700",
+      "actual": "10700",
+      "ok": true
+    },
+    {
+      "label": "ยอด · หัวใบ · conf ไม่เปลี่ยน",
+      "expected": "{\"รับเมื่อ\":\"2026-12-18 11:57:18\",\"ไฟล์\":\"n10000_v700_g10700_m0_01.jpg\",\"แผนก\":\"U1\",\"เลขที่\":\"MOCK\",\"วันที่\":\"MOCK\",\"ผู้ขาย\":\"MOCK\",\"ผู้ซื้อ\":\"MOCK\",\"ก่อนภาษี\":\"$100.00\",\"ภาษี\":\"$7.00\",\"ยอดรวม\":\"$107.00\",\"conf\":\"90%\",\"M\":\"0\",\"D (¢)\":\"0\",\"seq\":\"1\",\"ส่ง\":\"1\"}",
+      "actual": "{\"รับเมื่อ\":\"2026-12-18 11:57:18\",\"ไฟล์\":\"n10000_v700_g10700_m0_01.jpg\",\"แผนก\":\"U1\",\"เลขที่\":\"MOCK\",\"วันที่\":\"MOCK\",\"ผู้ขาย\":\"MOCK\",\"ผู้ซื้อ\":\"MOCK\",\"ก่อนภาษี\":\"$100.00\",\"ภาษี\":\"$7.00\",\"ยอดรวม\":\"$107.00\",\"conf\":\"90%\",\"M\":\"0\",\"D (¢)\":\"0\",\"seq\":\"1\",\"ส่ง\":\"1\"}",
+      "ok": true
+    },
+    {
+      "label": "เซสชันใหม่: แถว WARN / เดิม OK",
+      "expected": "WARN / OK",
+      "actual": "WARN / OK",
+      "ok": true
+    },
+    {
+      "label": "API: status / original_status",
+      "expected": "WARN / OK",
+      "actual": "WARN / OK",
+      "ok": true
+    },
+    {
+      "label": "API: gross_c ไม่เปลี่ยน",
+      "expected": "10700",
+      "actual": "10700",
+      "ok": true
+    },
+    {
+      "label": "API: override.by",
+      "expected": "reviewer1",
+      "actual": "reviewer1",
+      "ok": true
+    },
+    {
+      "label": "API: override.reason",
+      "expected": "blurry-010",
+      "actual": "blurry-010",
+      "ok": true
+    },
+    {
+      "label": "API: override.old_status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "API: override.at = เวลาใน response",
+      "expected": "2026-12-18T04:57:20.484Z",
+      "actual": "2026-12-18T04:57:20.484Z",
+      "ok": true
+    },
+    {
+      "label": "API: n_overrides",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "ประวัติที่ API เปิดเผย: override ล่าสุด (old/new/original_status · by · at · reason) + n_overrides · ไม่มี endpoint ประวัติทุกครั้ง → ยืนยันได้เฉพาะครั้งล่าสุด"
+  ],
+  "gif_start_s": null,
+  "duration_s": 10.626
+}

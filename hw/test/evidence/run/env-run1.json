@@ -1,0 +1,17 @@
+{
+  "run_label": "run1",
+  "started_utc": "2026-12-18T04:38:31.144Z",
+  "base_url": "http://127.0.0.1:3432",
+  "nginx_url": "http://127.0.0.1:8080",
+  "nginx_log": "/root/ai-accounts/plans/invoiceflow-d/app/logs/nginx_access.log",
+  "results_dir": "/root/ai-accounts/plans/invoiceflow-d/results",
+  "bug_mode_in_env_file": "0",
+  "expect_bugs": false,
+  "health": "200 {\"status\":\"ok\"}",
+  "fixtures": {
+    "n10000_v700_g10700_m0_5mbm1.jpg": 5242879,
+    "n10000_v700_g10700_m0_5mb.jpg": 5242880,
+    "n10000_v700_g10700_m0_5mb1.jpg": 5242881
+  },
+  "fixture_problems": []
+}

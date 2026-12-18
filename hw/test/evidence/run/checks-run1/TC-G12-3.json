@@ -1,0 +1,41 @@
+{
+  "id": "TC-G12-3",
+  "title": "TC-G12-3 · staff1 เปิด /telemetry /report ไม่ได้ · CSV 403",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "staff1 เปิด /telemetry → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "staff1 ไม่เห็น telemetry-pending",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "staff1 เปิด /report → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "staff1 ไม่เห็น report-row",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "GET /api/report.csv ด้วย staff1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 5.723
+}

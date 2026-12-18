@@ -1,0 +1,4 @@
+- 03:37:14 เริ่ม: อ่าน ref แล้ว · กำลัง docker compose up
+- 03:44:12 CH1 (R1–R4/G7/G1/G2) และ CH2 (G3–G6) สำรวจเสร็จ ตรงทุกข้อ · กำลังทำ CH3 (override/สิทธิ์/รายงาน)
+- 03:47:52 CH3 เสร็จ ตรงทุกข้อ · เริ่ม CH4 (telemetry/failover/stream)
+- 03:54:51 เสร็จ: เขียน test/CHARTERS.md (4 ใบ) · test/EXPLORATION.md (53 ข้อ) · หลักฐาน 33 ไฟล์ + cli-logs · compose down -v · ลบ .tmp-D01

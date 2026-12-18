@@ -1,0 +1,83 @@
+{
+  "id": "TC-G2-3",
+  "title": "TC-G2-3 · PDF จริง / fake.jpg (ข้อความ) → 400 ทั้งชุด · 0 แถว",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "(ก) invoice.pdf + OKf: POST /api/batches status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "(ก) invoice.pdf + OKf: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "ไฟล์ invoice.pdf ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ก) invoice.pdf + OKf: submit-error ระบุ invoice.pdf",
+      "expected": "invoice.pdf",
+      "actual": "ไฟล์ invoice.pdf ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ก) invoice.pdf + OKf: submit-error ระบุ /JPG|PNG/",
+      "expected": "/JPG|PNG/",
+      "actual": "ไฟล์ invoice.pdf ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ก) invoice.pdf + OKf: ไม่บันทึกรายการ (GET /api/items เท่าเดิม)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "(ก) invoice.pdf + OKf: /results จำนวนแถวเท่าเดิม",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: POST /api/batches status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "ไฟล์ fake.jpg ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: submit-error ระบุ fake.jpg",
+      "expected": "fake.jpg",
+      "actual": "ไฟล์ fake.jpg ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: submit-error ระบุ /JPG|PNG/",
+      "expected": "/JPG|PNG/",
+      "actual": "ไฟล์ fake.jpg ไม่ใช่รูป JPG หรือ PNG (รับเฉพาะ .jpg .jpeg .png)",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: ไม่บันทึกรายการ (GET /api/items เท่าเดิม)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "(ข) fake.jpg + OKf: /results จำนวนแถวเท่าเดิม",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 10.083
+}

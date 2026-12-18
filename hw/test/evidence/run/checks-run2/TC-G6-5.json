@@ -1,0 +1,29 @@
+{
+  "id": "TC-G6-5",
+  "title": "TC-G6-5 · P 190 + 3 ชุด × 10 พร้อมกัน → [201, 429, 429] · pending 200",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "status เรียงแล้ว",
+      "expected": "[201,429,429]",
+      "actual": "[201,429,429]",
+      "ok": true
+    },
+    {
+      "label": "pending จบที่ 200 พอดี",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending (UI)",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 1.279,
+  "duration_s": 7.415
+}

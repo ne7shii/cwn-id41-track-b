@@ -1,0 +1,149 @@
+{
+  "id": "TC-G6-4",
+  "title": "TC-G6-4 · สูตร Retry-After ขั้นละ 8 ใบ · ชุดที่ถูกปฏิเสธไม่เพิ่ม P",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "P เริ่ม",
+      "expected": "190",
+      "actual": "190",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 18 = 208 → status",
+      "expected": "429",
+      "actual": "429",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 18 → Retry-After",
+      "expected": "60",
+      "actual": "60",
+      "ok": true
+    },
+    {
+      "label": "pending หลัง +18 (ไม่เปลี่ยน)",
+      "expected": "190",
+      "actual": "190",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 19 = 209 → status",
+      "expected": "429",
+      "actual": "429",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 19 → Retry-After",
+      "expected": "120",
+      "actual": "120",
+      "ok": true
+    },
+    {
+      "label": "pending หลัง +19 (ไม่เปลี่ยน)",
+      "expected": "190",
+      "actual": "190",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 30 = 220 → status",
+      "expected": "429",
+      "actual": "429",
+      "ok": true
+    },
+    {
+      "label": "P 190 + 30 → Retry-After",
+      "expected": "180",
+      "actual": "180",
+      "ok": true
+    },
+    {
+      "label": "pending หลัง +30 (ไม่เปลี่ยน)",
+      "expected": "190",
+      "actual": "190",
+      "ok": true
+    },
+    {
+      "label": "ชุด 10 (P + n = 200) → status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "pending = 200",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 30 = 230 → 429 · Retry-After",
+      "expected": "429 · 240",
+      "actual": "429 · 240",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 7 = 207 → 429 · Retry-After",
+      "expected": "429 · 60",
+      "actual": "429 · 60",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 8 = 208 → 429 · Retry-After",
+      "expected": "429 · 60",
+      "actual": "429 · 60",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 9 = 209 → 429 · Retry-After",
+      "expected": "429 · 120",
+      "actual": "429 · 120",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 15 = 215 → 429 · Retry-After",
+      "expected": "429 · 120",
+      "actual": "429 · 120",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 16 = 216 → 429 · Retry-After",
+      "expected": "429 · 120",
+      "actual": "429 · 120",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 17 = 217 → 429 · Retry-After",
+      "expected": "429 · 180",
+      "actual": "429 · 180",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 23 = 223 → 429 · Retry-After",
+      "expected": "429 · 180",
+      "actual": "429 · 180",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 24 = 224 → 429 · Retry-After",
+      "expected": "429 · 180",
+      "actual": "429 · 180",
+      "ok": true
+    },
+    {
+      "label": "P 200 + 25 = 225 → 429 · Retry-After",
+      "expected": "429 · 240",
+      "actual": "429 · 240",
+      "ok": true
+    },
+    {
+      "label": "pending หลังทุกชุดที่ถูกปฏิเสธ",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 1.221,
+  "duration_s": 7.467
+}

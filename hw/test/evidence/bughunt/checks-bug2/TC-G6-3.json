@@ -1,0 +1,41 @@
+{
+  "id": "TC-G6-3",
+  "title": "TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429",
+  "run": "bug2",
+  "error": null,
+  "checks": [
+    {
+      "label": "ด่วน 5 → status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 5 → ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending ยัง 200 (ด่วนไม่นับ)",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "staff2 (U2) ปกติ 1 → status (P นับทั้งระบบ)",
+      "expected": "429",
+      "actual": "201",
+      "ok": false
+    },
+    {
+      "label": "staff2 → Retry-After",
+      "expected": "60",
+      "actual": "undefined",
+      "ok": false
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 0.83,
+  "duration_s": 8.841
+}

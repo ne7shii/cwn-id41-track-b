@@ -1,0 +1,47 @@
+{
+  "id": "TC-R2-2",
+  "title": "TC-R2-2 · R2 gross_c 1,000,000 → WARN",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m0.jpg: data-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m0.jpg: data-original-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n934579_v65421_g1000000_m0.jpg: คอลัมน์ ยอดรวม",
+      "expected": "$10,000.00",
+      "actual": "$10,000.00",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.106
+}

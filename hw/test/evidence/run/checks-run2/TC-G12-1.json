@@ -1,0 +1,77 @@
+{
+  "id": "TC-G12-1",
+  "title": "TC-G12-1 · staff2 เห็นเฉพาะ U2 (หน้า + API) · staff1 เห็นเฉพาะ U1",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (2 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "[staff2] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff2] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff2] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "staff2: 1 แถว data-unit=\"U2\"",
+      "expected": "[\"U2\"]",
+      "actual": "[\"U2\"]",
+      "ok": true
+    },
+    {
+      "label": "staff2: หน้าไม่มีชื่อไฟล์ของ U1",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "staff2: ไม่มี override-open",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "staff2: GET /api/items เฉพาะ U2",
+      "expected": "[\"U2:n10000_v700_g10700_m1_01.jpg\"]",
+      "actual": "[\"U2:n10000_v700_g10700_m1_01.jpg\"]",
+      "ok": true
+    },
+    {
+      "label": "staff1: เฉพาะ 2 แถว U1",
+      "expected": "[\"U1\",\"U1\"]",
+      "actual": "[\"U1\",\"U1\"]",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 11.705
+}

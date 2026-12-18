@@ -1,0 +1,41 @@
+{
+  "id": "TC-G9-2",
+  "title": "TC-G9-2 · INVALID × 2 → NA · none",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "U1: data-total",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-invalid",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "NA",
+      "actual": "NA",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 0.823,
+  "duration_s": 5.68
+}

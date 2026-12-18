@@ -1,0 +1,610 @@
+{
+  "made_utc": "2026-12-18T05:19:03.072Z",
+  "total": 73,
+  "bug1_passed": 67,
+  "bug1_failed": [
+    "TC-R1-2",
+    "TC-R2-2",
+    "TC-R1-5",
+    "TC-G6-2",
+    "TC-G6-3",
+    "TC-CFG-1"
+  ],
+  "pass_in_bug0_fail_in_bug1": [
+    "TC-R1-2",
+    "TC-R2-2",
+    "TC-R1-5",
+    "TC-G6-2",
+    "TC-G6-3"
+  ],
+  "fail_in_both": [
+    "TC-CFG-1"
+  ],
+  "fail_bug0_pass_bug1": [],
+  "rows": [
+    {
+      "id": "TC-SYS-1",
+      "title": "TC-SYS-1 · health + API ทดสอบต้องมี X-Test-Key (404) · reset ล้างข้อมูล/seq/Dispatcher",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-SYS-2",
+      "title": "TC-SYS-2 · build-stamp ทุกหน้า",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-AUTH-1",
+      "title": "TC-AUTH-1 · รหัสผิด / ผู้ใช้ไม่มี → login-error · 401 · ไม่มีเซสชัน",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-AUTH-2",
+      "title": "TC-AUTH-2 · login ครบ 4 บัญชี → หน้าหลักของบทบาท → logout",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R1-1",
+      "title": "TC-R1-1 · R1 D=0 ต่ำกว่าเส้น → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R1-2",
+      "title": "TC-R1-2 · R1 D=1 เท่ากับเส้น (ด้านเกิน) → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "failed",
+      "bug2": "failed"
+    },
+    {
+      "id": "TC-R1-3",
+      "title": "TC-R1-3 · R1 D=2 สูงกว่าเส้น (ด้านเกิน) → ALERT",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R1-4",
+      "title": "TC-R1-4 · R1 D=2 ด้านขาด → ALERT",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R2-1",
+      "title": "TC-R2-1 · R2 gross_c 999,999 → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R2-2",
+      "title": "TC-R2-2 · R2 gross_c 1,000,000 → WARN",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "failed",
+      "bug2": "failed"
+    },
+    {
+      "id": "TC-R2-3",
+      "title": "TC-R2-3 · R2 gross_c 1,000,001 → WARN",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R3-1",
+      "title": "TC-R3-1 · R3 M=0 → OK · หัวใบ 4 ช่อง MOCK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R3-2",
+      "title": "TC-R3-2 · R3 M=1 (invoice_no null) → WARN",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R3-3",
+      "title": "TC-R3-3 · R3 M=2 → ALERT",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R4-1",
+      "title": "TC-R4-1 · R4 gross null → INVALID",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R4-2",
+      "title": "TC-R4-2 · R4 gross_c 1 (เท่ากับเส้น) → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R4-3",
+      "title": "TC-R4-3 · R4 gross_c 2 → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-PRI-1",
+      "title": "TC-PRI-1 · G7 R2(WARN)+R3 M2(ALERT) → ALERT",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-PRI-2",
+      "title": "TC-PRI-2 · G7 R4(INVALID)+R3 M2(ALERT) → INVALID",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-MOCK-1",
+      "title": "TC-MOCK-1 · ชื่อไม่ตรงรูปแบบ scan.jpg → ค่าตั้งต้น OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R1-5",
+      "title": "TC-R1-5 · R1 D=1 ด้านขาด → OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "failed",
+      "bug2": "failed"
+    },
+    {
+      "id": "TC-PRI-3",
+      "title": "TC-PRI-3 · G7 R2 WARN + R3 M1 WARN → WARN",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-R3-4",
+      "title": "TC-R3-4 · R3 M=3 และ M=4 → ALERT ทั้งคู่",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-MOCK-2",
+      "title": "TC-MOCK-2 · ส่วนต่อท้าย _a และ PNG จริง",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-ANS-1",
+      "title": "TC-ANS-1 · ทุกคอลัมน์และแอตทริบิวต์ของแถว + request id ในล็อก NGINX",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G7-1",
+      "title": "TC-G7-1 · ชุดผสม 6 ใบ คิดสถานะอิสระ (INVALID > ALERT > WARN > OK)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G1-1",
+      "title": "TC-G1-1 · ชุด 30 ใบ → 201 · 30 แถว OK ภายใน 60 วินาที",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G1-2",
+      "title": "TC-G1-2 · ชุด 31 ใบ → 400 · submit-error · 0 แถว",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G1-3",
+      "title": "TC-G1-3 · ชุด 0 ใบ → ปฏิเสธ · ชุด 1 ใบ → รับ",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G1-4",
+      "title": "TC-G1-4 · ชุดว่าง (UI + API) → 400 · ชุด 29 ใบ → 201 · 29 แถว OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G2-1",
+      "title": "TC-G2-1 · 5,242,879 และ 5,242,880 ไบต์ → รับ · 2 แถว OK",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G2-2",
+      "title": "TC-G2-2 · ไฟล์ 5,242,881 ไบต์ในชุด 3 ใบ → 400 ทั้งชุด · 0 แถว",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G2-3",
+      "title": "TC-G2-3 · PDF จริง / fake.jpg (ข้อความ) → 400 ทั้งชุด · 0 แถว",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G3-1",
+      "title": "TC-G3-1 · ด่วน 4 · ด่วน 5 · ปกติ 1 → 201 · data-urgent ถูก",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G3-2",
+      "title": "TC-G3-2 · ด่วน 6 → 400 · ปกติ 6 ใบเดิม → 201",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G4-1",
+      "title": "TC-G4-1 · ปกติ 10 → ด่วน 5 → ด่วน 5: ลำดับ 4:1 (V9)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G4-2",
+      "title": "TC-G4-2 · ด่วน 5 + ด่วน 5 ไม่มีปกติ → seq 1–10 ด่วนทั้งหมด",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G4-3",
+      "title": "TC-G4-3 · ปกติ 2 → ด่วน 3 → seq 1–3 ด่วน · 4–5 ปกติ",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G5-1",
+      "title": "TC-G5-1 · fail2 → ALERT/3 · poison → ERROR/3 · ปกติ OK/1 · ไม่มีครั้งที่ 4 (V10)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G5-2",
+      "title": "TC-G5-2 · poison ได้ ERROR แล้วส่งไฟล์เดิมเป็นชุดใหม่ได้",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G6-1",
+      "title": "TC-G6-1 · P 180 + 19 → 201 (199) · + 1 ทาง UI → 201 (200)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G6-2",
+      "title": "TC-G6-2 · P 200 + 1 ทาง UI → 429 · Retry-After 60 · ไม่บันทึก (V11)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "failed",
+      "bug2": "failed"
+    },
+    {
+      "id": "TC-G6-3",
+      "title": "TC-G6-3 · P 200: ด่วน 5 → 201 (ไม่นับ) · staff2 ปกติ 1 → 429",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "failed",
+      "bug2": "failed"
+    },
+    {
+      "id": "TC-G6-4",
+      "title": "TC-G6-4 · สูตร Retry-After ขั้นละ 8 ใบ · ชุดที่ถูกปฏิเสธไม่เพิ่ม P",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G6-5",
+      "title": "TC-G6-5 · P 190 + 3 ชุด × 10 พร้อมกัน → [201, 429, 429] · pending 200",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-RES-1",
+      "title": "TC-RES-1 · /results 330 แถวหน้าเดียว · ใหม่อยู่บน · รีเฟรชเอง",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G8-1",
+      "title": "TC-G8-1 · เหตุผล 9 ตัว → override-error · ไม่แก้",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G8-2",
+      "title": "TC-G8-2 · เหตุผล 10 ตัว → แก้ได้ · เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G8-3",
+      "title": "TC-G8-3 · เหตุผล 11 ตัว / ไทย 10 code point → รับ · ไทย 9 / 9 หลัง trim → ปฏิเสธ",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G8-4",
+      "title": "TC-G8-4 · สิทธิ์แก้ผล: staff/admin 403 · ไม่ล็อกอิน 401 · แถว ERROR แก้ไม่ได้ · ห้ามตั้ง ERROR",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-1",
+      "title": "TC-G9-1 · 4·0·1·3·2 → total 10 · 80.0 (ไม่นับ INVALID/ERROR) · U2 NA",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-2",
+      "title": "TC-G9-2 · INVALID × 2 → NA · none",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-3",
+      "title": "TC-G9-3 · 7 OK + 9 WARN → 43.8 (ปัดครึ่งขึ้น) · red",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-4",
+      "title": "TC-G9-4 · ใช้สถานะหลังแก้: ALERT→WARN 80.0 none · OK→ALERT 60.0 red",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-5",
+      "title": "TC-G9-5 · report-date ตั้งต้น = วันนี้ Asia/Bangkok · แยก U1/U2 · เมื่อวาน = 0",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G9-6",
+      "title": "TC-G9-6 · ปัดครึ่งขึ้น 6.25 → 6.3 · 80.77 → 80.8 · แก้ OK→ALERT 4/0/1 → 3/0/2 = 60.0 red",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G10-1",
+      "title": "TC-G10-1 · 107 OK + 27 WARN → 79.9 · red",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G10-2",
+      "title": "TC-G10-2 · 4 OK + 1 ALERT → 80.0 · none (เท่ากับเกณฑ์)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G10-3",
+      "title": "TC-G10-3 · 109 OK + 27 WARN → 80.1 · none",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G10-4",
+      "title": "TC-G10-4 · 79.9 red → แก้ WARN→OK 1 แถว → 80.6 · none",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G11-1",
+      "title": "TC-G11-1 · ดาวน์โหลด CSV · หัวคอลัมน์ · 1 แถวต่อแผนก · ตรงกับ report-row",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G12-1",
+      "title": "TC-G12-1 · staff2 เห็นเฉพาะ U2 (หน้า + API) · staff1 เห็นเฉพาะ U1",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G12-2",
+      "title": "TC-G12-2 · admin1: เฉพาะ /telemetry · ส่งงาน/CSV 403",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G12-3",
+      "title": "TC-G12-3 · staff1 เปิด /telemetry /report ไม่ได้ · CSV 403",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-G12-4",
+      "title": "TC-G12-4 · reviewer1 เห็นทุกแผนก แต่ส่งงาน/telemetry ไม่ได้ · ไม่ล็อกอิน → /login · 401",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-TEL-1",
+      "title": "TC-TEL-1 · ส่ง 30 ใบ → upstream 2 ตัว count > 0 · pending = QUEUED+PROCESSING · ไม่แสดงข้อมูลใบ (V15)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-NGX-1",
+      "title": "TC-NGX-1 · NGINX API key 401/401/200 · X-Request-Id · X-Upstream · ล็อก hw 9 ช่อง",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-MOCK-3",
+      "title": "TC-MOCK-3 · mock contract: models · JSON 7 ช่อง · logprobs gross → conf 90 · fail2 · poison",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-STREAM-1",
+      "title": "TC-STREAM-1 · stream ผ่าน NGINX 4 พร้อมกัน × 3 รอบ (ตรวจสัญญาบางส่วน)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-CFG-1",
+      "title": "TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env",
+      "bug0_run1": "failed",
+      "bug0_run2": "failed",
+      "bug1": "failed",
+      "bug2": null
+    },
+    {
+      "id": "TC-FO-1",
+      "title": "TC-FO-1 · stop mock-ai-1 → ส่ง 20 ใบ → ไม่มี ERROR · :8002 down · :8001 up (V16)",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-FO-2",
+      "title": "TC-FO-2 · mock-ai-1 ฟื้น: 5 ใบช่วงล้ม OK · รอ ≥ 35 s · 30 ใบใหม่ → :8002 กลับ up",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": null
+    },
+    {
+      "id": "TC-BUG-1",
+      "title": "TC-BUG-1 · probe 8 กติกา (R1–R4 · G3–G6) · BUG_MODE=0 ต้องไม่ผ่าน 0/8",
+      "bug0_run1": "passed",
+      "bug0_run2": "passed",
+      "bug1": "passed",
+      "bug2": "passed"
+    }
+  ]
+}

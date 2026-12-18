@@ -1,0 +1,115 @@
+{
+  "id": "TC-CFG-1",
+  "title": "TC-CFG-1 · prompt.json ร่วม (256 · 0 · image_size) · train-config/prompt.md จาก RESULTS_DIR · .gitignore มี .env",
+  "run": "gpu",
+  "error": null,
+  "checks": [
+    {
+      "label": "prompt.json มีคีย์",
+      "expected": "[\"image_size\",\"max_tokens\",\"system\",\"temperature\",\"user\"]",
+      "actual": "[\"image_size\",\"max_tokens\",\"system\",\"temperature\",\"user\"]",
+      "ok": true
+    },
+    {
+      "label": "max_tokens",
+      "expected": "256",
+      "actual": "256",
+      "ok": true
+    },
+    {
+      "label": "temperature",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "image_size เป็นจำนวนเต็ม",
+      "expected": "จำนวนเต็ม > 0",
+      "actual": "1024",
+      "ok": true
+    },
+    {
+      "label": ".gitignore มี .env",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "train-config: tag",
+      "expected": "hw-41b-ra2vua",
+      "actual": "hw-41b-ra2vua",
+      "ok": true
+    },
+    {
+      "label": "train-config: base_model เป็นข้อความ",
+      "expected": "string ไม่ว่าง",
+      "actual": "Qwen/Qwen3-VL-2B-Instruct",
+      "ok": true
+    },
+    {
+      "label": "train-config: method",
+      "expected": "finetune|lora|qlora",
+      "actual": "lora",
+      "ok": true
+    },
+    {
+      "label": "train-config: seed จำนวนเต็ม",
+      "expected": "int",
+      "actual": "3739948387",
+      "ok": true
+    },
+    {
+      "label": "train-config: epochs > 0",
+      "expected": "> 0",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "label": "train-config: batch_size จำนวนเต็ม > 0",
+      "expected": "int > 0",
+      "actual": "8",
+      "ok": true
+    },
+    {
+      "label": "train-config: learning_rate > 0",
+      "expected": "> 0",
+      "actual": "0.0001",
+      "ok": true
+    },
+    {
+      "label": "train-config: gpus",
+      "expected": "1|2",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "train-config: selected_checkpoint",
+      "expected": "มีค่า",
+      "actual": "epoch-5",
+      "ok": true
+    },
+    {
+      "label": "train-config: lora_rank จำนวนเต็ม",
+      "expected": "int",
+      "actual": "16",
+      "ok": true
+    },
+    {
+      "label": "train-config: image_size = prompt.json",
+      "expected": "1024",
+      "actual": "1024",
+      "ok": true
+    },
+    {
+      "label": "prompt.md มี system prompt เดียวกับ prompt.json",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "ตรวจไฟล์ภายใน แยกจากชุด black-box (PR-9) · RESULTS_DIR = /root/ai-accounts/plans/invoiceflow-d/results"
+  ],
+  "gif_start_s": null,
+  "duration_s": 4.759
+}

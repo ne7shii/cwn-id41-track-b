@@ -1,0 +1,59 @@
+{
+  "id": "TC-G12-2",
+  "title": "TC-G12-2 · admin1: เฉพาะ /telemetry · ส่งงาน/CSV 403",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "admin1 เปิด /submit → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "admin1 เปิด /results → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "admin1 เปิด /report → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "/telemetry เปิดได้",
+      "expected": "/telemetry",
+      "actual": "/telemetry",
+      "ok": true
+    },
+    {
+      "label": "เห็น telemetry-pending",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "label": "POST /api/batches ด้วย admin1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "label": "ไม่มีแถวใหม่",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "GET /api/report.csv ด้วย admin1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.713
+}

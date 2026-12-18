@@ -1,0 +1,47 @@
+{
+  "id": "TC-G3-1",
+  "title": "TC-G3-1 · ด่วน 4 · ด่วน 5 · ปกติ 1 → 201 · data-urgent ถูก",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ด่วน 4 ใบ → status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 5 ใบ → status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "ปกติ 1 ใบ → status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "แถว data-urgent=\"true\"",
+      "expected": "[\"n10000_v700_g10700_m0_u01.jpg\",\"n10000_v700_g10700_m0_u02.jpg\",\"n10000_v700_g10700_m0_u03.jpg\",\"n10000_v700_g10700_m0_u04.jpg\",\"n10000_v700_g10700_m0_u05.jpg\",\"n10000_v700_g10700_m0_u06.jpg\",\"n10000_v700_g10700_m0_u07.jpg\",\"n10000_v700_g10700_m0_u08.jpg\",\"n10000_v700_g10700_m0_u09.jpg\"]",
+      "actual": "[\"n10000_v700_g10700_m0_u01.jpg\",\"n10000_v700_g10700_m0_u02.jpg\",\"n10000_v700_g10700_m0_u03.jpg\",\"n10000_v700_g10700_m0_u04.jpg\",\"n10000_v700_g10700_m0_u05.jpg\",\"n10000_v700_g10700_m0_u06.jpg\",\"n10000_v700_g10700_m0_u07.jpg\",\"n10000_v700_g10700_m0_u08.jpg\",\"n10000_v700_g10700_m0_u09.jpg\"]",
+      "ok": true
+    },
+    {
+      "label": "แถว data-urgent=\"false\"",
+      "expected": "[\"n10000_v700_g10700_m0_n01.jpg\"]",
+      "actual": "[\"n10000_v700_g10700_m0_n01.jpg\"]",
+      "ok": true
+    },
+    {
+      "label": "ทุกแถว OK",
+      "expected": "10",
+      "actual": "10",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.66
+}

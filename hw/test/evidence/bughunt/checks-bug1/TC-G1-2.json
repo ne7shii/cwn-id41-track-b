@@ -1,0 +1,41 @@
+{
+  "id": "TC-G1-2",
+  "title": "TC-G1-2 · ชุด 31 ใบ → 400 · submit-error · 0 แถว",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "31 ใบ: POST /api/batches status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "31 ใบ: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "ส่งได้ชุดละไม่เกิน 30 ใบ (เลือกมา 31 ใบ)",
+      "ok": true
+    },
+    {
+      "label": "31 ใบ: submit-error ระบุ 30",
+      "expected": "30",
+      "actual": "ส่งได้ชุดละไม่เกิน 30 ใบ (เลือกมา 31 ใบ)",
+      "ok": true
+    },
+    {
+      "label": "31 ใบ: ไม่บันทึกรายการ (GET /api/items เท่าเดิม)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "31 ใบ: /results จำนวนแถวเท่าเดิม",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 7.243
+}

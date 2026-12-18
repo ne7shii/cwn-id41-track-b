@@ -1,0 +1,85 @@
+{
+  "id": "TC-TEL-1",
+  "title": "TC-TEL-1 · ส่ง 30 ใบ → upstream 2 ตัว count > 0 · pending = QUEUED+PROCESSING · ไม่แสดงข้อมูลใบ (V15)",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "POST /api/batches status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "เห็น PROCESSING > 0 และ pending = QUEUED+PROCESSING อย่างน้อย 1 ครั้ง",
+      "expected": "≥ 1",
+      "actual": "12 ครั้ง (PROCESSING>0 12 ครั้ง)",
+      "ok": true
+    },
+    {
+      "label": "รอบที่อ่านนิ่งแล้ว pending ≠ QUEUED+PROCESSING",
+      "expected": "[]",
+      "actual": "[]",
+      "ok": true
+    },
+    {
+      "label": "upstream-row 2 แถว (พอร์ต)",
+      "expected": "[\"8001\",\"8002\"]",
+      "actual": "[\"8001\",\"8002\"]",
+      "ok": true
+    },
+    {
+      "label": "data-count > 0 ทั้งคู่",
+      "expected": "ทั้งคู่ > 0",
+      "actual": "[15,15]",
+      "ok": true
+    },
+    {
+      "label": "data-count รวม = 30",
+      "expected": "30",
+      "actual": "30",
+      "ok": true
+    },
+    {
+      "label": "ทั้งคู่ data-state=\"up\"",
+      "expected": "[\"up\",\"up\"]",
+      "actual": "[\"up\",\"up\"]",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending = 0",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "หน้าไม่มีชื่อไฟล์",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "หน้าไม่มียอดเงิน ($)",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "หน้าไม่มี MOCK",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "label": "ล็อกใหม่มี upstream :8001 และ :8002",
+      "expected": "[\"8001\",\"8002\"]",
+      "actual": "[\"8001\",\"8002\"]",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "poll 30 รอบ · นิ่ง 13 · ทิ้ง 17 · ตัวอย่าง [{\"q\":22,\"p\":8,\"pending\":30},{\"q\":22,\"p\":8,\"pending\":30},{\"q\":22,\"p\":8,\"pending\":30}]"
+  ],
+  "gif_start_s": null,
+  "duration_s": 9.153
+}

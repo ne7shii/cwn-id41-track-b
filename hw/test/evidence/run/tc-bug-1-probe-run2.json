@@ -1,0 +1,178 @@
+{
+  "run": "run2",
+  "bug_mode_in_env_file": "0",
+  "expect_bugs": false,
+  "at_utc": "2026-12-18T05:02:31.247Z",
+  "failed_rules": [],
+  "errored_rules": [],
+  "rules": [
+    {
+      "rule": "R1",
+      "points": [
+        {
+          "point": "n10000_v700_g10701_m0 → OK",
+          "expected": "OK",
+          "actual": "OK",
+          "ok": true
+        },
+        {
+          "point": "n10000_v700_g10702_m0 → ALERT",
+          "expected": "ALERT",
+          "actual": "ALERT",
+          "ok": true
+        },
+        {
+          "point": "n10000_v700_g10698_m0 → ALERT",
+          "expected": "ALERT",
+          "actual": "ALERT",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "R2",
+      "points": [
+        {
+          "point": "n934579_v65420_g999999_m0 → OK",
+          "expected": "OK",
+          "actual": "OK",
+          "ok": true
+        },
+        {
+          "point": "n934579_v65421_g1000000_m0 → WARN",
+          "expected": "WARN",
+          "actual": "WARN",
+          "ok": true
+        },
+        {
+          "point": "n934579_v65422_g1000001_m0 → WARN",
+          "expected": "WARN",
+          "actual": "WARN",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "R3",
+      "points": [
+        {
+          "point": "n10000_v700_g10700_m1 → WARN",
+          "expected": "WARN",
+          "actual": "WARN",
+          "ok": true
+        },
+        {
+          "point": "n10000_v700_g10700_m2 → ALERT",
+          "expected": "ALERT",
+          "actual": "ALERT",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "R4",
+      "points": [
+        {
+          "point": "n0_v0_g0_m0 → INVALID",
+          "expected": "INVALID",
+          "actual": "INVALID",
+          "ok": true
+        },
+        {
+          "point": "n1_v0_g1_m0 → OK",
+          "expected": "OK",
+          "actual": "OK",
+          "ok": true
+        },
+        {
+          "point": "n2_v0_g2_m0 → OK",
+          "expected": "OK",
+          "actual": "OK",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "G3",
+      "points": [
+        {
+          "point": "ด่วน 5 → 201",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "point": "ด่วน 6 → 400",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "point": "ด่วน 5: data-urgent=true ครบ",
+          "expected": "5",
+          "actual": "5",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "G4",
+      "points": [
+        {
+          "point": "ส่ง 3 ชุด",
+          "expected": "201,201,201",
+          "actual": "201,201,201",
+          "ok": true
+        },
+        {
+          "point": "รูปแบบ seq 1–20",
+          "expected": "UUUUNUUUUNUUNNNNNNNN",
+          "actual": "UUUUNUUUUNUUNNNNNNNN",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "G5",
+      "points": [
+        {
+          "point": "fail2 → ALERT/3",
+          "expected": "ALERT/3",
+          "actual": "ALERT/3",
+          "ok": true
+        },
+        {
+          "point": "poison → ERROR/3",
+          "expected": "ERROR/3",
+          "actual": "ERROR/3",
+          "ok": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "rule": "G6",
+      "points": [
+        {
+          "point": "P 199 + 1 → 201",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "point": "P 200 + 1 → 429 · Retry-After 60",
+          "expected": "429 · 60",
+          "actual": "429 · 60",
+          "ok": true
+        }
+      ],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+fill: P=199 (last status 201)
+P=199 + n=2 (P+n=201) → status=201 Retry-After=- · คาดตาม BR-G6 429 / 60 · BUG
+P=201 + n=1 (P+n=202) → status=429 Retry-After=60 · คาดตาม BR-G6 429 / 60 · ok
+P=201 + n=1 (P+n=202) → status=429 Retry-After=60 · คาดตาม BR-G6 429 / 60 · ok
+P=201 + n=2 (P+n=203) → status=429 Retry-After=60 · คาดตาม BR-G6 429 / 60 · ok
+P=201 + n=6 (P+n=207) → status=429 Retry-After=60 · คาดตาม BR-G6 429 / 60 · ok

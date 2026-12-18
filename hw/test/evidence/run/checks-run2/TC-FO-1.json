@@ -1,0 +1,69 @@
+{
+  "id": "TC-FO-1",
+  "title": "TC-FO-1 · stop mock-ai-1 → ส่ง 20 ใบ → ไม่มี ERROR · :8002 down · :8001 up (V16)",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (20 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "20",
+      "actual": "20",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "20 แถวได้สถานะสุดท้าย",
+      "expected": "20",
+      "actual": "20",
+      "ok": true
+    },
+    {
+      "label": "ไม่มี ERROR",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "ทั้งหมด OK",
+      "expected": "20",
+      "actual": "20",
+      "ok": true
+    },
+    {
+      "label": "แถวที่ NGINX ย้ายตัว: รูปแบบ \"…:8002, …:8001\"",
+      "expected": "ทุกแถว /:8002, .*:8001$/",
+      "actual": "[\"172.18.0.3:8002, 172.18.0.4:8001\",\"172.18.0.3:8002, 172.18.0.4:8001\",\"172.18.0.3:8002, 172.18.0.4:8001\",\"172.18.0.3:8002, 172.18.0.4:8001\"]",
+      "ok": true
+    },
+    {
+      "label": ":8002 data-state",
+      "expected": "down",
+      "actual": "down",
+      "ok": true
+    },
+    {
+      "label": ":8001 data-state",
+      "expected": "up",
+      "actual": "up",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "COMPOSE stop mock-ai-1 · รอ 10 วินาที",
+    "แถวที่ย้ายตัว 4 แถว",
+    "P8: start mock-ai-1 · NGINX ตอบ=true · health=200"
+  ],
+  "gif_start_s": 11.453,
+  "duration_s": 22.953
+}

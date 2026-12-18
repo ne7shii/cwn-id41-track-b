@@ -1,0 +1,65 @@
+{
+  "id": "TC-MOCK-2",
+  "title": "TC-MOCK-2 · ส่วนต่อท้าย _a และ PNG จริง",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (2 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m0_a.jpg: data-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m0_a.jpg: data-original-status",
+      "expected": "ALERT",
+      "actual": "ALERT",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10702_m0_a.jpg: คอลัมน์ D (¢)",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.png: data-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.png: data-original-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.png: คอลัมน์ M",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.214
+}

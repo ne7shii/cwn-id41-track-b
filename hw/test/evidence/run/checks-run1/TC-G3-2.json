@@ -1,0 +1,71 @@
+{
+  "id": "TC-G3-2",
+  "title": "TC-G3-2 · ด่วน 6 → 400 · ปกติ 6 ใบเดิม → 201",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ด่วน 6: POST /api/batches status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 6: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "ชุดด่วนส่งได้ไม่เกิน 5 ใบ",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 6: submit-error ระบุ ชุดด่วนส่งได้ไม่เกิน 5 ใบ",
+      "expected": "ชุดด่วนส่งได้ไม่เกิน 5 ใบ",
+      "actual": "ชุดด่วนส่งได้ไม่เกิน 5 ใบ",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 6: ไม่บันทึกรายการ (GET /api/items เท่าเดิม)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "ด่วน 6: /results จำนวนแถวเท่าเดิม",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (6 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "6",
+      "actual": "6",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ปกติ 6: 6 แถว data-urgent=\"false\"",
+      "expected": "6",
+      "actual": "6",
+      "ok": true
+    },
+    {
+      "label": "ปกติ 6: ทุกแถว OK",
+      "expected": "6",
+      "actual": "6",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 9.056
+}

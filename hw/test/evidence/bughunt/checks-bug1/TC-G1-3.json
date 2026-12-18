@@ -1,0 +1,71 @@
+{
+  "id": "TC-G1-3",
+  "title": "TC-G1-3 · ชุด 0 ใบ → ปฏิเสธ · ชุด 1 ใบ → รับ",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "(ก) submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "กรุณาเลือกรูปอย่างน้อย 1 ใบ (ส่งได้ชุดละ 1–30 ใบ)",
+      "ok": true
+    },
+    {
+      "label": "(ก) ไม่มีข้อความรับแล้ว",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "(ก) ถ้าส่งถึง API ต้องได้ 400",
+      "expected": "[400]",
+      "actual": "[400]",
+      "ok": true
+    },
+    {
+      "label": "(ก) 0 แถว",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "(ข) 1 แถว",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "(ข) OKf: data-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    },
+    {
+      "label": "(ข) OKf: data-original-status",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 7.467
+}

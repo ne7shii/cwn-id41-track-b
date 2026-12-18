@@ -1,0 +1,139 @@
+{
+  "id": "TC-SYS-1",
+  "title": "TC-SYS-1 · health + API ทดสอบต้องมี X-Test-Key (404) · reset ล้างข้อมูล/seq/Dispatcher",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "GET /api/health status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "GET /api/health body",
+      "expected": "{\"status\":\"ok\"}",
+      "actual": "{\"status\":\"ok\"}",
+      "ok": true
+    },
+    {
+      "label": "ส่ง OKf 2 ใบ",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "รายงานก่อนทดสอบ: U1 total 2",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "ส่งใบค้าง 1 ใบ (Dispatcher หยุด)",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/reset ไม่มี key → 404",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/dispatcher {paused:false} ไม่มี key → 404",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/reset key ผิด → 404",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/dispatcher {paused:false} key ผิด → 404",
+      "expected": "404",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "label": "หลังคำขอ key ผิด: ยังมี 3 แถว",
+      "expected": "3",
+      "actual": "3",
+      "ok": true
+    },
+    {
+      "label": "หลังคำขอ key ผิด: ใบค้างยัง QUEUED (Dispatcher ยังหยุด)",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "หลังคำขอ key ผิด: รายงาน U1 total ยัง 2",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/reset key ถูก → 200",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "หลัง reset: /api/items ว่าง",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "หลัง reset: รายงาน U1 total 0",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "POST /api/test/dispatcher key ถูก → 200",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "ใบแรกหลัง reset: data-seq",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "ใบแรกหลัง reset: สถานะ OK (Dispatcher ทำงาน)",
+      "expected": "OK",
+      "actual": "OK",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "กรณี ENABLE_TEST_API=0 แยกไปสภาพแวดล้อมอื่นตามแผน (ไม่นับใน EC-3) · ไม่ได้รันในชุดนี้"
+  ],
+  "gif_start_s": null,
+  "duration_s": 8.885
+}

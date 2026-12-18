@@ -1,0 +1,113 @@
+{
+  "id": "TC-G12-4",
+  "title": "TC-G12-4 · reviewer1 เห็นทุกแผนก แต่ส่งงาน/telemetry ไม่ได้ · ไม่ล็อกอิน → /login · 401",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "[staff2] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff2] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff2] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "reviewer1 เห็นแถว U1 และ U2",
+      "expected": "[\"U1\",\"U2\"]",
+      "actual": "[\"U1\",\"U2\"]",
+      "ok": true
+    },
+    {
+      "label": "ทุกแถวมี override-open",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "reviewer1 เปิด /submit → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "reviewer1 เปิด /telemetry → /login หรือ 403",
+      "expected": "/login… หรือ 403",
+      "actual": "/login?denied=1 (200)",
+      "ok": true
+    },
+    {
+      "label": "POST /api/batches ด้วย reviewer1",
+      "expected": "403",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "label": "ไม่มีใบใหม่ (GET /api/items เท่าเดิม)",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "label": "ไม่ล็อกอิน /submit → /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "ไม่ล็อกอิน /results → /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "ไม่ล็อกอิน /report → /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "ไม่ล็อกอิน /telemetry → /login",
+      "expected": "/login",
+      "actual": "/login",
+      "ok": true
+    },
+    {
+      "label": "ไม่ล็อกอิน GET /api/items",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 12.919
+}

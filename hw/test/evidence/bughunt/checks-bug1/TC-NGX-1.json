@@ -1,0 +1,85 @@
+{
+  "id": "TC-NGX-1",
+  "title": "TC-NGX-1 · NGINX API key 401/401/200 · X-Request-Id · X-Upstream · ล็อก hw 9 ช่อง",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "ไม่มี Authorization → status",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "label": "Authorization: Bearer wrong → status",
+      "expected": "401",
+      "actual": "401",
+      "ok": true
+    },
+    {
+      "label": "Authorization: Bearer <AI_API_KEY> → status",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "X-Request-Id 32 hex",
+      "expected": "/^[0-9a-f]{32}$/",
+      "actual": "b74bb06b4e6fa3343cc774828f3cb90d",
+      "ok": true
+    },
+    {
+      "label": "X-Upstream ลงท้าย :8001/:8002",
+      "expected": "/:800[12]$/",
+      "actual": "172.18.0.2:8002",
+      "ok": true
+    },
+    {
+      "label": "ล็อกมีบรรทัดของ request id นั้น",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "แยกด้วยอักขระ pipe ได้ 9 ช่อง",
+      "expected": "9",
+      "actual": "9",
+      "ok": true
+    },
+    {
+      "label": "ช่อง 3 = X-Upstream",
+      "expected": "172.18.0.2:8002",
+      "actual": "172.18.0.2:8002",
+      "ok": true
+    },
+    {
+      "label": "ช่อง 6 = 200",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "label": "ช่องสุดท้าย = ป้ายเครื่อง",
+      "expected": "hw-41b-ra2vua",
+      "actual": "hw-41b-ra2vua",
+      "ok": true
+    },
+    {
+      "label": "ช่อง 2 msec เป็นเลขทศนิยม",
+      "expected": "/^\\d+\\.\\d{3}$/",
+      "actual": "1797570867.285",
+      "ok": true
+    },
+    {
+      "label": "ช่อง 7–8 = POST /v1/chat/completions",
+      "expected": "POST /v1/chat/completions",
+      "actual": "POST /v1/chat/completions",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "บรรทัดล็อก: b74bb06b4e6fa3343cc774828f3cb90d|1797570867.285|172.18.0.2:8002|0.205|0.205|200|POST|/v1/chat/completions|hw-41b-ra2vua"
+  ],
+  "gif_start_s": null,
+  "duration_s": 4.923
+}

@@ -1,0 +1,35 @@
+{
+  "id": "TC-G6-1",
+  "title": "TC-G6-1 · P 180 + 19 → 201 (199) · + 1 ทาง UI → 201 (200)",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "+19 (P + n = 199) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending หลัง +19",
+      "expected": "199",
+      "actual": "199",
+      "ok": true
+    },
+    {
+      "label": "+1 ทาง UI (P + n = 200) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "telemetry-pending หลัง +1",
+      "expected": "200",
+      "actual": "200",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 0.643,
+  "duration_s": 10.879
+}

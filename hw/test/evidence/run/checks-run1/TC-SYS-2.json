@@ -1,0 +1,73 @@
+{
+  "id": "TC-SYS-2",
+  "title": "TC-SYS-2 · build-stamp ทุกหน้า",
+  "run": "run1",
+  "error": null,
+  "checks": [
+    {
+      "label": "/login: รูปแบบ build-stamp",
+      "expected": "hw-41b-ra2vua · mock · <7 hex> · <YYYY-MM-DDTHH:MM:SSZ>",
+      "actual": "hw-41b-ra2vua · mock · 0000000 · 2026-12-18T04:38:42Z",
+      "ok": true
+    },
+    {
+      "label": "/login: เวลา UTC ห่างเครื่องทดสอบ ≤ 120 s",
+      "expected": "≤ 120 s",
+      "actual": "1 s",
+      "ok": true
+    },
+    {
+      "label": "/submit: รูปแบบ build-stamp",
+      "expected": "hw-41b-ra2vua · mock · <7 hex> · <YYYY-MM-DDTHH:MM:SSZ>",
+      "actual": "hw-41b-ra2vua · mock · 0000000 · 2026-12-18T04:38:43Z",
+      "ok": true
+    },
+    {
+      "label": "/submit: เวลา UTC ห่างเครื่องทดสอบ ≤ 120 s",
+      "expected": "≤ 120 s",
+      "actual": "1 s",
+      "ok": true
+    },
+    {
+      "label": "/results: รูปแบบ build-stamp",
+      "expected": "hw-41b-ra2vua · mock · <7 hex> · <YYYY-MM-DDTHH:MM:SSZ>",
+      "actual": "hw-41b-ra2vua · mock · 0000000 · 2026-12-18T04:38:45Z",
+      "ok": true
+    },
+    {
+      "label": "/results: เวลา UTC ห่างเครื่องทดสอบ ≤ 120 s",
+      "expected": "≤ 120 s",
+      "actual": "0 s",
+      "ok": true
+    },
+    {
+      "label": "/report: รูปแบบ build-stamp",
+      "expected": "hw-41b-ra2vua · mock · <7 hex> · <YYYY-MM-DDTHH:MM:SSZ>",
+      "actual": "hw-41b-ra2vua · mock · 0000000 · 2026-12-18T04:38:45Z",
+      "ok": true
+    },
+    {
+      "label": "/report: เวลา UTC ห่างเครื่องทดสอบ ≤ 120 s",
+      "expected": "≤ 120 s",
+      "actual": "1 s",
+      "ok": true
+    },
+    {
+      "label": "/telemetry: รูปแบบ build-stamp",
+      "expected": "hw-41b-ra2vua · mock · <7 hex> · <YYYY-MM-DDTHH:MM:SSZ>",
+      "actual": "hw-41b-ra2vua · mock · 0000000 · 2026-12-18T04:38:46Z",
+      "ok": true
+    },
+    {
+      "label": "/telemetry: เวลา UTC ห่างเครื่องทดสอบ ≤ 120 s",
+      "expected": "≤ 120 s",
+      "actual": "1 s",
+      "ok": true
+    }
+  ],
+  "notes": [
+    "โฟลเดอร์ app ไม่ใช่ git repo → ตรวจ commit กับ git ไม่ได้ (ข้อจำกัดสภาพแวดล้อม · EXPLORATION F4-10 พบ 0000000)"
+  ],
+  "gif_start_s": null,
+  "duration_s": 8.466
+}

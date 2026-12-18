@@ -1,0 +1,53 @@
+{
+  "id": "TC-G2-2",
+  "title": "TC-G2-2 · ไฟล์ 5,242,881 ไบต์ในชุด 3 ใบ → 400 ทั้งชุด · 0 แถว",
+  "run": "run2",
+  "error": null,
+  "checks": [
+    {
+      "label": "ขนาดไฟล์ fixture",
+      "expected": "5242881",
+      "actual": "5242881",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: POST /api/batches status",
+      "expected": "400",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: submit-error แสดง",
+      "expected": "มีข้อความ",
+      "actual": "ไฟล์ n10000_v700_g10700_m0_5mb1.jpg ใหญ่เกิน 5 MB (5,242,881 ไบต์ · รับได้ไม่เกิน 5,242,880 ไบต์)",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: submit-error ระบุ n10000_v700_g10700_m0_5mb1.jpg",
+      "expected": "n10000_v700_g10700_m0_5mb1.jpg",
+      "actual": "ไฟล์ n10000_v700_g10700_m0_5mb1.jpg ใหญ่เกิน 5 MB (5,242,881 ไบต์ · รับได้ไม่เกิน 5,242,880 ไบต์)",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: submit-error ระบุ 5 MB",
+      "expected": "5 MB",
+      "actual": "ไฟล์ n10000_v700_g10700_m0_5mb1.jpg ใหญ่เกิน 5 MB (5,242,881 ไบต์ · รับได้ไม่เกิน 5,242,880 ไบต์)",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: ไม่บันทึกรายการ (GET /api/items เท่าเดิม)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "5mb1 + OKf 2: /results จำนวนแถวเท่าเดิม",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 8.119
+}

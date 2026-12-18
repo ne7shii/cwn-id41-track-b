@@ -1,0 +1,35 @@
+# curl -sN -H 'Authorization: Bearer mock-key-not-secret' -H 'X-Item-Filename: n10000_v700_g10700_m0.jpg' -d @reqs.json http://127.0.0.1:8080/v1/chat/completions (stream:true, include_usage)
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 03:49:38 GMT
+Content-Type: text/event-stream; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: a87b158d21fcfc2b4ca86be201eec74b
+X-Upstream: 172.18.0.4:8001
+
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "{\"invoice_no\": \"", "role": "assist
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "MOCK"}, "finish_reason": null, "logpr
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"invoice_date\": \""}, "finish_rea
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "MOCK"}, "finish_reason": null, "logpr
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"seller\": \""}, "finish_reason": 
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "MOCK"}, "finish_reason": null, "logpr
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"client\": \""}, "finish_reason": 
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "MOCK"}, "finish_reason": null, "logpr
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"net\": \""}, "finish_reason": nul
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "$ 100,00"}, "finish_reason": null, "l
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"vat\": \""}, "finish_reason": nul
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "$ 7,00"}, "finish_reason": null, "log
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": ", \"gross\": \""}, "finish_reason": n
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "$ 107,00"}, "finish_reason": null, "l
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "\""}, "finish_reason": null, "logprob
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "}"}, "finish_reason": null, "logprobs
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+data: {"id": "chatcmpl-56a2d9279eec47f38fc020a421d67744", "created": 1797565778, "model": "trained", "object": "chat.completion.chunk", "choices": [], "usage": {"prompt_tokens": 1012, "completion_tokens": 22, "total_toke
+data: [DONE]

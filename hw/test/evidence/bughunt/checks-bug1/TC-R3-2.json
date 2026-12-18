@@ -1,0 +1,53 @@
+{
+  "id": "TC-R3-2",
+  "title": "TC-R3-2 · R3 M=1 (invoice_no null) → WARN",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "[staff1] POST /api/batches (1 ใบ) status",
+      "expected": "201",
+      "actual": "201",
+      "ok": true
+    },
+    {
+      "label": "[staff1] จำนวนที่รับ = ที่ส่ง",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "[staff1] ไม่มี submit-error",
+      "expected": "null",
+      "actual": "null",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.jpg: data-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.jpg: data-original-status",
+      "expected": "WARN",
+      "actual": "WARN",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.jpg: คอลัมน์ M",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "label": "n10000_v700_g10700_m1.jpg: เลขที่ ไม่ใช่ MOCK",
+      "expected": "≠ MOCK",
+      "actual": "null",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": null,
+  "duration_s": 6.196
+}

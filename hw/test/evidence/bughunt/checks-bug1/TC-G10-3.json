@@ -1,0 +1,47 @@
+{
+  "id": "TC-G10-3",
+  "title": "TC-G10-3 · 109 OK + 27 WARN → 80.1 · none",
+  "run": "bug1",
+  "error": null,
+  "checks": [
+    {
+      "label": "U1: data-total",
+      "expected": "136",
+      "actual": "136",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-ok",
+      "expected": "109",
+      "actual": "109",
+      "ok": true
+    },
+    {
+      "label": "U1: data-n-warn",
+      "expected": "27",
+      "actual": "27",
+      "ok": true
+    },
+    {
+      "label": "U1: data-ok-rate",
+      "expected": "80.1",
+      "actual": "80.1",
+      "ok": true
+    },
+    {
+      "label": "U1: data-alert",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "label": "U1: สีของอัตรา (ไม่แดง)",
+      "expected": "ไม่ใช่สีแดง",
+      "actual": "rgb(29, 36, 51)",
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "gif_start_s": 6.336,
+  "duration_s": 11.363
+}
