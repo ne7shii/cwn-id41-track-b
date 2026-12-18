@@ -54,8 +54,17 @@ def deliver(host, phase, jpeg):
 def instance_image(vast, selector, tag):
     # Mask the whole account, then expose only validated text nodes in the
     # matching row. No account HTML or cookies go to the GPU host.
-    row = vast.locator(selector).filter(has_text=tag)
-    row.wait_for(state="visible", timeout=5000)
+    # Host fix (not agent · 2026-12-18): the Vast Instances page renders each instance as a card, not a
+    # tr/[role=row], so the selector filter never matched. Start from the exact tag text and take its
+    # nearest row-like ancestor (same approach as track A); fall back to the selector.
+    label = vast.get_by_text(tag, exact=True).first
+    label.wait_for(state="visible", timeout=8000)
+    row = label.locator("xpath=ancestor::*[self::tr or @role='row' or self::article"
+                        " or contains(@class,'MuiCard-root')][1]")
+    if not row.count():
+        row = vast.locator(selector).filter(has_text=tag).last
+        if not row.count():
+            row = label.locator("../..")
     mark = r"""(root, tag) => {
       const parts=[]
       const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)

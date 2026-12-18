@@ -603,6 +603,32 @@ class Collator:
         return out
 
 
+def fast_patch_embed(model) -> int:
+    """Host fix (not agent · 2026-12-18): on the rented RTX 3090 (torch 2.9.1+cu128 · cuDNN 9.10) the vision
+    tower's Conv3d patch embedding (kernel == stride) takes ~24 s per 1024-px invoice in bf16, so one training
+    step took ~48 s and one validation answer ~50 s. With kernel == stride the conv is exactly one matmul over
+    each flattened patch: same weights, same input layout as the original forward (view → conv → view), 0.02 s.
+    Returns the number of patched modules."""
+    import torch
+    n = 0
+    for m in model.modules():
+        conv = getattr(m, "proj", None)
+        if not type(m).__name__.endswith("VisionPatchEmbed") or not isinstance(conv, torch.nn.Conv3d):
+            continue
+        if tuple(conv.kernel_size) != tuple(conv.stride) or tuple(conv.padding) != (0, 0, 0):
+            continue
+
+        def forward(hidden_states, _m=m, _c=conv):
+            w = _c.weight.reshape(_c.out_channels, -1)
+            x = hidden_states.reshape(-1, w.shape[1]).to(w.dtype)
+            y = torch.nn.functional.linear(x, w, _c.bias)
+            return y.view(-1, _m.embed_dim)
+
+        m.forward = forward
+        n += 1
+    return n
+
+
 def _worker_init(_):
     import torch
     torch.set_num_threads(1)
@@ -790,6 +816,7 @@ class Run:
         ends += [tok.eos_token_id, tok.pad_token_id, tok.convert_tokens_to_ids(IM_END)]
         self.eos_ids = {int(i) for i in ends if isinstance(i, int) and i >= 0}
         model.to(device)
+        log(f"vision patch embed → matmul (host fix): {fast_patch_embed(model)} module(s)")
         model.config.use_cache = False
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         lcfg = LoraConfig(r=args.lora_rank, lora_alpha=args.lora_alpha, lora_dropout=args.lora_dropout,

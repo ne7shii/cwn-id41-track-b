@@ -227,3 +227,10 @@ PY=<python ที่มี aiohttp+Pillow> scripts/run_all.sh       # DOWN=1 เ
 ### loadgen (TD-STREAM-1) · PASS
 
 `{"rows": 376, "missing_t_first": 0, "completion_tokens_lt2": 0, "request_id_not_in_nginx_log": 0, "non_200": 0, "upstreams": ["172.18.0.3:8001", "172.18.0.4:8002"]}` · `c3 n=4 run=1 req=376 err=0.00% ttft_p95=217ms`
+
+## แก้บนเครื่อง host หลัง B12 (ไม่ใช่ agent · 2026-12-18 · ระหว่างเครื่องเช่า 66541320)
+
+| ไฟล์ | แก้อะไร | เหตุผล | ตรวจ |
+|---|---|---|---|
+| `ai/train/train.py` (`fast_patch_embed`) | หลังโหลดโมเดล เปลี่ยน forward ของ `Qwen3VLVisionPatchEmbed` จาก `Conv3d` (kernel = stride) เป็น `linear` บน patch ที่ flatten แล้ว (น้ำหนักเดิม · ลำดับข้อมูลเดิม) | บน RTX 3090 + torch 2.9.1+cu128 (cuDNN 9.10) `Conv3d` bf16 ของ patch embed ใช้ ~24 วินาทีต่อภาพ 1024 px → step ละ ~48 s · ตอบ validation ข้อละ ~50 s ซึ่งเทรน 1 epoch ไม่ทันใน 50 นาที · วัดแยกส่วน: `fast_pos_embed_interpolate` 0.003 s · `rot_pos_emb` 0.001 s · SDPA 0.0006 s · **patch_embed 24.0 s** · แบบ matmul 0.02 s (ต่างสูงสุด 0.0156 = ระดับความละเอียด bf16) | `train.py --smoke` บน GPU: step 48.6 s → 0.9–2.7 s · validation 4 ใบ 198 s → 9 s · acc_all 100 เท่าเดิม |
+| `dashboard/capture.py` (`instance_image`) | หาแถว instance จากข้อความป้ายเครื่องตรงตัว แล้วใช้ ancestor ที่เป็น `tr` / `[role=row]` / `article` / `MuiCard-root` ที่ใกล้ที่สุด (ถ้าไม่พบจึงใช้ `--row`) | หน้า Instances ของ Vast.ai แสดงเป็นการ์ด ไม่ใช่ `tr`/`[role=row]` · ตัวเดิม `wait_for` หมดเวลาทุกรอบ (`Capture failed (TimeoutError)`) จึงไม่ได้ภาพ timelapse | `capture.py --once` ได้ `train_0001.jpg` (แผง Vast เห็นเฉพาะป้ายเครื่อง) แล้วรันต่อเนื่องตลอด `train`/`eval` |
